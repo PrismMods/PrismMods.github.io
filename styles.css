@@ -554,7 +554,8 @@ h1 {
   transform: none;
 }
 
-h2.reveal {
+h2.reveal,
+h3.reveal {
   transition: opacity 520ms var(--out), transform 520ms var(--out);
 }
 
@@ -592,6 +593,36 @@ h2.reveal {
   display: block;
   object-fit: cover;
   object-position: 0 calc(var(--is-dark) * 100%);
+}
+
+/* Other mods: the same rows, a step smaller under their own heading. */
+.mods h3 {
+  margin: clamp(2.5rem, 6vh, 3.5rem) 0 1.25rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.modlist-small .row {
+  padding-block: 1rem;
+}
+
+/* Keeps the columns in line with the larger tiles above. */
+.modlist-small .tile {
+  margin-right: 12px;
+}
+
+.modlist-small .row-name {
+  font-size: 1.15rem;
+}
+
+/* A mod without a crystal: its mark on the site logo's tile. */
+.tile-mark {
+  fill: var(--ink);
+}
+
+.tile-mark rect {
+  fill: color-mix(in oklab, var(--ink) 9%, var(--paper));
 }
 
 .row:focus-visible {
