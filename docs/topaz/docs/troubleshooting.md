@@ -2,31 +2,37 @@
 
 ## Turning Topaz off
 
-The toggle at the bottom of the settings panel's tab rail is the master switch. Off, Topaz stops changing the game — no overlay, key viewer, HUD layout changes or game-text restyling — while the panel, `Alt+T` and the update check keep working. The setting persists across restarts.
+The switch under the tabs turns Topaz off without unloading it. The game then looks and plays as it does without the mod. The settings panel and the update check still work, and Topaz stays off after a restart.
 
-To unload Topaz completely, switch it off in the UMM mods menu.
+To unload Topaz, turn it off in the UMM menu.
+
+## Profiles
+
+A profile saves all of Topaz's settings. Open **Appearance → Profiles**, type a name and press **Save current settings as profile**. Press **Load** to switch to a profile.
+
+Profiles are `.xml` files. **Open profiles folder** shows them, so you can copy or share them.
 
 ## Logs
 
-The in-game log viewer shows Topaz's own log, and one click reloads the mod.
+**Misc → View log** opens the log in the game. To reload Topaz without restarting, turn on **Misc → Debug mode** and press **Force reload**.
 
-When reporting a problem, the log files are:
+Include these files when you report a problem:
 
 | Log | Where |
 |-----|-------|
-| Topaz | `TopazLog.txt` in the mod folder — `Mods/Topaz/` under UnityModManager, `UMMMods/Topaz/` under MelonLoader. |
-| UnityModManager | `UnityModManager/Log.txt` in the game's `Managed` data folder. |
-| MelonLoader | `MelonLoader/Logs/` in the game folder, one file per launch — the newest is the latest run. |
+| Topaz | `TopazLog.txt` in the mod folder: `Mods/Topaz/` with UnityModManager, `UMMMods/Topaz/` with MelonLoader. |
+| UnityModManager | `UnityModManager/Log.txt` in the game's `Managed` folder. |
+| MelonLoader | The newest file in `MelonLoader/Logs/` in the game folder. |
 | Unity (macOS) | `~/Library/Logs/7th Beat Games/A Dance of Fire and Ice/Player.log` |
 
 ## Two copies installed
 
-UnityModManager loads Topaz from `Mods/Topaz`, and MelonLoader with UMMCompat loads it from `UMMMods/Topaz`. If both exist, Topaz asks which loader you use and offers to delete the copy you don't. If it deletes the copy that's running, it first carries your settings, key counts and attempts over to the one you keep.
+UnityModManager loads Topaz from `Mods/Topaz`, and MelonLoader with UMMCompat loads it from `UMMMods/Topaz`. If both exist, Topaz asks which loader you use and offers to delete the other copy. If that copy is the one running, Topaz first moves your settings, key counts and attempts to the copy you keep.
 
-## The update check
+## An update fails
 
-If an update fails, use **Manual update** in the update popup to open the releases page, and extract the new `Topaz.zip` over your install. See [Updating](install.md#updating).
+Choose **Manual update** in the popup, or **Misc → Updates → Open releases page**. Then extract the new `Topaz.zip` over your copy. See [Updating](install.md#updating).
 
-## Memory
+## Memory and performance
 
-The **Misc** page shows how much memory Topaz freed at the last scene load.
+The **Misc** tab has an **Optimizations** section. Most of it is on by default. It also shows how much memory Topaz freed at the last scene load.

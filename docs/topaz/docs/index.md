@@ -1,25 +1,26 @@
 # Topaz
 
-Topaz is an overlay and quality-of-life mod for **A Dance of Fire and Ice**, and the lite version of [Quartz](https://quartzz.xyz/). It includes in-game stats, a key viewer, custom fonts and a few fixes. Most settings can be adjusted in detail.
+Topaz is a lighter version of [Quartz](https://quartzz.xyz/) for **A Dance of Fire and Ice**. It shows stats and key presses, changes the game's fonts and lets you rearrange the game's UI.
 
 [Install Topaz](install.md){ .md-button .md-button--primary }
 
 ## Opening the settings
 
-Press `Alt+T` (`Option+T` on a Mac) in-game to open the settings panel. The toggle at the bottom of its tab rail is the master switch: off, Topaz stops changing the game but the panel stays available.
+Press `Ctrl+T` in the game. Versions after 1.3.6 use `Alt+T` (`Option+T` on a Mac).
+
+The switch under the tabs turns all of Topaz on or off. When it is off, Topaz changes nothing in the game, but you can still open the panel.
 
 ## Features
 
 | Feature | What it does |
 |---------|--------------|
-| [Overlay](overlay.md) | Stats in-game — progress, accuracy, X-accuracy, BPM, tile BPM, KPS, timing scale, judgements, combo, attempts and FPS. |
-| [Key viewer](key-viewer.md) | Hand and foot key viewers with key rain, ghost keys, press counts and DM Note presets. |
-| [Fonts](fonts.md) | Your own fonts for the overlay, the settings panel and the game's own text. |
-| [Game UI](game-ui.md) | Move, scale, hide or re-weight the game's HUD elements, and hide UI you don't want. |
-| [Input](input.md) | Key limiter, chatter blocker, and an input block while the menu is open. |
-| [Troubleshooting](troubleshooting.md) | Logs, the in-game log viewer, and fixing a double install. |
+| [Overlay](overlay.md) | Shows progress, accuracy, BPM, KPS, judgements, combo, attempts and other stats. |
+| [Key viewer](key-viewer.md) | Shows your hand and foot keys, with key rain, ghost keys and press counts. |
+| [Fonts](fonts.md) | Changes the font of the overlay, the settings panel and the game's own text. |
+| [Game UI](game-ui.md) | Moves, resizes, rotates or hides the game's own UI, and slows the checkpoint countdown. |
+| [Input](input.md) | Limits which keys count, and blocks key chatter. |
+| [Troubleshooting](troubleshooting.md) | Profiles, updates, logs and fixing a double install. |
 
-## Tested on
+## Game versions
 
-- macOS 26.5, A Dance of Fire and Ice 3.3.1
-- Arch Linux (kernel 7.0), A Dance of Fire and Ice 3.3.1
+Topaz 1.3.6 works on game versions **2.9.8**, **3.3** and **3.4**, from the same download. Game version 3.3 has no X-Score, so Topaz hides that stat there.

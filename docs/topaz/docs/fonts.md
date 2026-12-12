@@ -1,27 +1,28 @@
 # Fonts
 
-Topaz can set its own text — the overlay, the key viewer and the settings panel — and the game's own text in fonts you choose.
+Topaz can change the font of its own text and of the game's text.
 
-## Getting fonts
+## Adding fonts
 
-The download ships without fonts. Either:
+Topaz comes without extra fonts. There are three ways to add them:
 
-- install a font pack from **Appearance → Font packs**, or
-- drop your own `.ttf` or `.otf` files into `…/Topaz/Fonts/` and pick them in the settings.
+- Install a pack from **Appearance → Font packs**. All Prism mods can use the packs you install.
+- Put `.ttf` or `.otf` files in `…/Topaz/Fonts/`.
+- Turn on **Appearance → Include system fonts** to list the fonts installed on your computer.
 
-## Where fonts apply
+## Where fonts are used
 
-- **Overlay font** — stat rows, combo, judgements, attempts, the key viewer. Label, value, combo and key viewer text can each use a different weight of the family.
-- **Panel font** — the settings panel itself.
-- **Game font** — the game's own text: menus, the HUD, level titles. Pick **Game default** to leave the game's text alone; pick a family and Topaz restyles every piece of game text in it.
+- **Stats font**: stats, combo, judgements, attempts and the key viewer. Labels, values, combo and key viewer text can each use a different weight.
+- **Panel font**: the settings panel.
+- **Game font**: the game's menus, HUD and level titles. Choose **Game default** to leave them unchanged.
 
 ## Game text
 
-With a game font chosen, two sliders tune it:
+With a game font chosen, you can also set:
 
-- **Scale** — text size relative to the game's.
-- **Line spacing** — the gap between lines.
+- **Game text size**: compared with the game's own size.
+- **Line spacing**: the gap between lines.
 
-Per-element weights live on the **Game UI** tab under **Element weights**; see [Game UI](game-ui.md#element-weights).
+Each part of the game's UI can have its own weight. See [Elements](game-ui.md#elements).
 
-Characters your font doesn't have fall back to the game's original font, so other scripts still render. Other mods' interfaces are left alone.
+If your font is missing a character, the game's original font is used for it. Topaz does not change other mods' text.

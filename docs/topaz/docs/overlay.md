@@ -1,69 +1,86 @@
 # Overlay
 
-The overlay is Topaz's in-game stat display: a column of stat rows on each side of the screen, the combo counter, timing scale, judgement counts, attempts and FPS.
+The overlay shows your stats during a level. Its settings are on the **Overlay** tab. Each stat is a card: click the card to open its settings, including **Enabled**. Highlighted cards are shown in the game.
 
-## Stat rows
+## Stats
 
-| Row | On by default | What it shows |
-|-----|---------------|---------------|
-| Progress | yes | How far through the level you are. |
-| Accuracy | no | Accuracy %. |
-| X-Accuracy | yes | X-accuracy %. |
-| BPM | yes | The level's BPM. |
-| Tile BPM | yes | The BPM of the tile you're on. |
-| KPS | no | Keys per second (tile BPM ÷ 60). |
+| Stat | On by default | Side | What it shows |
+|------|---------------|------|---------------|
+| Progress | yes | left | How far you are through the level. |
+| Accuracy | no | left | Accuracy %. |
+| X-Accuracy | yes | left | X-accuracy %. |
+| X-Score | no | left | The game's X-Score. Not available on game version 3.3. |
+| Timing Error | no | left | How early or late you hit, in milliseconds. |
+| BPM | yes | right | The level's BPM. |
+| Tile BPM | yes | right | The BPM of the current tile. |
+| KPS | yes | right | Keys per second (tile BPM ÷ 60). |
+| Song Duration | no | left | Elapsed time and length of the song. |
+| Level Duration | no | left | Elapsed time and length of the level. |
+| Progress Bar | yes | top edge | A thin bar that fills as you play. |
+| Best % | yes | left | Your furthest progress in a run from 0%. It can also sit with the attempts. |
 
-The **Show overlay** toggle controls all stat rows at once. It doesn't affect the combo counter, which has its own switch.
+Each stat can have its own:
 
-For each row you can choose:
+- **Label**: your own text in place of the built-in name.
+- **Position**: left or right.
+- **Colours**: a gradient over the value's range, or one colour. X-accuracy, tile BPM and KPS can copy the colours of a related stat.
 
-- **Side** — left or right. Progress, accuracy and X-accuracy start on the left; BPM, tile BPM and KPS on the right.
-- **Label** — replace the built-in name (`Progress`, `XAccuracy`, `TBPM`, …) with your own text.
-- **Colour** — a gradient across the value's range, or a solid colour.
+These settings apply to all stats:
 
-Settings shared by all rows:
+- **Separator text**: the text between a label and its value. The default is ` | `.
+- **Label weight** and **Value weight**: used when the font has those weights.
+- **Text shadow**: one switch and colour for all overlay text.
+- **Overlay scale**, **Row spacing** and **Decimal places**.
 
-- **Separator** — the text between a label and its value. Default ` | `.
-- **Label and value weights** — set label and value weights separately, when the font family has them. Labels default to Medium.
-- **Scale** — the size of both columns.
-- **Shadow** — one master switch and colour for every overlay text shadow.
+**Enable** at the top turns all stats on or off. The combo counter has its own switch.
 
 ### Default colours
 
 | Value | Gradient |
 |-------|----------|
 | Progress | Grey to blue, gold at 100%. |
-| Accuracy and X-accuracy | Red, orange, green, blue; gold at 100%. |
+| Accuracy and X-accuracy | Red, orange, green, blue, then gold at 100%. |
 | BPM, tile BPM and KPS | White to blue. |
-| Combo | White to blue, reaching blue at 1000. |
+| Combo | White to blue, full blue at 1000. |
 
 ## Timing scale and judgements
 
-The **timing scale** row and the **judgement counts** row sit at the bottom centre. Each has its own vertical offset and size, and the judgement counts have adjustable spacing.
+The timing scale and the judgement counts sit at the bottom centre. You can set the height and size of each, and the gap between the counts.
+
+## Timing graph
+
+The timing graph shows how many of your hits in this attempt were early or late, and by how much. It is off by default.
+
+- **Position**, **Width**, **Height** and **Rotation** place the graph.
+- **Range (ms, 0 = auto)** sets how much time the graph covers.
+- **Buckets** sets the number of columns.
+- **Separate results position** gives the graph a second place on the results screen. It moves there when you clear the level.
 
 ## Combo
 
-A **Perfect Combo** counter above the centre of the screen, with its own on/off switch independent of the stat rows.
+The combo counter sits above the centre of the screen. Any judgement other than Perfect breaks the combo.
 
-- **Text** — the label above the number; default `Perfect Combo`.
-- **Size** — overall size, plus separate sizes for the label and the number.
-- **Position** — vertical offset of the whole display, and of the label relative to the number.
-- **Pulse** — on every perfect hit, the number grows and the label lifts, then both settle. Set how far the label rises, how much the number grows, and how long it takes.
-- **Autoplay** — choose whether autoplayed tiles add to the combo. They never break it either way.
-- **Shadows and weights** — the label and number each have their own shadow and font weight. The number defaults to the family's heaviest weight.
-
-Any judgement other than Perfect breaks the combo.
+- **Text**: the label above the number. The default is `Perfect Combo`.
+- **Size** and **Y offset**: for the whole counter, the label and the number.
+- **Pulse animation**: on each perfect hit, the number grows and the label lifts.
+- **Count autoplay tiles**: whether autoplay adds to the combo. Autoplay never breaks it.
+- **Only XPerfect counts**: only X-Perfect hits add to the combo.
+- **Shadow** and **weight**: separate for the label and the number.
 
 ## Attempts
 
-**Attempts** counts your tries on each level, and the count is saved between sessions. **Full attempts** counts only the runs started from 0%, leaving checkpoint restarts out; it shows as a second row under Attempts.
+**Show attempts** counts your tries on each level. **Show full attempts** counts only runs that start from 0%. Both are off by default, and both counts are saved between sessions.
 
-Both are off by default. You can move the attempts display anywhere on screen. Counts live in `TopazAttempts.txt` in the mod folder.
+You can place the attempts anywhere on screen. **Reset current level** and **Reset all levels** clear the counts.
+
+## Moving things on screen
+
+Press **Edit positions on screen** to drag the overlay into place. See [Editing on screen](game-ui.md#editing-on-screen).
 
 ## FPS
 
-A frame-rate counter in the bottom-right corner.
+**Show FPS** is in the Prism settings window, and all Prism mods share it. Open the window with `Alt+P` (`Option+P` on a Mac), or `Alt+Shift+S` with older versions of PrismLib.
 
 ## Song title
 
-The song title isn't an overlay row, but Topaz can restyle it: set its size and vertical offset, and draw it in the overlay font. See [Game UI](game-ui.md#song-title).
+Topaz can also change the size, position and font of the song title. See [Game UI](game-ui.md#song-title).

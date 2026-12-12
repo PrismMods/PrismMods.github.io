@@ -1,45 +1,60 @@
 # Game UI
 
-Topaz can move, scale, hide and re-weight the game's own HUD, and hide parts of the interface outright.
+Topaz can move, resize, rotate and hide the game's own UI. These settings are on the **Game UI** tab.
 
 ## Editing on screen
 
-On the **Game UI** tab, press **Edit game UI on screen**. Each element gets a handle:
+Press **Edit UI on screen**. The buttons at the top switch between three layers: **Game UI**, **Overlay** and **Results**.
 
-- **Drag** a handle to move the element.
-- **Drag a corner** or use the **scroll wheel** to scale it.
+- **Drag** a handle to move an element.
+- **Drag a corner**, or **scroll**, to resize it.
+- **Turn the knob** to rotate it.
 - **Right-click** a handle to reset that element.
 
-Each element also has a visibility setting, and text elements such as the autoplay label have an alignment.
+While the editor is open, hidden elements are shown with sample text so you can place them.
 
-The editor works on the death percentage, the congratulations and strict-clear text, the results screen, the press-to-start prompt, the countdown, the difficulty and modifier displays, the autoplay label, and the hit error meter. While it's open, elements that are normally hidden are shown with sample text so you can place them.
+**Reset layout to Topaz defaults** and **Reset layout to game defaults** reset everything. A new install starts with Topaz's layout.
 
-Two buttons reset everything: **Reset layout to Topaz defaults** and **Reset layout to game defaults**. Fresh installs start from Topaz's curated layout.
+## Elements
 
-## Element weights
+Click a card under **Elements** to set an element's position, scale, weight and alignment, or to turn it off. Highlighted cards are shown in the game.
 
-**Element weights** sets the font weight for each text element — the ones above, the judgement popups, and the song title. Leave one on **Auto** to keep Topaz's choice. It applies when a [game font](fonts.md#game-text) is set.
+The elements are the death percentage, congratulations, strict clear, results, press to start, countdown, difficulty, modifiers and autoplay text. Judgements, the level name and the error meter also have cards, but you hide those under [Hide UI](#hide-ui).
+
+Weights only apply when a [game font](fonts.md#game-text) is set.
+
+## Results screen
+
+**Custom detailed results** splits the game's block of results into separate fields. Press **Edit results on screen** to place them. Each field has its own label, scale, rotation, spacing, alignment and colours.
+
+This follows the game's own "detailed results" setting. If that is off, the results are not shown.
 
 ## Song title
 
-The song title is handled separately on the **Tweaks** tab: set its scale and vertical offset, and choose whether it's drawn in the overlay font.
+Open the **Level Name** card to set the song title's position, scale and weight, and whether it uses the overlay font.
 
 ## Hide UI
 
-| Option | Hides |
-|--------|-------|
-| Hide all UI | Nearly all in-game UI. The other options are hidden while this is on. |
-| Hit error meter | The hit error bar. |
+| Option | What it hides |
+|--------|---------------|
+| Hide all UI | Almost all of the game's UI. The other options are not needed while this is on. |
+| Hit error meter | The bar that shows early and late hits. |
 | Autoplay text | The autoplay status text. |
 | Autoplay icon | The autoplay icon and button in the editor. |
-| No-fail | The no-fail icon. |
+| Autoplay controls | The autoplay controls hint. |
+| No-Fail | The no-fail icon. |
 | Difficulty | The difficulty display and selector. |
-| Judgements | The judgement popups — all of them, or one judgement at a time. |
 | Song title | The song title. |
+| Beta build text | The alpha or beta build text. |
+| Hide judgements | The judgement popups, all at once or by type. |
 
-The alpha/beta build text can be hidden too.
+## Custom countdown
+
+When you restart from a checkpoint, the countdown plays at the level's own tempo. On fast levels that is too quick to follow. **Misc → Slow the countdown** brings it into the range between **Minimum tempo** and **Maximum tempo** (400 to 600 BPM by default). The song keeps its pitch, and your first hit still lands on its beat. It is off by default.
 
 ## Tweaks
 
-- **Hide planet rings** — removes the dotted circle around each planet, everywhere rings are drawn.
-- **Autoplay pause key** — a key that pauses and resumes autoplay while you playtest in the editor. Off by default; `Space` when on, and rebindable.
+These are on the **Misc** tab.
+
+- **Preview volume %**: the volume of song previews in the custom level list.
+- **Hide planet orbit rings**: removes the dotted circle around each planet.
