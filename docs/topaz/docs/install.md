@@ -37,3 +37,8 @@ Topaz updates itself. When a newer release is out, a popup offers three choices:
 Your settings, key counts and attempts survive: the download carries only the mod itself, and nothing is deleted. Topaz saves everything before it installs.
 
 To update by hand, download the latest `Topaz.zip` and extract it over your install the same way you installed it.
+
+!!! warning "Good to know"
+    Mods and mod loaders can crash the game or make it unstable. After the game updates, uninstall your mod loader, then install it again once your mods support the new version.
+
+    Topaz isn't made by or affiliated with 7th Beat Games. **Major AI use:** AI tools wrote much of its code and documentation. People direct, review and test the work.

@@ -33,3 +33,8 @@ Downloads are checked against the SHA-256 digest GitHub publishes for the releas
 
 - **Settings → Updates** (`Ctrl+E`) shows the installed version and live status, with toggles for automatic checks and pre-releases, a **Check now** button, and a toast preview.
 - **It plays nicely with other mods.** The toast parks in the top-right corner, the same corner Quartz uses. When another mod's update toast is already there, Sapphire stacks below it instead of drawing on top, so both stay readable.
+
+!!! warning "Good to know"
+    Mods and mod loaders can crash the game or make it unstable. After the game updates, uninstall your mod loader, then install it again once your mods support the new version.
+
+    Sapphire isn't made by or affiliated with 7th Beat Games. **Major AI use:** AI tools wrote much of its code and documentation. People direct, review and test the work.
