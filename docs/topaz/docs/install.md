@@ -53,6 +53,6 @@ To update by hand, download the latest `Topaz.zip` and extract it over your copy
 
 ## Good to know
 
-- Mods and mod loaders can crash the game or make it unstable. After a game update, uninstall your mod loader. Install it again once your mods support the new version.
+- Mods and mod loaders can crash the game or make it unstable. If you run into problems, try playing without mods, reinstall your mod loader, or contact the mod's developers.
 - Topaz is unofficial. It is not made by or affiliated with 7th Beat Games.
 - **Major AI use:** AI tools wrote much of its code and documentation. People direct, review and test the work.

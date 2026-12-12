@@ -45,6 +45,6 @@ Each download is checked against the SHA-256 digest that GitHub publishes for it
 The **Updates** tab in `Ctrl+E` shows the installed and latest versions and the release notes. It has switches for **Check for updates automatically** and **Include pre-release builds**, and a **Check now** button.
 
 !!! warning "Good to know"
-    Mods and mod loaders can crash the game or make it unstable. After the game updates, uninstall your mod loader. Install it again once your mods support the new version.
+    Mods and mod loaders can crash the game or make it unstable. If you run into problems, try playing without mods, reinstall your mod loader, or contact the mod's developers.
 
     Sapphire isn't made by or affiliated with 7th Beat Games. **Major AI use:** AI tools wrote much of its code and documentation. People direct, review and test the work.
