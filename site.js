@@ -53,7 +53,7 @@ const STRINGS = {
 
     PAGE_TITLE: 'PrismMods — Mods for A Dance of Fire and Ice',
     PAGE_DESC: 'Quartz, Topaz, Sapphire and Amethyst: free, open-source mods for A Dance of Fire and Ice, and Celestine Client to install them.',
-    HOME_TAG: 'A\u00a0Dance\u00a0of\u00a0Fire\u00a0and\u00a0Ice: Reimagined',
+    HOME_TAG: 'A new start for A\u00a0Dance\u00a0of\u00a0Fire\u00a0and\u00a0Ice',
     LEDE: 'New ways to play, build levels and go online. Free, open-source mods, and a custom client.',
     MODS_HEADING: 'The mod collection',
     QUARTZ_BLURB: 'The all-in-one mod, and the place to start.',
