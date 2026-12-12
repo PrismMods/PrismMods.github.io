@@ -6,11 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="TOPAZ_TITLE">Topaz — PrismMods</title>
   <meta name="description" data-i18n="TOPAZ_DESC"
-    content="Topaz is the lite edition of Quartz for A Dance of Fire and Ice: in-game stats, a key viewer, custom fonts and a few quality-of-life fixes.">
+    content="Topaz is a lighter version of Quartz for A Dance of Fire and Ice, with stat overlays, a key viewer and custom fonts.">
   <meta name="color-scheme" content="light dark">
 
   <meta property="og:title" content="Topaz — PrismMods">
-  <meta property="og:description" content="Quartz's overlays and essentials, kept small.">
+  <meta property="og:description" content="A lighter version of Quartz with overlays and basic tools.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://prismmods.github.io/topaz/">
   <meta property="og:image" content="https://prismmods.github.io/cards/topaz.png">
@@ -86,7 +86,7 @@
     </section>
 
     <section class="statement">
-      <p><span data-i18n="TOPAZ_STATEMENT">Topaz is the lite version of Quartz: in-game stats, a key viewer, custom fonts and a few fixes. Most settings can be adjusted in detail.</span></p>
+      <p><span data-i18n="TOPAZ_STATEMENT">Topaz shows your stats and key presses, changes the game's fonts and lets you rearrange its UI. It has fewer features than Quartz.</span></p>
     </section>
 
     <section class="scene">
@@ -175,19 +175,19 @@
         <div class="step on" data-step="0">
           <div class="step-copy">
             <h2 data-i18n="TOPAZ_S1_TITLE">Overlay</h2>
-            <p data-i18n="TOPAZ_S1_BODY">Progress, accuracy, X-accuracy, BPM, timing scale, judgements, combo and attempts. Each can be turned on or off, positioned and coloured.</p>
+            <p data-i18n="TOPAZ_S1_BODY">Progress, accuracy, BPM, KPS, judgements, combo, attempts and more. Each has its own switch, position and colours.</p>
           </div>
         </div>
         <div class="step" data-step="1">
           <div class="step-copy">
             <h2 data-i18n="TOPAZ_S2_TITLE">Key viewer</h2>
-            <p data-i18n="TOPAZ_S2_BODY">Hand and foot presets, key rain, ghost keys and saved press counts. Imports and exports DM Note presets.</p>
+            <p data-i18n="TOPAZ_S2_BODY">Shows your hand and foot keys, with key rain, ghost keys and saved press counts.</p>
           </div>
         </div>
         <div class="step" data-step="2">
           <div class="step-copy">
             <h2 data-i18n="TOPAZ_S3_TITLE">Game UI</h2>
-            <p data-i18n="TOPAZ_S3_BODY">The game's own HUD elements can be moved, scaled or hidden, and its text can use a custom font.</p>
+            <p data-i18n="TOPAZ_S3_BODY">Move, resize, rotate or hide the game's own UI on screen, including the results screen.</p>
           </div>
         </div>
       </div>
@@ -197,27 +197,33 @@
       <h2 id="more-heading" data-i18n="MORE_HEADING">Other features</h2>
       <ul class="more-list">
         <li><a href="docs/input/"><span class="more-name" data-i18n="TOPAZ_F_LIMITER">Key limiter</span>
-            <span class="more-line" data-i18n="TOPAZ_F_LIMITER_LINE">Only selected keys count as input.</span></a></li>
+            <span class="more-line" data-i18n="TOPAZ_F_LIMITER_LINE">Only the keys you choose count as input.</span></a></li>
         <li><a href="docs/input/#chatter-blocker"><span class="more-name" data-i18n="TOPAZ_F_CHATTER">Chatter blocker</span>
-            <span class="more-line" data-i18n="TOPAZ_F_CHATTER_LINE">Ignores repeat presses that come too quickly.</span></a></li>
+            <span class="more-line" data-i18n="TOPAZ_F_CHATTER_LINE">Ignores a second press that comes too soon after the first.</span></a></li>
         <li><a href="docs/fonts/"><span class="more-name" data-i18n="TOPAZ_F_FONTS">Custom fonts</span>
-            <span class="more-line" data-i18n="TOPAZ_F_FONTS_LINE">Font packs or your own .ttf and .otf files, for the overlay and game text.</span></a></li>
+            <span class="more-line" data-i18n="TOPAZ_F_FONTS_LINE">Font packs, your own .ttf and .otf files, or the fonts on your computer.</span></a></li>
         <li><a href="docs/game-ui/#hide-ui"><span class="more-name" data-i18n="TOPAZ_F_HIDE">Hide UI</span>
-            <span class="more-line" data-i18n="TOPAZ_F_HIDE_LINE">Hides the HUD, hit error meter, autoplay text, judgements, song title and more.</span></a></li>
+            <span class="more-line" data-i18n="TOPAZ_F_HIDE_LINE">Hides the hit error meter, autoplay text, judgements, song title and more.</span></a></li>
+        <li><a href="docs/game-ui/#custom-countdown"><span class="more-name" data-i18n="TOPAZ_F_COUNTDOWN">Custom countdown</span>
+            <span class="more-line" data-i18n="TOPAZ_F_COUNTDOWN_LINE">Slows the checkpoint countdown on fast levels.</span></a></li>
+        <li><a href="docs/overlay/#timing-graph"><span class="more-name" data-i18n="TOPAZ_F_GRAPH">Timing graph</span>
+            <span class="more-line" data-i18n="TOPAZ_F_GRAPH_LINE">Shows how early or late your hits were.</span></a></li>
         <li><a href="docs/overlay/#attempts"><span class="more-name" data-i18n="TOPAZ_F_ATTEMPTS">Attempts</span>
-            <span class="more-line" data-i18n="TOPAZ_F_ATTEMPTS_LINE">Attempt counts per level, saved between sessions.</span></a></li>
+            <span class="more-line" data-i18n="TOPAZ_F_ATTEMPTS_LINE">Counts your tries on each level and keeps your best progress.</span></a></li>
         <li><a href="docs/key-viewer/#dm-note-presets"><span class="more-name" data-i18n="TOPAZ_F_DMNOTE">DM Note presets</span>
-            <span class="more-line" data-i18n="TOPAZ_F_DMNOTE_LINE">Imports and exports DM Note key viewer presets.</span></a></li>
+            <span class="more-line" data-i18n="TOPAZ_F_DMNOTE_LINE">Imports and exports key viewer presets from DM Note.</span></a></li>
+        <li><a href="docs/troubleshooting/#profiles"><span class="more-name" data-i18n="TOPAZ_F_PROFILES">Profiles</span>
+            <span class="more-line" data-i18n="TOPAZ_F_PROFILES_LINE">Saves all of Topaz's settings to switch between.</span></a></li>
         <li><a href="docs/troubleshooting/"><span class="more-name" data-i18n="TOPAZ_F_TOOLS">Log viewer and reload</span>
-            <span class="more-line" data-i18n="TOPAZ_F_TOOLS_LINE">In-game log viewer and one-click reload.</span></a></li>
+            <span class="more-line" data-i18n="TOPAZ_F_TOOLS_LINE">Read Topaz's log or reload it without leaving the game.</span></a></li>
         <li><a href="docs/install/#updating"><span class="more-name" data-i18n="TOPAZ_F_UPDATES">Updates</span>
-            <span class="more-line" data-i18n="TOPAZ_F_UPDATES_LINE">Checks for new releases and installs them.</span></a></li>
+            <span class="more-line" data-i18n="TOPAZ_F_UPDATES_LINE">Checks for new versions and installs them.</span></a></li>
       </ul>
     </section>
 
     <section class="get" aria-labelledby="get-heading">
       <h2 id="get-heading" data-i18n="GET_HEADING">Install</h2>
-      <p class="get-note" data-i18n="TOPAZ_GET_NOTE">Requires A Dance of Fire and Ice 3.3.0 or later. Runs on UnityModManager, or on MelonLoader with UMMCompat.</p>
+      <p class="get-note" data-i18n="TOPAZ_GET_NOTE">For game versions 2.9.8, 3.3 and 3.4. Runs on UnityModManager, or on MelonLoader with UMMCompat.</p>
       <p class="get-links">
         <a class="btn btn-gem" href="https://github.com/PrismMods/Topaz/releases/latest"
           data-i18n="BTN_DOWNLOAD">Download</a>
@@ -239,8 +245,8 @@
 
   <footer class="foot">
     <p><a href="https://github.com/PrismMods">github.com/PrismMods</a></p>
-    <p data-i18n="FOOTER_NOTE">Community mods. Not affiliated with 7th Beat Games.</p>
-    <p data-i18n="FOOTER_SAFETY">Mods and mod loaders can crash the game. After the game updates, uninstall your mod loader, then install it again once your mods support the new version.</p>
+    <p data-i18n="FOOTER_NOTE">Unofficial community mods. Not affiliated with 7th Beat Games.</p>
+    <p data-i18n="FOOTER_SAFETY">Mods and mod loaders can crash the game. After a game update, uninstall your mod loader. Install it again once your mods support the new version.</p>
     <p data-i18n="FOOTER_AI">Major AI use: AI tools wrote much of the code, text and graphics of these projects and this site. People direct, review and test the work.</p>
   </footer>
 
