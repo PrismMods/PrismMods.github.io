@@ -151,7 +151,7 @@ const STRINGS = {
     SAPPHIRE_F_DECO_LINE: 'Decorations as thumbnails, with your own folders. Edit several at once.',
     SAPPHIRE_F_MODES: 'Edit and Play mode',
     SAPPHIRE_F_MODES_LINE: 'Switches between a layout for charting and one for playtesting.',
-    SAPPHIRE_GET_NOTE: 'Alpha version, for game versions 2.9.8, 3.3 and 3.4. Runs on UnityModManager, or on MelonLoader with UMMBridge.',
+    SAPPHIRE_GET_NOTE: 'Alpha version, for game version 3.3 and later. Runs on UnityModManager, or on MelonLoader with UMMBridge.',
 
     TOPAZ_TITLE: 'Topaz — PrismMods',
     TOPAZ_DESC: 'Topaz is a lighter version of Quartz for A Dance of Fire and Ice, with stat overlays, a key viewer and custom fonts.',
@@ -184,7 +184,7 @@ const STRINGS = {
     TOPAZ_F_TOOLS_LINE: 'Read Topaz\'s log or reload it without leaving the game.',
     TOPAZ_F_UPDATES: 'Updates',
     TOPAZ_F_UPDATES_LINE: 'Checks for new versions and installs them.',
-    TOPAZ_GET_NOTE: 'For game versions 2.9.8, 3.3 and 3.4. Runs on UnityModManager, or on MelonLoader with UMMBridge.',
+    TOPAZ_GET_NOTE: 'For game version 3.3 and later. Runs on UnityModManager, or on MelonLoader with UMMBridge.',
 
     AMETHYST_TITLE: 'Amethyst — PrismMods',
     AMETHYST_DESC: 'Amethyst is an online multiplayer mod for A Dance of Fire and Ice. It is in development.',
@@ -397,7 +397,7 @@ const STRINGS = {
     SAPPHIRE_F_DECO_LINE: '장식을 썸네일로 보고 폴더로 정리합니다. 여러 개를 한 번에 편집합니다.',
     SAPPHIRE_F_MODES: '편집 모드와 플레이 모드',
     SAPPHIRE_F_MODES_LINE: '차팅용 화면과 플레이테스트용 화면을 전환합니다.',
-    SAPPHIRE_GET_NOTE: '알파 버전이며 게임 버전 2.9.8, 3.3, 3.4를 지원합니다. UnityModManager 또는 UMMBridge를 설치한 MelonLoader에서 실행됩니다.',
+    SAPPHIRE_GET_NOTE: '알파 버전이며 게임 버전 3.3 이상을 지원합니다. UnityModManager 또는 UMMBridge를 설치한 MelonLoader에서 실행됩니다.',
 
     TOPAZ_TITLE: 'Topaz — PrismMods',
     TOPAZ_DESC: 'Topaz는 불과 얼음의 춤을 위한 Quartz의 경량 버전입니다. 통계 오버레이, 키뷰어, 커스텀 폰트를 담았습니다.',
@@ -430,7 +430,7 @@ const STRINGS = {
     TOPAZ_F_TOOLS_LINE: '게임 안에서 Topaz의 로그를 보고 모드를 다시 로드합니다.',
     TOPAZ_F_UPDATES: '업데이트',
     TOPAZ_F_UPDATES_LINE: '새 버전을 확인하고 설치합니다.',
-    TOPAZ_GET_NOTE: '게임 버전 2.9.8, 3.3, 3.4를 지원합니다. UnityModManager 또는 UMMBridge를 설치한 MelonLoader에서 실행됩니다.',
+    TOPAZ_GET_NOTE: '게임 버전 3.3 이상을 지원합니다. UnityModManager 또는 UMMBridge를 설치한 MelonLoader에서 실행됩니다.',
 
     AMETHYST_TITLE: 'Amethyst — PrismMods',
     AMETHYST_DESC: 'Amethyst는 불과 얼음의 춤을 위한 온라인 멀티플레이어 모드이며, 개발 중입니다.',
