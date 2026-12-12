@@ -36,7 +36,7 @@ Right-click a picked tile for **Create multitrack from picked tiles**, **Beat dr
 
 ## Flip and rotate
 
-When you flip or rotate several tiles with the game's keys, the positions in their events (MoveTrack, MoveCamera, MoveDecorations and others) turn with them. To stop this, turn off **Flip moves tile-position events too** in `Ctrl+E` → **Features**.
+When you flip or rotate several tiles with the game's keys, the positions in their events (MoveTrack, MoveCamera, MoveDecorations and others) turn with them. To stop this, turn off **Flip moves tile-position events too** in `Alt+E` → **Features**.
 
 ## Hidden midspins
 

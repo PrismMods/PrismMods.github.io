@@ -6,11 +6,11 @@ Sapphire is a mod for the level editor of **A Dance of Fire and Ice**. It adds a
 [First steps](first-steps.md){ .md-button }
 
 !!! note "Alpha"
-    Sapphire is in alpha. These pages describe version 1.0.0-a11.
+    Sapphire is in alpha. These pages describe version 1.0.0-a12.
 
 ## Compatibility
 
-One download works on game versions 2.9.8, 3.3.x and 3.4. If a game version lacks something a feature needs, only that feature turns off.
+Sapphire works on game version **3.3** and later. On 2.9.8, use [1.0.0-a11](https://github.com/PrismMods/Sapphire/releases/tag/v1.0.0-a11). If a game version lacks something a feature needs, only that feature turns off.
 
 Levels made with Sapphire play in the game without the mod. Level variables are saved as plain numbers, scripts become ordinary events, and multitracks, folders and tempo maps are kept in editor comments.
 

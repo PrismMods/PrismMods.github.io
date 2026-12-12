@@ -17,7 +17,7 @@ To open it, right-click the tile the track starts from and choose **Edit multitr
 
 **Back to main** returns to the level and writes your changes as one undo step. The chip at the top does the same, and so does `Esc` with nothing selected. While you are in the track editor, undo only affects the track.
 
-You can set a key for **Multitrack: edit as track / back** in `Ctrl+E` → **Keybinds** → **Tools**. It has none by default.
+You can set a key for **Multitrack: edit as track / back** in `Alt+E` → **Keybinds** → **Tools**. It has none by default.
 
 ### Quick edit
 

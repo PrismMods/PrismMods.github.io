@@ -1,12 +1,12 @@
 # Keybindings
 
-These are the defaults. Change them in `Ctrl+E` → **Keybinds**: click a key, then press the new one. `Shift` and `Alt` are saved with it. **Reset all keybinds** brings the defaults back.
+These are the defaults. Change them in `Alt+E` → **Keybinds**: click a key, then press the new one. `Shift` and `Alt` are saved with it. **Reset all keybinds** brings the defaults back.
 
 ## Editor
 
 | Key | When | Action |
 |-----|------|--------|
-| `Ctrl+E` | anywhere | Open or close the settings. On macOS this is Control, not Command. |
+| `Alt+E` | anywhere | Open or close the settings. On a Mac this is `Option+E`. Versions up to 1.0.0-a11 use `Ctrl+E`. |
 | `W` `A` `S` `D` | no tile selected | Pan the camera |
 | `1`–`9` | tile selected | Switch to that event in the palette. Press again to add it. |
 | `Enter` | tile selected | Add the current event |
@@ -41,7 +41,7 @@ These are the defaults. Change them in `Ctrl+E` → **Keybinds**: click a key, t
 
 ## Toolbar digits
 
-The digits can also pick toolbar tools while no tile is selected. This is off by default, so a stray key can't change your tool. To use it, turn off **Remove toolbar shortcuts** in `Ctrl+E`.
+The digits can also pick toolbar tools while no tile is selected. This is off by default, so a stray key can't change your tool. To use it, turn off **Remove toolbar shortcuts** in `Alt+E`.
 
 ## Prism windows
 

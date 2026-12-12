@@ -6,7 +6,7 @@ Topaz is a lighter version of [Quartz](https://quartzz.xyz/) for **A Dance of Fi
 
 ## Opening the settings
 
-Press `Ctrl+T` in the game. Versions after 1.3.6 use `Alt+T` (`Option+T` on a Mac).
+Press `Alt+T` in the game (`Option+T` on a Mac). Versions up to 1.3.6 use `Ctrl+T`.
 
 The switch under the tabs turns all of Topaz on or off. When it is off, Topaz changes nothing in the game, but you can still open the panel.
 
@@ -23,4 +23,4 @@ The switch under the tabs turns all of Topaz on or off. When it is off, Topaz ch
 
 ## Game versions
 
-Topaz 1.3.6 works on game versions **2.9.8**, **3.3** and **3.4**, from the same download. Game version 3.3 has no X-Score, so Topaz hides that stat there.
+Topaz works on game version **3.3** and later. On 2.9.8, use [Topaz 1.3.6](https://github.com/PrismMods/Topaz/releases/tag/v1.3.6). Game version 3.3 has no X-Score, so Topaz hides that stat there.

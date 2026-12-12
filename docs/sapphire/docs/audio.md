@@ -62,7 +62,7 @@ Drag a point on the line to move it. Hold `Shift` to change only the BPM, or `Al
 
 To make a rit or an accel, select the tiles, set **From → To BPM** and a shape, then press **Add ramp**. The chart after it stays at the new tempo. Turn on **then back to old tempo** to return to the earlier one.
 
-With a map in the level, the metronome, the chart analysis and the [angle readout](playback.md#angle-readout) follow it. **Tempo map** in `Ctrl+E` → **Features** turns the feature off.
+With a map in the level, the metronome, the chart analysis and the [angle readout](playback.md#angle-readout) follow it. **Tempo map** in `Alt+E` → **Features** turns the feature off.
 
 ## Chart analysis
 

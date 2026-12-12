@@ -1,8 +1,8 @@
 # Experimental tools
 
-These tools are off by default. Turn on **Experimental tools** in `Ctrl+E` → **Features**. They write ordinary game events, and each action is one undo step.
+These tools are off by default. Turn on **Experimental tools** in `Alt+E` → **Features**. They write ordinary game events, and each action is one undo step.
 
-They have no keys by default. Set them in `Ctrl+E` → **Keybinds** → **Experimental**.
+They have no keys by default. Set them in `Alt+E` → **Keybinds** → **Experimental**.
 
 [Multitrack](multitrack.md) used to be here. It now works without this setting.
 

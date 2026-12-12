@@ -1,6 +1,6 @@
 # Install
 
-Topaz works on game versions **2.9.8**, **3.3** and **3.4**. It runs on UnityModManager, or on MelonLoader with the UMMBridge plugin.
+Topaz works on game version **3.3** and later. On 2.9.8, use [Topaz 1.3.6](https://github.com/PrismMods/Topaz/releases/tag/v1.3.6). It runs on UnityModManager, or on MelonLoader with the UMMBridge plugin.
 
 [Download Topaz](https://github.com/PrismMods/Topaz/releases/latest){ .md-button .md-button--primary }
 
@@ -16,7 +16,7 @@ In Steam, right-click **A Dance of Fire and Ice** in your Library and choose **M
 2. Download `Topaz.zip` from the releases page.
 3. Open the zip and drag the `Topaz` folder into the `Mods` folder in your game folder.
 4. Start the game and turn on **Topaz** in the UMM menu.
-5. Press `Ctrl+T` to open the settings. Versions after 1.3.6 use `Alt+T` (`Option+T` on a Mac).
+5. Press `Alt+T` to open the settings (`Option+T` on a Mac). Versions up to 1.3.6 use `Ctrl+T`.
 
 ## MelonLoader
 

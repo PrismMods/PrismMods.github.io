@@ -43,6 +43,6 @@ The **CAM** tab shows MoveCamera events in three lanes: **Position**, **Rotation
 
 The **AUDIO** track at the foot of the timeline shows the song's waveform, lined up with the events and the level offset.
 
-**♪ AUDIO** shows or hides it. If the song isn't loaded yet, clicking it loads the song. The button lights up while the track is shown or loading. **Song waveform** in `Ctrl+E` is the same switch.
+**♪ AUDIO** shows or hides it. If the song isn't loaded yet, clicking it loads the song. The button lights up while the track is shown or loading. **Song waveform** in `Alt+E` is the same switch.
 
 To find the tempo or the offset, open the [Audio window](audio.md).

@@ -2,7 +2,7 @@
 
 Quick chart mode gives the most used events one key each. Turn it on with `Shift+K` or the last tool on the toolbar. The timeline slides away while it is on.
 
-The keys work in the editor, and not while you type in a field. You can change them in `Ctrl+E` → **Keybinds**. Hover the toolbar button to see the current ones.
+The keys work in the editor, and not while you type in a field. You can change them in `Alt+E` → **Keybinds**. Hover the toolbar button to see the current ones.
 
 | Key | Action |
 |-----|--------|
@@ -51,4 +51,4 @@ The run is drawn half transparent after the selected tile while you type, up to 
 
 The game's own angle field also becomes a one-line angle pad, outside quick chart mode too. It previews the run, and `Enter` places it after the selected tile.
 
-It is on by default. Turn off **Angle pad as angle input** in `Ctrl+E` → **Features** to get the game's field back. **Fixed-size angle input** keeps it the same size when you zoom the level.
+It is on by default. Turn off **Angle pad as angle input** in `Alt+E` → **Features** to get the game's field back. **Fixed-size angle input** keeps it the same size when you zoom the level.

@@ -1,6 +1,6 @@
 # Install
 
-Sapphire is a UnityModManager mod. It also runs under MelonLoader with the UMMBridge plugin.
+Sapphire works on game version **3.3** and later. It is a UnityModManager mod. It also runs under MelonLoader with the UMMBridge plugin.
 
 [Download Sapphire](https://github.com/PrismMods/Sapphire/releases){ .md-button .md-button--primary }
 
@@ -42,7 +42,7 @@ Sapphire checks its GitHub releases once per session and shows a notification wh
 
 Each download is checked against the SHA-256 digest that GitHub publishes for it.
 
-The **Updates** tab in `Ctrl+E` shows the installed and latest versions and the release notes. It has switches for **Check for updates automatically** and **Include pre-release builds**, and a **Check now** button.
+The **Updates** tab in `Alt+E` shows the installed and latest versions and the release notes. It has switches for **Check for updates automatically** and **Include pre-release builds**, and a **Check now** button.
 
 !!! warning "Good to know"
     Mods and mod loaders can crash the game or make it unstable. If you run into problems, try playing without mods, reinstall your mod loader, or contact the mod's developers.

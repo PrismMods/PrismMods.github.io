@@ -3,7 +3,7 @@
 Install Sapphire and open the level editor. These three controls are always there:
 
 - **Power button**, in the top-right corner. It turns all of Sapphire off and on. Off gives you the game's own editor.
-- **Settings**, on `Ctrl+E`. The tabs are **Features**, **Keybinds**, **Updates** and **Misc**. Rows with a `?` badge explain themselves when you hover them.
+- **Settings**, on `Alt+E`. The tabs are **Features**, **Keybinds**, **Updates** and **Misc**. Rows with a `?` badge explain themselves when you hover them.
 - **`?`**, beside the name of the active tool. It opens the manual inside the editor.
 
 ## The toolbar
@@ -24,7 +24,7 @@ The [event timeline](timeline.md) along the bottom shows every event at its time
 
 ## Key hints
 
-Text in the bottom-right corner lists keys you can use right now. A key leaves the list once you have used it three times in a session. The **Keybinds** tab in `Ctrl+E` has the full list, and so does [Keybindings](keybindings.md).
+Text in the bottom-right corner lists keys you can use right now. A key leaves the list once you have used it three times in a session. The **Keybinds** tab in `Alt+E` has the full list, and so does [Keybindings](keybindings.md).
 
 ## Testing your level
 
