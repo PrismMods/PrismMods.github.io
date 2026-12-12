@@ -590,23 +590,31 @@ const topazPrism = ({ w, d, length, roof, tip = 0, bevel = 0, heel = 0 }) => {
   return solid({ ...shape, tint: shape.v.map(([, y]) => y / ridge(w)) });
 };
 
-// Celestine here is a four-sided prism, a lozenge `w` by `d` from middle to
-// corner, under a sharp point: four diamond faces, each standing on a corner
-// of the prism, `tip` from the corners up to the point. `turn` spins it about
-// its own length (degrees). Tint runs from 0 at the foot to 1 at the point.
-const celestinePoint = ({ w, d, length, tip, turn = 0 }) => {
-  const at = (x, y, z) => { const a = (turn * Math.PI) / 180; return [x * Math.cos(a) + z * Math.sin(a), y, z * Math.cos(a) - x * Math.sin(a)]; };
-  const corners = [[w, 0], [0, d], [-w, 0], [0, -d]], next = (i) => (i + 1) % 4;
-  const v = [
-    ...corners.map(([x, z]) => at(x, 0, z)),
-    ...corners.map(([x, z]) => at(x, length, z)),
-    // Neighbouring diamonds meet half way along each side, half way up.
-    ...corners.map(([x, z], i) => at((x + corners[next(i)][0]) / 2, length + tip / 2, (z + corners[next(i)][1]) / 2)),
-    at(0, length + tip, 0),
-  ];
-  const f = [[0, 1, 2, 3]];
-  for (let i = 0; i < 4; i++) f.push([i, next(i), 4 + next(i), 8 + i, 4 + i], [4 + next(i), 8 + next(i), 12, 8 + i]);
-  return solid({ v, f, tint: v.map(([, y]) => y / (length + tip)) });
+// Celestine here is a four-sided crystal, a lozenge `w` by `d` from middle to
+// corner at its shoulders, `length` up. Above them is a sharp point, `tip`
+// higher: four diamond faces, each standing on a corner. Below, the sides close
+// in toward a spot `root` under the floor. `turn` spins it about its own length
+// (degrees). It is planted like `bouquet`, then cut level at the floor, so a
+// cluster rests flat however its crystals lean. Tint runs from 0 at the floor
+// to 1 at the point.
+const celestinePoint = ({ w, d, length, tip, root, turn = 0 }, toward, out, lean) => {
+  const a = (turn * Math.PI) / 180, next = (i) => (i + 1) % 4;
+  const spin = ([x, y, z]) => [x * Math.cos(a) + z * Math.sin(a), y, z * Math.cos(a) - x * Math.sin(a)];
+  const top = [0, length + tip, 0], aim = [0, -root, 0];
+  const ring = [[w, length, 0], [0, length, d], [-w, length, 0], [0, length, -d]];
+  // Neighbouring diamonds share an edge that runs down from the point until it
+  // meets the side below, so every face stays flat.
+  const meets = ring.map((p, i) => {
+    const q = ring[next(i)], n = cross(sub(q, p), sub(aim, p));
+    const down = sub(add(scale(add(p, q), 0.5), [0, tip / 2, 0]), top);
+    return add(top, scale(down, dot(sub(p, top), n) / dot(down, n)));
+  });
+  const v = [...ring, ...meets, top, aim].map(spin), f = [];
+  for (let i = 0; i < 4; i++) f.push([next(i), 4 + next(i), 8, 4 + i], [9, next(i), 4 + i, i]);
+  // The page's down, as the leaning crystal sees it.
+  const b = (toward * Math.PI) / 180, rz = -lean * Math.cos(b), rx = lean * Math.sin(b);
+  const shape = slice({ v, f }, [-Math.sin(rz) * Math.cos(rx), -Math.cos(rz) * Math.cos(rx), Math.sin(rx)], 0);
+  return bouquet(solid({ ...shape, tint: shape.v.map(([, y]) => Math.max(0, y / (length + tip))) }), toward, out, lean);
 };
 
 // `pale` is how far glass leans toward clear, `milk` how cloudy it is, and
@@ -653,14 +661,17 @@ const CRYSTALS = {
       bouquet(quartzPoint({ r: 0.12, length: 0.45, tip: 0.2, step: 0.3 }), 340, 0.36, 0.38),
     ],
   },
-  // Celestine: a few large, clear crystals, all sharp points.
+  // Celestine: a cluster of large, clear crystals, sharp at the tips,
+  // closing in below and grown into one another at a level base.
   celestine: {
-    pitch: 0.2, pale: 0.25, milk: 0.1, fade: 0.5, parts: [
-      bouquet(celestinePoint({ w: 0.6, d: 0.5, length: 1.1, tip: 1.1, turn: 20 }), 0, 0, 0.04),
-      bouquet(celestinePoint({ w: 0.46, d: 0.38, length: 0.7, tip: 0.85, turn: 50 }), 15, 0.5, 0.42),
-      bouquet(celestinePoint({ w: 0.42, d: 0.36, length: 0.6, tip: 0.8, turn: 0 }), 165, 0.5, 0.46),
-      bouquet(celestinePoint({ w: 0.34, d: 0.28, length: 0.4, tip: 0.6, turn: 30 }), 255, 0.5, 0.42),
-      bouquet(celestinePoint({ w: 0.36, d: 0.3, length: 0.45, tip: 0.65, turn: 70 }), 80, 0.48, 0.4),
+    pitch: 0.2, pale: 0.25, milk: 0.1, fade: 0.45, parts: [
+      celestinePoint({ w: 0.66, d: 0.56, length: 1, tip: 1.1, root: 1.6, turn: 20 }, 0, 0, 0.04),
+      celestinePoint({ w: 0.5, d: 0.42, length: 0.7, tip: 0.85, root: 1.3, turn: 50 }, 15, 0.425, 0.5),
+      celestinePoint({ w: 0.46, d: 0.4, length: 0.6, tip: 0.8, root: 1.3, turn: 0 }, 165, 0.425, 0.54),
+      celestinePoint({ w: 0.38, d: 0.32, length: 0.4, tip: 0.6, root: 1.2, turn: 30 }, 255, 0.425, 0.48),
+      celestinePoint({ w: 0.4, d: 0.34, length: 0.45, tip: 0.65, root: 1.2, turn: 70 }, 85, 0.41, 0.46),
+      celestinePoint({ w: 0.34, d: 0.29, length: 0.28, tip: 0.5, root: 1.1, turn: 10 }, 210, 0.425, 0.5),
+      celestinePoint({ w: 0.34, d: 0.29, length: 0.32, tip: 0.52, root: 1.1, turn: 55 }, 315, 0.425, 0.5),
     ],
   },
 };
