@@ -16,7 +16,7 @@ Profiles are `.xml` files. **Open profiles folder** shows them, so you can copy 
 
 **Misc → View log** opens the log in the game. To reload Topaz without restarting, turn on **Misc → Debug mode** and press **Force reload**.
 
-Include these files when you report a problem:
+Include these files when you report a problem. To find the game folder, right-click the game in Steam and choose **Manage → Browse local files**.
 
 | Log | Where |
 |-----|-------|
@@ -27,7 +27,7 @@ Include these files when you report a problem:
 
 ## Two copies installed
 
-UnityModManager loads Topaz from `Mods/Topaz`, and MelonLoader with UMMCompat loads it from `UMMMods/Topaz`. If both exist, Topaz asks which loader you use and offers to delete the other copy. If that copy is the one running, Topaz first moves your settings, key counts and attempts to the copy you keep.
+UnityModManager loads Topaz from `Mods/Topaz`, and MelonLoader with UMMBridge loads it from `UMMMods/Topaz`. If both exist, Topaz asks which loader you use and offers to delete the other copy. If that copy is the one running, Topaz first moves your settings, key counts and attempts to the copy you keep.
 
 ## An update fails
 

@@ -1,24 +1,35 @@
 # Install
 
-Topaz works on game versions **2.9.8**, **3.3** and **3.4**. It runs on UnityModManager, or on MelonLoader with the UMMCompat plugin.
+Topaz works on game versions **2.9.8**, **3.3** and **3.4**. It runs on UnityModManager, or on MelonLoader with the UMMBridge plugin.
 
 [Download Topaz](https://github.com/PrismMods/Topaz/releases/latest){ .md-button .md-button--primary }
 
 On macOS and Linux, [Celestine Client](https://prismmods.github.io/celestine/) can set up a mod loader for you.
 
+## Find your game folder
+
+In Steam, right-click **A Dance of Fire and Ice** in your Library and choose **Manage → Browse local files**. The window that opens is the game folder. Mods go inside it.
+
 ## UnityModManager
 
 1. Set up UnityModManager for A Dance of Fire and Ice.
 2. Download `Topaz.zip` from the releases page.
-3. Extract it into `…/A Dance of Fire and Ice/Mods/`.
+3. Open the zip and drag the `Topaz` folder into the `Mods` folder in your game folder.
 4. Start the game and turn on **Topaz** in the UMM menu.
 5. Press `Ctrl+T` to open the settings. Versions after 1.3.6 use `Alt+T` (`Option+T` on a Mac).
 
 ## MelonLoader
 
-1. Install the UMMCompat plugin.
-2. Download `Topaz.zip` and extract it into `…/A Dance of Fire and Ice/UMMMods/`.
+1. Get the [UMMBridge](https://github.com/modlist-org/UMMBridge/releases/latest) plugin. Celestine Client installs it together with MelonLoader on macOS and Linux. On Windows, follow [Installing UMMBridge on Windows](#installing-ummbridge-on-windows).
+2. Download `Topaz.zip`, open it and drag the `Topaz` folder into the `UMMMods` folder in your game folder. If there is no `UMMMods` folder, make one.
 3. Start the game and open the settings with the same keys as above.
+
+### Installing UMMBridge on Windows
+
+1. Close the game and [open your game folder](#find-your-game-folder). If its `Plugins` folder has `UMMCompat.dll`, delete that file. UMMBridge replaces it, and the two together crash the game.
+2. Download [`UMMBridge.zip`](https://github.com/modlist-org/UMMBridge/releases/latest/download/UMMBridge.zip). In your Downloads folder, right-click it and choose **Extract All**.
+3. You get two folders, `Plugins` and `__gamename___Data`. Rename `__gamename___Data` to `A Dance of Fire and Ice_Data`.
+4. Drag both folders into the game folder. Windows merges them with the ones that are there.
 
 !!! warning "Keep one copy"
     UnityModManager loads Topaz from `Mods/Topaz`, and MelonLoader loads it from `UMMMods/Topaz`. If both exist, Topaz asks which loader you use and offers to delete the other copy. Your settings, key counts and attempts are kept. See [Two copies installed](troubleshooting.md#two-copies-installed).
