@@ -1,6 +1,6 @@
 /* PrismMods — landing page and one page per mod.
-   One idea: white light in, spectrum out. On the home page the spectrum appears
-   exactly twice — as the rule under the hero, and as one edge per mod row. Each
+   One idea: white light in, spectrum out. On the home page the spectrum is the
+   rule under the hero, then the crystal tiles of the mods it is made of. Each
    mod page takes a single colour from it. Everything else is graphite on paper. */
 
 /* ---------- tokens ---------- */
@@ -26,6 +26,8 @@
 
   --measure: 68rem;
   --pad: clamp(1.25rem, 5vw, 3.5rem);
+  --column: min(100% - 2 * var(--pad), var(--measure) - 2 * var(--pad));   /* what rules span */
+  --display: clamp(3.25rem, 1.8rem + 6vw, 6rem);
   --bar-h: 4.85rem;           /* 1.35rem padding each side + the 34px toggle */
 
   --sans: "Geist", "Pretendard Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -110,6 +112,12 @@
   --fringe-b: rgba(255, 66, 148, 0.54);
 }
 
+/* Gem colours are picked as fills. As small text they need this much ink to
+   clear 4.5:1 on paper. */
+[style*="--gem"] {
+  --gem-ink: color-mix(in oklab, var(--gem) 60%, var(--ink));
+}
+
 /* ---------- base ---------- */
 
 * {
@@ -133,6 +141,11 @@ body {
 
 a {
   color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--gem, var(--ring)) 35%, transparent);
 }
 
 :focus-visible {
@@ -179,27 +192,35 @@ a {
   text-decoration: none;
 }
 
+.mark b {
+  font-weight: inherit;
+}
+
 .mark span {
   color: var(--muted);
   font-weight: 500;
 }
 
 .mark-glyph {
-  width: 15px;
-  height: 15px;
+  width: 20px;
+  height: 20px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2.5;
+  stroke-width: 3;
+  stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .bar-nav {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: clamp(0.9rem, 4.5vw, 1.25rem);
+  white-space: nowrap;
 }
 
 .bar-nav a {
+  margin-block: -0.6rem;      /* a taller tap target, not a taller bar */
+  padding-block: 0.6rem;
   font-size: 0.9rem;
   color: var(--muted);
   text-decoration: none;
@@ -211,7 +232,8 @@ a {
 }
 
 #lang-toggle {
-  padding: 0;
+  margin-block: -0.6rem;
+  padding: 0.6rem 0;
   color: var(--muted);
   font: inherit;
   font-size: 0.9rem;
@@ -225,42 +247,8 @@ a {
   color: var(--ink);
 }
 
-/* The mono stack carries no Hangul, so Korean labels were dropping to a generic
-   system monospace that sets small and thin. Give them the sans face instead —
-   uppercase does nothing to Hangul anyway, so the label reads from tracking,
-   size and colour, all of which survive the switch. */
-:root[lang="ko-KR"] .eyebrow,
-:root[lang="ko-KR"] .section-label,
-:root[lang="ko-KR"] .credit-label,
-:root[lang="ko-KR"] .badge {
-  font-family: var(--sans);
-}
-
-:root[lang="ko-KR"] .eyebrow,
-:root[lang="ko-KR"] .credit-label {
-  font-size: 0.78rem;
-}
-
-:root[lang="ko-KR"] .section-label {
-  font-size: 0.88rem;
-}
-
-:root[lang="ko-KR"] .badge {
-  font-size: 0.66rem;
-}
-
-/* Korean set at Latin tracking reads loose, and Hangul must break on word
-   boundaries rather than mid-word the way CJK normally does. */
-:root[lang="ko-KR"] .eyebrow,
-:root[lang="ko-KR"] .section-label,
-:root[lang="ko-KR"] .credit-label {
-  letter-spacing: 0.06em;
-}
-
-:root[lang="ko-KR"] .badge {
-  letter-spacing: 0.04em;
-}
-
+/* Hangul must break on word boundaries rather than mid-word the way CJK
+   normally does. */
 :root[lang="ko-KR"] .lede,
 :root[lang="ko-KR"] .row-blurb,
 :root[lang="ko-KR"] .foot,
@@ -287,7 +275,7 @@ a {
   color: var(--muted);
   background: none;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 999px;
   cursor: pointer;
   transition: color 0.15s, border-color 0.15s;
 }
@@ -373,6 +361,9 @@ a {
   justify-self: center;
   pointer-events: none;
   mix-blend-mode: var(--blend);
+  /* The light runs out past the drawing; let it fade instead of ending. */
+  -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 74%, rgb(0 0 0 / 0.5) 86%, rgb(0 0 0 / 0.14) 94%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 12%, #000 74%, rgb(0 0 0 / 0.5) 86%, rgb(0 0 0 / 0.14) 94%, transparent);
   animation: rise 900ms var(--out) 300ms both;
 }
 
@@ -469,19 +460,9 @@ a {
   stop-color: var(--glass-lo);
 }
 
-.eyebrow {
-  margin: 0 0 1.75rem;
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
-  animation: rise 600ms var(--out) both;
-}
-
 h1 {
   margin: 0;
-  font-size: clamp(2.75rem, 1.5rem + 6vw, 6rem);
+  font-size: var(--display);
   font-weight: 600;
   line-height: 0.94;
   letter-spacing: -0.045em;
@@ -497,15 +478,6 @@ h1 {
     calc(var(--fx) * -1) calc(var(--fy) * -1) 0 var(--fringe-a),
     var(--fx) var(--fy) 0 var(--fringe-b);
   animation: converge 1200ms var(--out) 60ms both;
-}
-
-.split .line {
-  display: block;
-  animation: rise 750ms var(--out) both;
-}
-
-.split .line:nth-child(2) {
-  animation-delay: 90ms;
 }
 
 @keyframes converge {
@@ -528,21 +500,27 @@ h1 {
   }
 }
 
+/* One line where it fits; the copy's own spaces say where it may break. */
+.hero .intro-tag {
+  max-width: none;
+}
+
 .lede {
   max-width: 46ch;
-  margin: 1.75rem 0 0;
+  margin: 1rem 0 0;
   color: var(--muted);
   font-size: clamp(1rem, 0.95rem + 0.35vw, 1.15rem);
+  text-wrap: balance;
   animation: rise 700ms var(--out) 240ms both;
 }
 
-/* The one full spectrum on the page. Card edges are drawn from it. */
+/* The one full spectrum on the page: the five mods' own colours. */
 .spectrum {
   height: 2px;
-  max-width: var(--measure);
+  width: var(--column);
   margin-inline: auto;
   background: linear-gradient(90deg,
-      #8b5cf6 0%, #3a6ff0 26%, #12b5a0 50%, #f0703c 72%, #e8a3b4 100%);
+      #8b5cf6 0%, #3a6ff0 25%, #78aeda 50%, #f0703c 75%, #e8a3b4 100%);
   opacity: 0.9;
   transform-origin: left center;
   animation: beam 950ms var(--out) 340ms both;
@@ -556,15 +534,16 @@ h1 {
   padding: clamp(2.5rem, 7vh, 4.5rem) var(--pad) clamp(3rem, 9vh, 5.5rem);
 }
 
-.section-label {
-  margin: 0 0 2rem;
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  font-weight: 400;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
-  transition: opacity 520ms var(--out), transform 520ms var(--out);
+/* Every section heading, on every page. */
+.mods h2,
+.credits h2,
+.more h2,
+.get h2 {
+  margin: 0 0 1.75rem;
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
 }
 
 /* Scroll reveal, gated on .js so a scriptless visitor never sees a blank grid.
@@ -579,8 +558,13 @@ h1 {
   transform: none;
 }
 
-/* One ruled row per mod. The gem edge is the device the cards used to carry:
-   a short stub at rest that runs the full height of the row on hover. */
+h2.reveal {
+  transition: opacity 520ms var(--out), transform 520ms var(--out);
+}
+
+/* One ruled row per mod: its crystal tile, its name over its formula, what it
+   is, and where it stands. The row bleeds past the rules so its hover tint
+   frames the tile without pushing it off the column. */
 .modlist {
   margin: 0;
   padding: 0;
@@ -596,40 +580,31 @@ h1 {
 }
 
 .row {
-  position: relative;
   display: grid;
-  grid-template-columns: 4.25rem minmax(0, 12rem) minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: 0.35rem 2rem;
-  padding: 1.6rem 1rem 1.6rem 1.5rem;
+  grid-template-columns: auto minmax(0, 12rem) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-inline: -1rem;
+  padding: 1.35rem 1rem;
   text-decoration: none;
   transition: background 180ms ease;
+}
+
+/* Each tile file stacks the light logo over the dark one; the theme picks. */
+.tile {
+  flex: none;
+  display: block;
+  object-fit: cover;
+  object-position: 0 calc(var(--is-dark) * 100%);
 }
 
 .row:focus-visible {
   outline-offset: -2px;
 }
 
-.row::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 4px;
-  background: var(--gem);
-  transform: scaleY(0.3);
-  transition: transform 280ms var(--out);
-}
-
 .row:hover,
 .row:focus-visible {
-  background: color-mix(in oklab, var(--gem) 6%, transparent);
-}
-
-.row:hover::before,
-.row:focus-visible::before {
-  transform: none;
+  background: color-mix(in oklab, var(--gem) 8%, transparent);
 }
 
 /* Chemical formulae are case-sensitive: Co is cobalt, CO is carbon monoxide. */
@@ -641,6 +616,11 @@ h1 {
 
 .formula sub {
   font-size: 0.75em;
+}
+
+.row-id {
+  display: grid;
+  gap: 0.3rem;
 }
 
 .row-formula {
@@ -666,7 +646,7 @@ h1 {
   display: grid;
   justify-self: end;
   justify-items: end;
-  gap: 0.6rem;
+  gap: 0.3rem;
 }
 
 .row-stage .releases {
@@ -676,38 +656,39 @@ h1 {
   margin: 0;
 }
 
-/* Narrow screens: formula over the name, the stage beside it, blurb below. */
+/* Narrow screens: the blurb drops under the rest. */
 @media (max-width: 45.99rem) {
   .row {
-    grid-template-columns: minmax(0, 1fr) auto;
-    padding: 1.35rem 0.5rem 1.35rem 1.25rem;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: 1rem;
   }
 
-  .row-formula,
   .row-blurb {
-    grid-column: 1 / -1;
-  }
-
-  .row-stage {
     grid-row: 2;
-    grid-column: 2;
-    align-self: center;
+    grid-column: 1 / -1;
   }
 }
 
-/* The kind of mod, colour coded by kind with hues from TUF's difficulty bar. */
+/* The kind of mod: a crystal bead coloured by kind, with hues from TUF's
+   difficulty bar. */
 .badge {
-  padding: 0.25rem 0.5rem;
-  border: 1px solid color-mix(in oklab, var(--cat) 50%, transparent);
-  border-radius: 0.3rem;
-  color: color-mix(in oklab, var(--cat) 65%, var(--ink));
-  background: color-mix(in oklab, var(--cat) 14%, transparent);
-  font-family: var(--mono);
-  font-size: 0.6rem;
-  font-weight: 400;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.3;
   white-space: nowrap;
+}
+
+.badge::before {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.65rem;
+  background: var(--cat);
+  clip-path: polygon(50% 0, 100% 32%, 100% 68%, 50% 100%, 0 68%, 0 32%);
 }
 
 .badge.gameplay {
@@ -720,6 +701,10 @@ h1 {
 
 .badge.multiplayer {
   --cat: #d20097;
+}
+
+.badge.manager {
+  --cat: #f08c00;
 }
 
 /* ---------- credits ---------- */
@@ -749,12 +734,9 @@ h1 {
 }
 
 .credit-label {
-  margin: 0 0 0.9rem;
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  font-weight: 400;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 500;
   color: var(--muted);
 }
 
@@ -792,9 +774,9 @@ h1 {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.5rem 2rem;
-  max-width: var(--measure);
+  width: var(--column);
   margin-inline: auto;
-  padding: 1.75rem var(--pad) 3rem;
+  padding: 1.75rem 0 3rem;
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 0.85rem;
@@ -834,16 +816,8 @@ h1 {
 
 .intro-formula {
   margin: 0 0 1.25rem;
-  color: color-mix(in oklab, var(--gem) 75%, var(--ink));
+  color: var(--gem-ink);
   font-size: 1rem;
-}
-
-.intro-name {
-  margin: 0;
-  font-size: clamp(3.5rem, 1.8rem + 6vw, 7.5rem);
-  font-weight: 600;
-  line-height: 0.92;
-  letter-spacing: -0.05em;
 }
 
 .intro-tag {
@@ -869,10 +843,10 @@ h1 {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem 1.25rem;
-  margin: 1rem 0 0;
+  margin: 0.5rem 0 0;
   color: var(--muted);
-  font-family: var(--mono);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .releases:empty {
@@ -886,13 +860,6 @@ h1 {
 
 .releases a:hover {
   color: var(--ink);
-}
-
-.releases [data-i18n] {
-  color: color-mix(in oklab, var(--gem) 70%, var(--ink));
-  font-size: 0.6rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 /* The crystal sits above the name on phones and beside it on wider screens,
@@ -1899,14 +1866,6 @@ h1 {
   padding-bottom: clamp(4rem, 12vh, 7rem);
 }
 
-.more h2,
-.get h2 {
-  margin: 0 0 1.75rem;
-  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-}
-
 .more-list {
   display: grid;
   margin: 0;
@@ -1955,7 +1914,7 @@ h1 {
 }
 
 .more-list a:hover .more-name {
-  color: color-mix(in oklab, var(--gem) 75%, var(--ink));
+  color: var(--gem-ink);
 }
 
 .get-note {
@@ -2000,7 +1959,7 @@ h1 {
   border-color: var(--deep);
 }
 
-/* The mod list again, as a switcher: all four, the current one lit. */
+/* The mod list again, as a switcher, the current one lit. */
 .pager {
   max-width: var(--measure);
   margin-inline: auto;
@@ -2016,9 +1975,9 @@ h1 {
   border-top: 1px solid var(--line);
 }
 
-@media (min-width: 46rem) {
+@media (min-width: 50rem) {
   .pager ul {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, auto);
   }
 }
 
@@ -2028,7 +1987,7 @@ h1 {
 
 .pager a {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 0.6rem;
   padding: 1.1rem 1rem 1.2rem 0;
   color: var(--muted);
@@ -2058,12 +2017,6 @@ h1 {
 .pager a:hover::before,
 .pager a[aria-current]::before {
   transform: none;
-}
-
-.pager .formula {
-  color: var(--muted);
-  font-size: 0.78rem;
-  font-weight: 400;
 }
 
 /* ---------- scroll-driven motion ---------- */

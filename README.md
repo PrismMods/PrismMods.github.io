@@ -7,14 +7,39 @@ Topaz. Quartz's docs live at [quartzz.xyz](https://quartzz.xyz/docs/).
 ## Layout
 
 - `index.html` — home page: the prism hero and the mod list.
-- `quartz/`, `topaz/`, `sapphire/`, `amethyst/` — one page per mod. Each sets
-  its own `--gem` colour on `<body>`.
+- `quartz/`, `topaz/`, `sapphire/`, `amethyst/` — one page per mod, and
+  `celestine/` for Celestine Client, the mod manager. Each sets its own
+  `--gem` colour on `<body>`.
 - `styles.css` — every page's styles, including the scroll-driven motion.
 - `site.js` — theme and language toggles, every page's English and Korean
   strings, the step switch for the pinned scenes, and the WebGL crystals in
   each mod page's hero.
 - `docs/sapphire/`, `docs/topaz/` — Zensical docs, the same setup as
   Quartz's. They build into `/sapphire/docs/` and `/topaz/docs/`.
+
+- `logos/` — one 1000 px tile per mod, cut from its WebGL crystal, and
+  `prismmods.png` for the organisation. `-light.png` is the same logo for light
+  backgrounds. The pages show the `-tile.webp` copies: light over dark in one
+  160×336 file with a 16 px gap, and the theme picks the half. `cards/` holds the
+  1200×630 pictures links unfurl to.
+
+## Brand
+
+- The name is **PrismMods**, one word, everywhere. The app is **Celestine
+  Client**, never just Celestine.
+- The mark is a prism whose one lit edge carries the five mods' colours:
+  `#e8a3b4` `#f0703c` `#78aeda` `#3a6ff0` `#8b5cf6`. It lives in each page's
+  header and in `favicon.svg`. The rule under the hero runs the same colours,
+  so a new mod changes all three.
+- A mod is shown by its crystal: turning on its own page, as its tile anywhere
+  smaller. Its colour is for fills; small text in it uses `--gem-ink`.
+- A tile's background is a deep, muted shade of the mod's colour, so the crystal
+  is the brightest thing on it: Quartz `#783d4e`, Topaz `#79412b`, Sapphire
+  `#3a5181`, Amethyst `#54497d`, Celestine Client `#22577e`. The light logos turn
+  that round: a deeper crystal on a pale tint, `#f6e2e6` `#f6e3dd` `#e0e8f7`
+  `#e8e5f6` `#dceaf6`.
+- A mod's kind is a small crystal bead and a plain word, never a filled badge.
+- Mono type is for chemical formulae, and for code in the mock screens.
 
 ## Checks
 

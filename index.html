@@ -6,16 +6,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="PAGE_TITLE">PrismMods — Mods for A Dance of Fire and Ice</title>
   <meta name="description" data-i18n="PAGE_DESC"
-    content="Quartz, Topaz, Sapphire and Amethyst: free, open-source mods for A Dance of Fire and Ice.">
+    content="Quartz, Topaz, Sapphire and Amethyst: free, open-source mods for A Dance of Fire and Ice, and Celestine Client to install them.">
   <meta name="color-scheme" content="light dark">
 
   <meta property="og:title" content="PrismMods">
   <meta property="og:description" content="Free, open-source mods for A Dance of Fire and Ice.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://prismmods.github.io/">
+  <meta property="og:image" content="https://prismmods.github.io/cards/prismmods.png">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 30 28H2Z' fill='none' stroke='%23101114' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cpath d='M16 3v25' stroke='%238B5CF6' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="logos/prismmods-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
@@ -42,9 +44,17 @@
   <header class="bar">
     <a class="mark" href="./">
       <svg class="mark-glyph" viewBox="0 0 32 32" aria-hidden="true">
-        <path d="M16 3 30 28H2Z" />
+        <linearGradient id="mark" x1="16" y1="4" x2="29" y2="27" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#e8a3b4" />
+          <stop offset=".25" stop-color="#f0703c" />
+          <stop offset=".5" stop-color="#78aeda" />
+          <stop offset=".75" stop-color="#3a6ff0" />
+          <stop offset="1" stop-color="#8b5cf6" />
+        </linearGradient>
+        <path d="M16 4 3 27H29" />
+        <path d="M16 4 29 27" stroke="url(#mark)" />
       </svg>
-      Prism<span>Mods</span>
+      <b>Prism<span>Mods</span></b>
     </a>
     <nav class="bar-nav">
       <a href="https://github.com/PrismMods">GitHub</a>
@@ -65,10 +75,10 @@
   <main>
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow" data-i18n="GAME_TITLE">A Dance of Fire and Ice</p>
-        <h1 class="split">Prism&nbsp;Mods</h1>
-        <p class="lede" data-i18n="LEDE">Gameplay, level editing, and online play — one mod each, all free and open
-          source.</p>
+        <h1 class="split">PrismMods</h1>
+        <p class="intro-tag" data-i18n="HOME_TAG">A&nbsp;Dance&nbsp;of&nbsp;Fire&nbsp;and&nbsp;Ice: Reimagined</p>
+        <p class="lede" data-i18n="LEDE">New ways to play, build levels and go online. Free, open-source mods,
+          and a custom client.</p>
       </div>
 
       <svg class="stage" viewBox="0 0 640 420" aria-hidden="true" focusable="false">
@@ -125,10 +135,11 @@
             <stop class="s-lo" offset="100%" />
           </linearGradient>
 
-          <filter id="bloom" x="-60%" y="-60%" width="220%" height="220%">
+          <!-- User space again: a share of the thin beam's own box crops its glow. -->
+          <filter id="bloom" filterUnits="userSpaceOnUse" x="-80" y="-80" width="860" height="560">
             <feGaussianBlur stdDeviation="22" />
           </filter>
-          <filter id="haze" x="-40%" y="-40%" width="180%" height="180%">
+          <filter id="haze" filterUnits="userSpaceOnUse" x="-80" y="-80" width="860" height="560">
             <feGaussianBlur stdDeviation="7" />
           </filter>
           <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
@@ -179,13 +190,16 @@
     <div class="spectrum" aria-hidden="true"></div>
 
     <section id="mods" class="mods" aria-labelledby="mods-heading">
-      <h2 id="mods-heading" class="section-label reveal" data-i18n="MODS_HEADING">The mod collection</h2>
+      <h2 id="mods-heading" class="reveal" data-i18n="MODS_HEADING">The mod collection</h2>
       <ul class="modlist">
 
         <li class="reveal" style="--gem:#e8a3b4">
           <a class="row" href="quartz/">
-            <span class="row-formula formula">SiO<sub>2</sub></span>
-            <span class="row-name">Quartz</span>
+            <img class="tile" src="logos/quartz-tile.webp" width="52" height="52" alt="">
+            <span class="row-id">
+              <span class="row-name">Quartz</span>
+              <span class="row-formula formula">SiO<sub>2</sub></span>
+            </span>
             <span class="row-blurb" data-i18n="QUARTZ_BLURB">The all-in-one mod, and the place to start.</span>
             <span class="row-stage">
               <span class="badge gameplay" data-i18n="CAT_GAMEPLAY">Gameplay</span>
@@ -196,8 +210,11 @@
 
         <li class="reveal" style="--gem:#f0703c">
           <a class="row" href="topaz/">
-            <span class="row-formula formula">Al<sub>2</sub>SiO<sub>4</sub>(F,OH)<sub>2</sub></span>
-            <span class="row-name">Topaz</span>
+            <img class="tile" src="logos/topaz-tile.webp" width="52" height="52" alt="">
+            <span class="row-id">
+              <span class="row-name">Topaz</span>
+              <span class="row-formula formula">Al<sub>2</sub>SiO<sub>4</sub>(F,OH)<sub>2</sub></span>
+            </span>
             <span class="row-blurb" data-i18n="TOPAZ_BLURB">Quartz stripped down, for those who only want the overlays
               and basics.</span>
             <span class="row-stage">
@@ -209,8 +226,11 @@
 
         <li class="reveal" style="--gem:#3a6ff0">
           <a class="row" href="sapphire/">
-            <span class="row-formula formula">Al<sub>2</sub>O<sub>3</sub></span>
-            <span class="row-name">Sapphire</span>
+            <img class="tile" src="logos/sapphire-tile.webp" width="52" height="52" alt="">
+            <span class="row-id">
+              <span class="row-name">Sapphire</span>
+              <span class="row-formula formula">Al<sub>2</sub>O<sub>3</sub></span>
+            </span>
             <span class="row-blurb" data-i18n="SAPPHIRE_BLURB">A suite of tools for the level editor, for charters and
               VFXers.</span>
             <span class="row-stage">
@@ -222,11 +242,30 @@
 
         <li class="reveal" style="--gem:#8b5cf6">
           <a class="row" href="amethyst/">
-            <span class="row-formula formula">SiO<sub>2</sub></span>
-            <span class="row-name">Amethyst</span>
-            <span class="row-blurb" data-i18n="AMETHYST_BLURB">Online multiplayer, currently in development.</span>
+            <img class="tile" src="logos/amethyst-tile.webp" width="52" height="52" alt="">
+            <span class="row-id">
+              <span class="row-name">Amethyst</span>
+              <span class="row-formula formula">SiO<sub>2</sub></span>
+            </span>
+            <span class="row-blurb" data-i18n="AMETHYST_TAG">Online multiplayer for A&nbsp;Dance of Fire and Ice.</span>
             <span class="row-stage">
               <span class="badge multiplayer" data-i18n="CAT_MULTIPLAYER">Multiplayer</span>
+              <span class="releases"><span data-i18n="STAGE_DEV">In development</span></span>
+            </span>
+          </a>
+        </li>
+
+        <li class="reveal" style="--gem:#78aeda">
+          <a class="row" href="celestine/">
+            <img class="tile" src="logos/celestine-tile.webp" width="52" height="52" alt="">
+            <span class="row-id">
+              <span class="row-name">Celestine Client</span>
+              <span class="row-formula formula">SrSO<sub>4</sub></span>
+            </span>
+            <span class="row-blurb" data-i18n="CELESTINE_BLURB">The app that installs a mod loader and your mods, on macOS and Linux.</span>
+            <span class="row-stage">
+              <span class="badge manager" data-i18n="CAT_MANAGER">Mod manager</span>
+              <span class="releases" data-repo="sbrothers7/CelestineClient"></span>
             </span>
           </a>
         </li>
@@ -235,7 +274,7 @@
     </section>
 
     <section id="credits" class="credits" aria-labelledby="credits-heading">
-      <h2 id="credits-heading" class="section-label reveal" data-i18n="CREDITS_HEADING">Credits</h2>
+      <h2 id="credits-heading" class="reveal" data-i18n="CREDITS_HEADING">Credits</h2>
       <div class="credit-grid">
 
         <div class="credit-group reveal">

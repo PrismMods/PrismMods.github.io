@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+  <style>.ink { stroke: #101114 } @media (prefers-color-scheme: dark) { .ink { stroke: #f1f2f5 } }</style>
+  <linearGradient id="mark" x1="16" y1="4" x2="29" y2="27" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#e8a3b4"/>
+    <stop offset=".25" stop-color="#f0703c"/>
+    <stop offset=".5" stop-color="#78aeda"/>
+    <stop offset=".75" stop-color="#3a6ff0"/>
+    <stop offset="1" stop-color="#8b5cf6"/>
+  </linearGradient>
+  <path class="ink" d="M16 4 3 27H29"/>
+  <path d="M16 4 29 27" stroke="url(#mark)"/>
+</svg>

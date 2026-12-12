@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="CELESTINE_TITLE">Celestine Client — PrismMods</title>
+  <meta name="description" data-i18n="CELESTINE_DESC"
+    content="Celestine Client installs a mod loader and your mods for A Dance of Fire and Ice, on macOS and Linux.">
+  <meta name="color-scheme" content="light dark">
+
+  <meta property="og:title" content="Celestine Client — PrismMods">
+  <meta property="og:description" content="Installs a mod loader and your mods for A Dance of Fire and Ice, on macOS and Linux.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://prismmods.github.io/celestine/">
+  <meta property="og:image" content="https://prismmods.github.io/cards/celestine.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="apple-touch-icon" href="../logos/prismmods-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+
+  <script>
+    // Same pre-paint step as the home page: theme and language before first paint.
+    document.documentElement.classList.add('js');
+    try {
+      var t = localStorage.getItem('theme');
+      if (t) document.documentElement.dataset.theme = t;
+      var l = localStorage.getItem('lang');
+      document.documentElement.lang =
+        l || ((navigator.language || '').toLowerCase().startsWith('ko') ? 'ko-KR' : 'en-US');
+    } catch (e) { }
+  </script>
+</head>
+
+<body class="modpage" style="--gem:#78aeda">
+  <a class="skip" href="#main" data-i18n="SKIP_TO_CONTENT">Skip to content</a>
+
+  <header class="bar">
+    <a class="mark" href="../">
+      <svg class="mark-glyph" viewBox="0 0 32 32" aria-hidden="true">
+        <linearGradient id="mark" x1="16" y1="4" x2="29" y2="27" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#e8a3b4" />
+          <stop offset=".25" stop-color="#f0703c" />
+          <stop offset=".5" stop-color="#78aeda" />
+          <stop offset=".75" stop-color="#3a6ff0" />
+          <stop offset="1" stop-color="#8b5cf6" />
+        </linearGradient>
+        <path d="M16 4 3 27H29" />
+        <path d="M16 4 29 27" stroke="url(#mark)" />
+      </svg>
+      <b>Prism<span>Mods</span></b>
+    </a>
+    <nav class="bar-nav">
+      <a href="https://github.com/PrismMods">GitHub</a>
+      <button id="lang-toggle" type="button" lang="ko">한국어</button>
+      <button id="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2" />
+          <path
+            d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2" />
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="intro" aria-labelledby="mod-name">
+      <div class="intro-copy">
+        <p class="intro-formula formula">SrSO<sub>4</sub></p>
+        <h1 id="mod-name" class="intro-name">Celestine Client</h1>
+        <p class="intro-tag" data-i18n="CELESTINE_TAG">A mod manager for A&nbsp;Dance of Fire and Ice.</p>
+        <p class="intro-meta">
+          <span class="badge manager" data-i18n="CAT_MANAGER">Mod manager</span>
+        </p>
+        <p class="releases" data-repo="sbrothers7/CelestineClient"></p>
+      </div>
+      <canvas class="gem" data-crystal="celestine" aria-hidden="true"></canvas>
+    </section>
+
+    <section class="statement">
+      <p><span data-i18n="CELESTINE_STATEMENT">Celestine Client sets up a mod loader, installs the mods you pick, and shows when one has an update.</span></p>
+    </section>
+
+    <section class="get" aria-labelledby="get-heading">
+      <h2 id="get-heading" data-i18n="GET_HEADING">Install</h2>
+      <p class="get-note" data-i18n="CELESTINE_GET_NOTE">Runs on macOS 13 or later, and on 64-bit Linux. It works with MelonLoader and UnityModManager.</p>
+      <p class="get-links">
+        <a class="btn btn-gem" href="https://github.com/sbrothers7/CelestineClient/releases/latest"
+          data-i18n="BTN_DOWNLOAD">Download</a>
+        <a class="btn" href="https://github.com/sbrothers7/CelestineClient" data-i18n="BTN_SOURCE">Source</a>
+      </p>
+    </section>
+
+    <nav class="pager" aria-label="Mods" data-i18n-label="PAGER_LABEL">
+      <ul>
+        <li style="--gem:#e8a3b4"><a href="../quartz/"><img class="tile" src="../logos/quartz-tile.webp" width="26" height="26" alt="">Quartz</a></li>
+        <li style="--gem:#f0703c"><a href="../topaz/"><img class="tile" src="../logos/topaz-tile.webp" width="26" height="26" alt="">Topaz</a></li>
+        <li style="--gem:#3a6ff0"><a href="../sapphire/"><img class="tile" src="../logos/sapphire-tile.webp" width="26" height="26" alt="">Sapphire</a></li>
+        <li style="--gem:#8b5cf6"><a href="../amethyst/"><img class="tile" src="../logos/amethyst-tile.webp" width="26" height="26" alt="">Amethyst</a></li>
+        <li style="--gem:#78aeda"><a href="../celestine/" aria-current="page"><img class="tile" src="../logos/celestine-tile.webp" width="26" height="26" alt="">Celestine Client</a></li>
+      </ul>
+    </nav>
+  </main>
+
+  <footer class="foot">
+    <p><a href="https://github.com/PrismMods">github.com/PrismMods</a></p>
+    <p data-i18n="FOOTER_NOTE">Community mods. Not affiliated with 7th Beat Games.</p>
+  </footer>
+
+  <script src="../site.js"></script>
+</body>
+
+</html>

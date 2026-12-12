@@ -213,7 +213,7 @@ const script = [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)][1][1];
 // Theme, language and every page's strings live in site.js, which the page
 // loads first; the mod pages share it but carry no script of their own.
 const siteScript = readFileSync(new URL('./site.js', import.meta.url), 'utf8');
-const pages = ['index.html', 'quartz/index.html', 'sapphire/index.html', 'topaz/index.html', 'amethyst/index.html']
+const pages = ['index.html', 'quartz/index.html', 'sapphire/index.html', 'topaz/index.html', 'amethyst/index.html', 'celestine/index.html']
   .map((f) => readFileSync(new URL(`./${f}`, import.meta.url), 'utf8'));
 
 class El {
@@ -321,7 +321,7 @@ for (const key of new Set(usedKeys)) {
 // Korean must actually differ, or a key was copied across untranslated.
 // Product names stay in Latin script, so a string that is only a name is the
 // one thing allowed to match.
-const NAMES = ['QUARTZ_TITLE', 'SAPPHIRE_TITLE', 'TOPAZ_TITLE', 'AMETHYST_TITLE',
+const NAMES = ['QUARTZ_TITLE', 'SAPPHIRE_TITLE', 'TOPAZ_TITLE', 'AMETHYST_TITLE', 'CELESTINE_TITLE',
   'QUARTZ_F_ANTICHATTER', 'BTN_FOLLOW', 'BTN_SITE'];
 const shared = base.filter((k) => !NAMES.includes(k) && dicts['en-US'][k] === dicts['ko-KR'][k]);
 assert.deepEqual(shared, [], `untranslated in ko-KR: ${shared.join(', ')}`);

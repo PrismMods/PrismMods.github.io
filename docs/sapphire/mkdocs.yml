@@ -11,8 +11,9 @@ theme:
   font:
     text: Geist
     code: Geist Mono
+  logo: assets/logo.png
+  favicon: assets/logo.png
   icon:
-    logo: material/diamond-stone
     repo: fontawesome/brands/github
   palette:
     - media: "(prefers-color-scheme: light)"

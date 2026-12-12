@@ -13,9 +13,11 @@
   <meta property="og:description" content="An editor suite for A Dance of Fire and Ice.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://prismmods.github.io/sapphire/">
+  <meta property="og:image" content="https://prismmods.github.io/cards/sapphire.png">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 30 28H2Z' fill='none' stroke='%23101114' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cpath d='M16 3v25' stroke='%238B5CF6' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="apple-touch-icon" href="../logos/prismmods-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
@@ -41,9 +43,17 @@
   <header class="bar">
     <a class="mark" href="../">
       <svg class="mark-glyph" viewBox="0 0 32 32" aria-hidden="true">
-        <path d="M16 3 30 28H2Z" />
+        <linearGradient id="mark" x1="16" y1="4" x2="29" y2="27" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#e8a3b4" />
+          <stop offset=".25" stop-color="#f0703c" />
+          <stop offset=".5" stop-color="#78aeda" />
+          <stop offset=".75" stop-color="#3a6ff0" />
+          <stop offset="1" stop-color="#8b5cf6" />
+        </linearGradient>
+        <path d="M16 4 3 27H29" />
+        <path d="M16 4 29 27" stroke="url(#mark)" />
       </svg>
-      Prism<span>Mods</span>
+      <b>Prism<span>Mods</span></b>
     </a>
     <nav class="bar-nav">
       <a href="https://github.com/PrismMods">GitHub</a>
@@ -66,7 +76,7 @@
       <div class="intro-copy">
         <p class="intro-formula formula">Al<sub>2</sub>O<sub>3</sub></p>
         <h1 id="mod-name" class="intro-name">Sapphire</h1>
-        <p class="intro-tag" data-i18n="SAPPHIRE_TAG">An editor suite for the A Dance of Fire and Ice level editor.</p>
+        <p class="intro-tag" data-i18n="SAPPHIRE_TAG">An editor suite for the A&nbsp;Dance of Fire and Ice level editor.</p>
         <p class="intro-meta">
           <span class="badge editor" data-i18n="CAT_EDITOR">Editor</span>
         </p>
@@ -305,11 +315,11 @@
 
     <nav class="pager" aria-label="Mods" data-i18n-label="PAGER_LABEL">
       <ul>
-        <li style="--gem:#e8a3b4"><a href="../quartz/"><span class="formula">SiO<sub>2</sub></span>Quartz</a></li>
-        <li style="--gem:#f0703c"><a href="../topaz/"><span class="formula">Al<sub>2</sub>SiO<sub>4</sub>(F,OH)<sub>2</sub></span>Topaz</a></li>
-        <li style="--gem:#3a6ff0"><a href="../sapphire/" aria-current="page"><span
-              class="formula">Al<sub>2</sub>O<sub>3</sub></span>Sapphire</a></li>
-        <li style="--gem:#8b5cf6"><a href="../amethyst/"><span class="formula">SiO<sub>2</sub></span>Amethyst</a></li>
+        <li style="--gem:#e8a3b4"><a href="../quartz/"><img class="tile" src="../logos/quartz-tile.webp" width="26" height="26" alt="">Quartz</a></li>
+        <li style="--gem:#f0703c"><a href="../topaz/"><img class="tile" src="../logos/topaz-tile.webp" width="26" height="26" alt="">Topaz</a></li>
+        <li style="--gem:#3a6ff0"><a href="../sapphire/" aria-current="page"><img class="tile" src="../logos/sapphire-tile.webp" width="26" height="26" alt="">Sapphire</a></li>
+        <li style="--gem:#8b5cf6"><a href="../amethyst/"><img class="tile" src="../logos/amethyst-tile.webp" width="26" height="26" alt="">Amethyst</a></li>
+        <li style="--gem:#78aeda"><a href="../celestine/"><img class="tile" src="../logos/celestine-tile.webp" width="26" height="26" alt="">Celestine Client</a></li>
       </ul>
     </nav>
   </main>

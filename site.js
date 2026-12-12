@@ -34,6 +34,7 @@ const STRINGS = {
     CAT_GAMEPLAY_LITE: 'Gameplay, lite',
     CAT_EDITOR: 'Editor',
     CAT_MULTIPLAYER: 'Multiplayer',
+    CAT_MANAGER: 'Mod manager',
     STAGE_ALPHA: 'Alpha',
     STAGE_STABLE: 'Stable',
     STAGE_DEV: 'In development',
@@ -49,14 +50,14 @@ const STRINGS = {
     MORE_HEADING: 'Other features',
 
     PAGE_TITLE: 'PrismMods — Mods for A Dance of Fire and Ice',
-    PAGE_DESC: 'Quartz, Topaz, Sapphire and Amethyst: free, open-source mods for A Dance of Fire and Ice.',
-    GAME_TITLE: 'A Dance of Fire and Ice',
-    LEDE: 'Gameplay, level editing, and online play — one mod each, all free and open source.',
+    PAGE_DESC: 'Quartz, Topaz, Sapphire and Amethyst: free, open-source mods for A Dance of Fire and Ice, and Celestine Client to install them.',
+    HOME_TAG: 'A\u00a0Dance\u00a0of\u00a0Fire\u00a0and\u00a0Ice: Reimagined',
+    LEDE: 'New ways to play, build levels and go online. Free, open-source mods, and a custom client.',
     MODS_HEADING: 'The mod collection',
     QUARTZ_BLURB: 'The all-in-one mod, and the place to start.',
     SAPPHIRE_BLURB: 'A suite of tools for the level editor, for charters and VFXers.',
     TOPAZ_BLURB: 'Quartz stripped down, for those who only want the overlays and basics.',
-    AMETHYST_BLURB: 'Online multiplayer, currently in development.',
+    CELESTINE_BLURB: 'The app that installs a mod loader and your mods, on macOS and Linux.',
     CREDITS_HEADING: 'Credits',
     CREDITS_DEVS: 'Developers',
     CREDITS_THANKS: 'Special thanks',
@@ -64,7 +65,7 @@ const STRINGS = {
 
     QUARTZ_TITLE: 'Quartz — PrismMods',
     QUARTZ_DESC: 'Quartz is the all-in-one mod for A Dance of Fire and Ice: overlays, input tools, calibration and community levels in one in-game menu.',
-    QUARTZ_TAG: 'An all-in-one mod for A Dance of Fire and Ice.',
+    QUARTZ_TAG: 'An all-in-one mod for A\u00a0Dance of Fire and Ice.',
     QUARTZ_STATEMENT: 'Quartz adds overlays, input tools, calibration, visual tweaks and a TUF level browser to the game. Every feature is built in and turned on or off from one tab.',
     QUARTZ_S1_TITLE: 'Features',
     QUARTZ_S1_BODY: 'Every feature ships inside Quartz. The Features tab turns each one on or off, and turning one on also turns on what it needs.',
@@ -100,7 +101,7 @@ const STRINGS = {
 
     SAPPHIRE_TITLE: 'Sapphire — PrismMods',
     SAPPHIRE_DESC: 'Sapphire is an editor suite for A Dance of Fire and Ice: a toolbar, an event timeline, keyboard charting and audio analysis on top of the level editor.',
-    SAPPHIRE_TAG: 'An editor suite for the A Dance of Fire and Ice level editor.',
+    SAPPHIRE_TAG: 'An editor suite for the A\u00a0Dance of Fire and Ice level editor.',
     SAPPHIRE_STATEMENT: 'Sapphire adds a toolbar, an event timeline, keyboard charting, audio analysis and other tools to the level editor. Levels made with it play in the unmodded game.',
     SAPPHIRE_S1_TITLE: 'Docking',
     SAPPHIRE_S1_BODY: 'Windows dock into the sidebars as tabs and can be pulled back out. The layout can be kept between sessions.',
@@ -162,17 +163,23 @@ const STRINGS = {
 
     AMETHYST_TITLE: 'Amethyst — PrismMods',
     AMETHYST_DESC: 'Amethyst is online multiplayer for A Dance of Fire and Ice, currently in development.',
-    AMETHYST_TAG: 'Online multiplayer for A Dance of Fire and Ice.',
+    AMETHYST_TAG: 'Online multiplayer for A\u00a0Dance of Fire and Ice.',
     AMETHYST_STATEMENT: 'Amethyst is in development. There is no public repository yet.',
     AMETHYST_GET: 'Updates',
     AMETHYST_GET_NOTE: 'New repositories are published on the PrismMods GitHub.',
+
+    CELESTINE_TITLE: 'Celestine Client — PrismMods',
+    CELESTINE_DESC: 'Celestine Client installs a mod loader and your mods for A Dance of Fire and Ice, on macOS and Linux.',
+    CELESTINE_TAG: 'A mod manager for A\u00a0Dance of Fire and Ice.',
+    CELESTINE_STATEMENT: 'Celestine Client sets up a mod loader, installs the mods you pick, and shows when one has an update.',
+    CELESTINE_GET_NOTE: 'Runs on macOS 13 or later, and on 64-bit Linux. It works with MelonLoader and UnityModManager.',
   },
   'ko-KR': {
     LANG_NAME: 'English',
     LANG_SWITCH: '영어로 전환',
     SKIP_TO_MODS: '모드 목록으로 건너뛰기',
     SKIP_TO_CONTENT: '본문으로 건너뛰기',
-    FOOTER_NOTE: 'Prism Mods는 커뮤니티 프로젝트이며, 7th Beat Games에 소속 및 제휴되지 않았음을 알립니다.',
+    FOOTER_NOTE: 'PrismMods는 커뮤니티 프로젝트이며, 7th Beat Games에 소속 및 제휴되지 않았음을 알립니다.',
     THEME_TO_DARK: '다크 테마로 전환',
     THEME_TO_LIGHT: '라이트 테마로 전환',
     PAGER_LABEL: '모드',
@@ -180,6 +187,7 @@ const STRINGS = {
     CAT_GAMEPLAY_LITE: '게임플레이, 라이트',
     CAT_EDITOR: '에디터',
     CAT_MULTIPLAYER: '멀티플레이어',
+    CAT_MANAGER: '모드 매니저',
     STAGE_ALPHA: '알파',
     STAGE_STABLE: '정식 버전',
     STAGE_DEV: '개발 중',
@@ -194,23 +202,23 @@ const STRINGS = {
     GET_HEADING: '설치',
     MORE_HEADING: '기타 기능',
 
-    PAGE_TITLE: 'PrismMods — 얼음과 불의 춤 모드',
-    PAGE_DESC: 'Quartz, Topaz, Sapphire, Amethyst — 얼음과 불의 춤을 위한 무료 오픈 소스 모드.',
-    GAME_TITLE: '불과 얼음의 춤',
-    LEDE: '게임플레이, 레벨 에디터, 온라인 플레이 — 각각 하나의 모드로, 모두 무료 오픈 소스입니다.',
+    PAGE_TITLE: 'PrismMods — 불과 얼음의 춤 모드',
+    PAGE_DESC: 'Quartz, Topaz, Sapphire, Amethyst — 불과 얼음의 춤을 위한 무료 오픈 소스 모드와, 모드를 설치해 주는 Celestine Client.',
+    HOME_TAG: '불과 얼음의 춤의 새로운 시작점',
+    LEDE: '플레이, 레벨 제작, 멀티플레이까지. 무료 오픈 소스 모드와 클라이언트를 만나 보세요.',
     MODS_HEADING: '모드 목록',
     QUARTZ_BLURB: '올인원 (all-in-one) 모드입니다. 이곳에서 시작하세요.',
     SAPPHIRE_BLURB: '레벨 에디터를 위한 도구 모음입니다. 채보와 VFX 제작자를 위해 만들어졌습니다.',
     TOPAZ_BLURB: '오버레이와 기본 기능만 필요한 분들을 위한 Quartz의 경량 버전입니다.',
-    AMETHYST_BLURB: '온라인 멀티플레이어입니다. 현재 개발 중입니다.',
+    CELESTINE_BLURB: '모드 로더와 모드를 설치해 주는 앱입니다. macOS와 Linux를 지원합니다.',
     CREDITS_HEADING: '크레딧',
     CREDITS_DEVS: '개발자',
     CREDITS_THANKS: '특별 감사',
     CREDITS_TESTERS: '그리고 초기 서포터와 알파·베타 테스터 여러분께 감사드립니다.',
 
     QUARTZ_TITLE: 'Quartz — PrismMods',
-    QUARTZ_DESC: 'Quartz는 얼음과 불의 춤을 위한 올인원 모드입니다. 오버레이, 입력 도구, 보정, 커뮤니티 레벨을 게임 안의 메뉴 하나에 담았습니다.',
-    QUARTZ_TAG: '얼음과 불의 춤을 위한 올인원 모드.',
+    QUARTZ_DESC: 'Quartz는 불과 얼음의 춤을 위한 올인원 모드입니다. 오버레이, 입력 도구, 보정, 커뮤니티 레벨을 게임 안의 메뉴 하나에 담았습니다.',
+    QUARTZ_TAG: '불과 얼음의 춤을 위한 올인원 모드.',
     QUARTZ_STATEMENT: 'Quartz는 오버레이, 입력 도구, 보정, 비주얼 트윅, TUF 레벨 브라우저를 게임에 추가합니다. 모든 기능이 내장되어 있고, 탭 하나에서 켜고 끕니다.',
     QUARTZ_S1_TITLE: '기능',
     QUARTZ_S1_BODY: '모든 기능이 Quartz 안에 들어 있습니다. 기능 탭에서 하나씩 켜고 끄며, 기능을 켜면 그 기능에 필요한 기능도 함께 켜집니다.',
@@ -245,8 +253,8 @@ const STRINGS = {
     QUARTZ_GET_NOTE: 'Quartz의 사이트와 문서는 quartzz.xyz에 있습니다. MelonLoader(권장) 또는 UnityModManager에서 실행됩니다.',
 
     SAPPHIRE_TITLE: 'Sapphire — PrismMods',
-    SAPPHIRE_DESC: 'Sapphire는 얼음과 불의 춤을 위한 에디터 도구 모음입니다. 레벨 에디터 위에 툴바, 이벤트 타임라인, 키보드 차팅, 오디오 분석을 더합니다.',
-    SAPPHIRE_TAG: '얼음과 불의 춤 레벨 에디터를 위한 에디터 도구 모음.',
+    SAPPHIRE_DESC: 'Sapphire는 불과 얼음의 춤을 위한 에디터 도구 모음입니다. 레벨 에디터 위에 툴바, 이벤트 타임라인, 키보드 차팅, 오디오 분석을 더합니다.',
+    SAPPHIRE_TAG: '불과 얼음의 춤 레벨 에디터를 위한 에디터 도구 모음.',
     SAPPHIRE_STATEMENT: 'Sapphire는 레벨 에디터에 툴바, 이벤트 타임라인, 키보드 차팅, 오디오 분석 등의 도구를 추가합니다. 만든 레벨은 모드 없이도 플레이됩니다.',
     SAPPHIRE_S1_TITLE: '도킹',
     SAPPHIRE_S1_BODY: '창을 사이드바에 탭으로 도킹하고 다시 꺼낼 수 있습니다. 배치는 재시작 후에도 유지할 수 있습니다.',
@@ -279,7 +287,7 @@ const STRINGS = {
     SAPPHIRE_GET_NOTE: '알파 버전입니다. UnityModManager 또는 UMMCompat을 통한 MelonLoader에서 실행됩니다.',
 
     TOPAZ_TITLE: 'Topaz — PrismMods',
-    TOPAZ_DESC: 'Topaz는 얼음과 불의 춤을 위한 Quartz의 라이트 버전입니다. 인게임 통계, 키 뷰어, 커스텀 폰트, 몇 가지 편의 기능을 담았습니다.',
+    TOPAZ_DESC: 'Topaz는 불과 얼음의 춤을 위한 Quartz의 라이트 버전입니다. 인게임 통계, 키 뷰어, 커스텀 폰트, 몇 가지 편의 기능을 담았습니다.',
     TOPAZ_TAG: '오버레이와 기본 도구만 담은 Quartz의 라이트 버전.',
     TOPAZ_STATEMENT: 'Topaz는 Quartz의 라이트 버전으로, 인게임 통계, 키 뷰어, 커스텀 폰트와 몇 가지 수정 사항을 담고 있습니다. 대부분의 설정을 세밀하게 조정할 수 있습니다.',
     TOPAZ_S1_TITLE: '오버레이',
@@ -304,14 +312,20 @@ const STRINGS = {
     TOPAZ_F_TOOLS_LINE: '인게임 로그 뷰어와 원클릭 새로고침.',
     TOPAZ_F_UPDATES: '업데이트',
     TOPAZ_F_UPDATES_LINE: '새 릴리스를 확인하고 설치합니다.',
-    TOPAZ_GET_NOTE: '얼음과 불의 춤 3.3.0 이상이 필요합니다. UnityModManager 또는 UMMCompat을 통한 MelonLoader에서 실행됩니다.',
+    TOPAZ_GET_NOTE: '불과 얼음의 춤 3.3.0 이상이 필요합니다. UnityModManager 또는 UMMCompat을 통한 MelonLoader에서 실행됩니다.',
 
     AMETHYST_TITLE: 'Amethyst — PrismMods',
-    AMETHYST_DESC: 'Amethyst는 얼음과 불의 춤을 위한 온라인 멀티플레이어 모드로, 현재 개발 중입니다.',
-    AMETHYST_TAG: '얼음과 불의 춤을 위한 온라인 멀티플레이어.',
+    AMETHYST_DESC: 'Amethyst는 불과 얼음의 춤을 위한 온라인 멀티플레이어 모드로, 현재 개발 중입니다.',
+    AMETHYST_TAG: '불과 얼음의 춤을 위한 온라인 멀티플레이어.',
     AMETHYST_STATEMENT: 'Amethyst는 개발 중이며, 아직 공개 저장소가 없습니다.',
     AMETHYST_GET: '소식',
     AMETHYST_GET_NOTE: '새 저장소는 PrismMods GitHub에 공개됩니다.',
+
+    CELESTINE_TITLE: 'Celestine Client — PrismMods',
+    CELESTINE_DESC: 'Celestine Client는 불과 얼음의 춤의 모드 로더와 모드를 설치해 주는 앱으로, macOS와 Linux를 지원합니다.',
+    CELESTINE_TAG: '불과 얼음의 춤을 위한 모드 매니저.',
+    CELESTINE_STATEMENT: 'Celestine Client는 모드 로더를 설정하고, 고른 모드를 설치하고, 새 업데이트가 있으면 알려 줍니다.',
+    CELESTINE_GET_NOTE: 'macOS 13 이상과 64비트 Linux에서 실행됩니다. MelonLoader와 UnityModManager를 지원합니다.',
   },
 };
 
@@ -576,6 +590,25 @@ const topazPrism = ({ w, d, length, roof, tip = 0, bevel = 0, heel = 0 }) => {
   return solid({ ...shape, tint: shape.v.map(([, y]) => y / ridge(w)) });
 };
 
+// Celestine here is a four-sided prism, a lozenge `w` by `d` from middle to
+// corner, under a sharp point: four diamond faces, each standing on a corner
+// of the prism, `tip` from the corners up to the point. `turn` spins it about
+// its own length (degrees). Tint runs from 0 at the foot to 1 at the point.
+const celestinePoint = ({ w, d, length, tip, turn = 0 }) => {
+  const at = (x, y, z) => { const a = (turn * Math.PI) / 180; return [x * Math.cos(a) + z * Math.sin(a), y, z * Math.cos(a) - x * Math.sin(a)]; };
+  const corners = [[w, 0], [0, d], [-w, 0], [0, -d]], next = (i) => (i + 1) % 4;
+  const v = [
+    ...corners.map(([x, z]) => at(x, 0, z)),
+    ...corners.map(([x, z]) => at(x, length, z)),
+    // Neighbouring diamonds meet half way along each side, half way up.
+    ...corners.map(([x, z], i) => at((x + corners[next(i)][0]) / 2, length + tip / 2, (z + corners[next(i)][1]) / 2)),
+    at(0, length + tip, 0),
+  ];
+  const f = [[0, 1, 2, 3]];
+  for (let i = 0; i < 4; i++) f.push([i, next(i), 4 + next(i), 8 + i, 4 + i], [4 + next(i), 8 + next(i), 12, 8 + i]);
+  return solid({ v, f, tint: v.map(([, y]) => y / (length + tip)) });
+};
+
 // `pale` is how far glass leans toward clear, `milk` how cloudy it is, and
 // `glow` makes it a deep saturated colour with light edges on a dark page.
 // `fade` dissolves a crystal's foot into the page over that height, measured
@@ -618,6 +651,16 @@ const CRYSTALS = {
       bouquet(quartzPoint({ r: 0.15, length: 0.7, tip: 0.28, step: 0.3 }), 290, 0.32, 0.34),
       bouquet(quartzPoint({ r: 0.13, length: 0.5, tip: 0.22, step: 0.3 }), 230, 0.38, 0.4),
       bouquet(quartzPoint({ r: 0.12, length: 0.45, tip: 0.2, step: 0.3 }), 340, 0.36, 0.38),
+    ],
+  },
+  // Celestine: a few large, clear crystals, all sharp points.
+  celestine: {
+    pitch: 0.2, pale: 0.25, milk: 0.1, fade: 0.5, parts: [
+      bouquet(celestinePoint({ w: 0.6, d: 0.5, length: 1.1, tip: 1.1, turn: 20 }), 0, 0, 0.04),
+      bouquet(celestinePoint({ w: 0.46, d: 0.38, length: 0.7, tip: 0.85, turn: 50 }), 15, 0.5, 0.42),
+      bouquet(celestinePoint({ w: 0.42, d: 0.36, length: 0.6, tip: 0.8, turn: 0 }), 165, 0.5, 0.46),
+      bouquet(celestinePoint({ w: 0.34, d: 0.28, length: 0.4, tip: 0.6, turn: 30 }), 255, 0.5, 0.42),
+      bouquet(celestinePoint({ w: 0.36, d: 0.3, length: 0.45, tip: 0.65, turn: 70 }), 80, 0.48, 0.4),
     ],
   },
 };
