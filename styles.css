@@ -249,7 +249,6 @@ a {
 :root[lang="ko-KR"] .row-blurb,
 :root[lang="ko-KR"] .foot,
 :root[lang="ko-KR"] .intro-tag,
-:root[lang="ko-KR"] .statement,
 :root[lang="ko-KR"] .step,
 :root[lang="ko-KR"] .more-list,
 :root[lang="ko-KR"] .get-note {
@@ -257,7 +256,6 @@ a {
 }
 
 /* Display-size Hangul at the Latin headline tracking crowds its jamo. */
-:root[lang="ko-KR"] .statement p,
 :root[lang="ko-KR"] .step h2 {
   letter-spacing: -0.012em;
 }
@@ -797,25 +795,37 @@ h3.reveal {
 /* ---------- footer ---------- */
 
 .foot {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.5rem 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 2rem 2.5rem;
   width: var(--column);
   margin-inline: auto;
-  padding: 1.75rem 0 3rem;
+  padding: 2.25rem 0 3.5rem;
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.foot h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: inherit;
+  font-weight: 600;
 }
 
 .foot p {
-  margin: 0;
+  margin: 0.35rem 0 0;
+  text-wrap: pretty;
+}
+
+.foot a + a {
+  margin-left: 0.9rem;
 }
 
 /* ---------- mod pages ---------- */
 
-/* One page per mod: the mineral itself turning beside the name, a statement,
+/* One page per mod: the mineral itself turning beside the name,
    then a pinned scene that shows the mod at work. The crystal is drawn by
    site.js. Scrubbed motion in the scene is a CSS scroll timeline behind
    @supports at the end of this section; without one, each element rests in its
@@ -908,24 +918,6 @@ h3.reveal {
     order: 0;
     max-width: 32rem;
   }
-}
-
-/* ---------- statement ---------- */
-
-.statement {
-  max-width: var(--measure);
-  margin-inline: auto;
-  padding: clamp(3rem, 10vh, 7rem) var(--pad) clamp(5rem, 18vh, 11rem);
-}
-
-.statement p {
-  max-width: 30ch;
-  margin: 0;
-  font-size: clamp(1.6rem, 1rem + 2.4vw, 3.1rem);
-  font-weight: 600;
-  line-height: 1.16;
-  letter-spacing: -0.032em;
-  text-wrap: pretty;
 }
 
 /* ---------- pinned scene ---------- */
@@ -1056,7 +1048,7 @@ h3.reveal {
 }
 
 /* A faint grid is the one cue that this is the editor, not a level. */
-.editor {
+.sapphire {
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
@@ -1131,12 +1123,6 @@ h3.reveal {
   stroke-dasharray: 27 3;
 }
 
-.anchor {
-  fill: none;
-  stroke: var(--gem);
-  stroke-width: 2.5;
-}
-
 .fire {
   fill: var(--fire);
 }
@@ -1149,377 +1135,616 @@ h3.reveal {
   transform-origin: 240px 168px;
 }
 
-/* In-game windows and controls. */
-.ui-card {
-  padding: calc(9 * var(--u)) calc(10 * var(--u));
-  background: var(--scr-2);
-  border: 1px solid var(--scr-line);
-  border-radius: calc(6 * var(--u));
-  box-shadow: 0 calc(8 * var(--u)) calc(24 * var(--u)) rgba(0, 0, 0, 0.4);
+/* Screens of each mod, drawn after its own UI: panel colours, layout, labels
+   and default overlay positions all come from the mod. */
+.quartz {
+  --q-panel: #181112;
+  --q-menu: #281c1e;
+  --q-ctl: #4b3a3e;
+  --q-card: #34282a;
+  --q-on: #c93b41;
+  --q-rose: #ff8a8f;
+  --q-soft: #c9b5b8;
+  --scr-ink: #fff;
+  background:
+    radial-gradient(70% 90% at 12% 40%, #0c3138, transparent),
+    radial-gradient(70% 90% at 92% 45%, #3c1046, transparent),
+    #07060d;
 }
 
-.ui-card p {
-  margin: 0;
+.topaz {
+  --t-acc: #9ab4ff;
+  --scr: #14151b;
+  --scr-ink: #fff;
 }
 
-.ui-card .ui-title {
-  margin-bottom: calc(6 * var(--u));
-  color: var(--scr-dim);
-  font-size: calc(9 * var(--u));
+.sapphire {
+  --s-acc: #3b73f2;
+  --s-win: #121217;
+  --s-head: #1b1b20;
+  --s-ctl: #25252a;
+  --s-on: #243e7a;
+  --s-line: #2e2e33;
+  --s-dim: #94949e;
+  --scr: #17181d;
+  --scr-ink: #ebebf0;
 }
 
-.ui-chip {
-  padding: calc(2 * var(--u)) calc(7 * var(--u));
-  color: var(--scr-dim);
-  font-size: calc(9 * var(--u));
-  white-space: nowrap;
-  border: 1px solid var(--scr-line);
-  border-radius: 999px;
+.sapphire .tiles {
+  stroke: #dbc78c;
 }
 
-.ui-btn {
-  padding: calc(4 * var(--u)) calc(10 * var(--u));
-  color: #fff;
-  font-size: calc(9.5 * var(--u));
-  font-weight: 600;
-  text-align: center;
-  white-space: nowrap;
-  background: var(--gem);
-  border-radius: calc(4 * var(--u));
+.sapphire .ghost {
+  stroke: #8cbfff;
+  opacity: 0.45;
 }
 
-/* Sapphire: angle pad, docking, timeline, variables and script, shapes. */
-.pad-field {
-  padding: calc(6 * var(--u)) calc(7 * var(--u));
-  font-family: var(--mono);
-  font-size: calc(11 * var(--u));
-  white-space: nowrap;
-  background: var(--scr);
-  border: 1px solid color-mix(in oklab, var(--gem) 60%, transparent);
-  border-radius: calc(4 * var(--u));
-}
-
-/* Typed by stepping its width a character at a time — the mono face makes
-   every character exactly 1ch. The right border is the caret. */
-.typed {
-  display: inline-block;
-  width: calc(var(--n) * 1ch);
-  overflow: hidden;
-  font: inherit;
-  vertical-align: bottom;
-  border-right: 1px solid var(--gem);
-}
-
-.ui-card .pad-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: calc(7 * var(--u));
-}
-
-/* Docking: a floating window is dragged onto the sidebar's tab rail and
-   becomes a tab there. The rail lights while the window hovers it. */
-.toolbar {
-  display: flex;
-  gap: calc(4 * var(--u));
-  height: calc(22 * var(--u));
-  padding: calc(4 * var(--u)) calc(8 * var(--u));
-  background: var(--scr-2);
-  border-bottom: 1px solid var(--scr-line);
-}
-
-.toolbar i {
-  width: calc(14 * var(--u));
-  background: var(--scr-3);
-  border-radius: calc(3 * var(--u));
-}
-
-.toolbar i:nth-child(4) {
-  background: color-mix(in oklab, var(--gem) 70%, transparent);
-}
-
-.side {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-content: start;
-  gap: calc(10 * var(--u));
-  padding: calc(7 * var(--u));
-  background: var(--scr-2);
-  border-right: 1px solid var(--scr-line);
-}
-
-/* Sized so all three tabs fit once Shapes docks; the column can't grow to
-   make room, so nothing spills past the sidebar. */
-.side-tabs {
-  display: flex;
-  gap: calc(3 * var(--u));
-  margin: 0;
-  padding: calc(2 * var(--u));
-  overflow: hidden;
-  font-size: calc(8 * var(--u));
-  white-space: nowrap;
-  border-radius: calc(4 * var(--u));
-}
-
-.side-tabs span {
-  padding: calc(2 * var(--u)) calc(4 * var(--u));
-  color: var(--scr-dim);
-  border-radius: calc(3 * var(--u));
-}
-
-.side-tabs .on {
-  color: var(--scr-ink);
-  background: var(--scr-3);
-}
-
-.side-tabs .new-tab {
-  color: var(--scr-ink);
-  background: color-mix(in oklab, var(--gem) 45%, transparent);
-}
-
-.float-win {
-  transform-origin: top left;
-}
-
-.float-win svg {
-  display: block;
-  width: 100%;
-}
-
-/* A pointer riding the window's title bar while it's dragged. */
-.cursor {
+.sheet {
   position: absolute;
-  top: calc(6 * var(--u));
-  left: calc(70 * var(--u));
-  width: calc(10 * var(--u));
-  height: calc(15 * var(--u));
-  background: #fff;
-  clip-path: polygon(0 0, 100% 66%, 58% 66%, 78% 100%, 60% 100%, 40% 70%, 0 92%);
 }
 
-.strip {
-  display: grid;
-  gap: calc(6 * var(--u));
-  padding: calc(9 * var(--u)) calc(10 * var(--u));
-  background: var(--scr-2);
-  border-top: 1px solid var(--scr-line);
-}
-
-.strip i {
-  display: block;
-  width: var(--len);
-  height: calc(6 * var(--u));
-  margin-left: var(--at);
-  background: color-mix(in oklab, var(--gem) 30%, var(--scr-3));
-  border-radius: 999px;
-}
-
-/* Quick chart's key hints card. */
-.hints p {
-  display: flex;
-  align-items: center;
-  gap: calc(5 * var(--u));
-  margin-bottom: calc(4 * var(--u));
-  color: var(--scr-dim);
-  font-size: calc(9 * var(--u));
-}
-
-.pane kbd {
-  min-width: calc(14 * var(--u));
-  padding: calc(1 * var(--u)) calc(4 * var(--u));
-  color: var(--scr-ink);
-  font-family: var(--mono);
-  font-size: calc(8.5 * var(--u));
-  text-align: center;
-  background: var(--scr-3);
-  border-radius: calc(3 * var(--u));
-}
-
-/* Event timeline in Cam mode: a value graph over three property lanes. */
-.modes {
-  display: flex;
-  gap: calc(3 * var(--u));
-  font-size: calc(9 * var(--u));
-}
-
-.modes span {
-  padding: calc(2 * var(--u)) calc(7 * var(--u));
-  color: var(--scr-dim);
-  border: 1px solid var(--scr-line);
-  border-radius: 999px;
-}
-
-.modes .on {
-  color: var(--scr-ink);
-  background: color-mix(in oklab, var(--gem) 22%, transparent);
-  border-color: color-mix(in oklab, var(--gem) 60%, transparent);
-}
-
-.graph-grid,
-.lane {
-  stroke: var(--scr-line);
-}
-
-.curve {
+.ico {
+  flex: none;
+  width: 1.5em;
+  height: 1.5em;
   fill: none;
-  stroke: var(--gem);
-  stroke-width: 2.2;
-}
-
-.kf {
-  fill: #fff;
-}
-
-.tween {
-  fill: color-mix(in oklab, var(--gem) 38%, transparent);
-}
-
-.lane-labels {
-  display: grid;
-  color: var(--scr-dim);
-  font-size: calc(8.5 * var(--u));
-  line-height: calc(30 * var(--u));
-}
-
-.playhead {
-  stroke: #fff;
-  stroke-width: 1.5;
-}
-
-/* Variables and Script. */
-.code {
-  margin: 0;
-  color: var(--scr-ink);
-  font-family: var(--mono);
-  font-size: calc(9.5 * var(--u));
-  line-height: 1.55;
-  white-space: pre;
-}
-
-.code b {
-  color: color-mix(in oklab, var(--gem) 75%, #fff);
-  font-weight: 400;
-}
-
-.code em {
-  color: #f2c14e;
-  font-style: normal;
-}
-
-.code-lines {
-  height: calc(var(--lines) * 1.55em);
-  overflow: hidden;
-}
-
-.formula-field {
-  display: flex;
-  justify-content: space-between;
-  color: color-mix(in oklab, var(--gem) 75%, #fff);
-}
-
-.peek {
-  color: var(--scr-dim);
-}
-
-/* Shape library. */
-.shape-body {
-  display: grid;
-  grid-template-columns: calc(92 * var(--u)) 1fr;
-  gap: calc(10 * var(--u));
-}
-
-.shape-body .menu-side {
-  border-right: 0;
-  border-radius: calc(4 * var(--u));
-}
-
-.shape-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: calc(8 * var(--u));
-}
-
-.shape-card {
-  margin: 0;
-  padding: calc(4 * var(--u));
-  color: var(--scr-dim);
-  font-size: calc(9 * var(--u));
-  text-align: center;
-  background: var(--scr);
-  border: 1px solid var(--scr-line);
-  border-radius: calc(5 * var(--u));
-}
-
-.shape-card svg {
-  display: block;
-  width: 100%;
-  height: calc(62 * var(--u));
-}
-
-.shape-card.picked {
-  border-color: var(--gem);
-}
-
-.mini {
-  fill: none;
-  stroke: #d3d8e2;
-  stroke-width: 6;
+  stroke: currentColor;
+  stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-/* Topaz: HUD, key viewer, game UI editor. Defaults are Topaz's own:
-   " | " separators, grey-to-blue progress that turns gold at 100%. */
-.hud-stats p {
-  display: flex;
-  gap: 0.35em;
+.solid {
+  fill: currentColor;
+  stroke: none;
+}
+
+:where(.pane) :is(p, ul, ol, li, pre) {
   margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:where(.pane) :is(b, em, i, small, strong, u) {
+  font-style: normal;
+  font-weight: inherit;
+  text-decoration: none;
+}
+
+/* Quartz: the settings window. */
+.q-win {
+  display: grid;
+  grid-template: calc(22 * var(--u)) minmax(0, 1fr) / calc(82 * var(--u)) minmax(0, 1fr);
+  overflow: hidden;
+  font-size: calc(7.6 * var(--u));
+  line-height: 1.2;
+  background: var(--q-panel);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: calc(5 * var(--u));
+}
+
+.q-top {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: calc(6 * var(--u));
+  padding: 0 calc(8 * var(--u));
+  font-size: calc(9.5 * var(--u));
+  letter-spacing: 0.08em;
+  background: var(--q-menu);
+}
+
+.q-logo {
+  flex: none;
+}
+
+.q-top .q-logo {
+  width: calc(15 * var(--u));
+  height: calc(15 * var(--u));
+}
+
+.q-top .ico {
+  margin-left: auto;
+  stroke-width: 2.4;
+}
+
+.q-side {
+  display: flex;
+  flex-direction: column;
+  padding: calc(3 * var(--u)) calc(5 * var(--u));
+  color: var(--q-soft);
+  background: var(--q-menu);
+}
+
+.q-side li {
+  display: flex;
+  align-items: center;
+  gap: calc(6 * var(--u));
+  height: calc(17 * var(--u));
+  padding-left: calc(4 * var(--u));
+  border: 1px solid transparent;
+  border-radius: calc(3 * var(--u));
+}
+
+.q-side .ico {
+  color: #fff;
+}
+
+.q-side .on {
+  color: #fff;
+  background: var(--q-ctl);
+  border-color: var(--q-rose);
+}
+
+.q-side .q-power {
+  gap: calc(10 * var(--u));
+  margin-top: auto;
+  font-size: calc(5.5 * var(--u));
+  opacity: 0.8;
+}
+
+.q-power .ico {
+  width: calc(11 * var(--u));
+  height: calc(11 * var(--u));
+}
+
+.q-body {
+  padding: 0 calc(11 * var(--u));
+}
+
+.q-tabs {
+  display: flex;
+  gap: calc(4 * var(--u));
+  margin: 0 calc(-11 * var(--u)) calc(9 * var(--u));
+  padding: calc(2 * var(--u)) calc(11 * var(--u));
+  color: var(--q-soft);
+  background: var(--q-menu);
+}
+
+.q-tabs span {
+  padding: calc(3 * var(--u)) calc(7 * var(--u));
+  border-bottom: calc(1.2 * var(--u)) solid transparent;
+  border-radius: calc(3 * var(--u)) calc(3 * var(--u)) 0 0;
+}
+
+.q-tabs .on {
+  color: #fff;
+  background: var(--q-ctl);
+  border-color: var(--q-rose);
+}
+
+.q-title {
   font-size: calc(12 * var(--u));
-  line-height: 1.4;
-  text-shadow: 0 calc(1.5 * var(--u)) 0 rgba(0, 0, 0, 0.5);
 }
 
-.hud-stats.right p {
-  justify-content: flex-end;
+.q-title small {
+  display: block;
+  color: var(--q-soft);
+  font-size: calc(7 * var(--u));
 }
 
-.hud-stats span::after {
-  content: " |";
-  color: var(--scr-dim);
+.q-filter,
+.q-chips {
+  display: flex;
+  align-items: center;
+  gap: calc(4 * var(--u));
+  margin: calc(6 * var(--u)) 0;
 }
 
-.hud-stats b,
-.combo b {
-  font-weight: 600;
+.q-filter i {
+  flex: 1;
+  align-self: stretch;
+  background: var(--q-ctl);
+  border-radius: calc(3 * var(--u));
 }
 
-.acc {
-  color: #7fb2ff;
+.q-filter b,
+.q-chips b {
+  padding: calc(2.5 * var(--u)) calc(7 * var(--u));
+  background: var(--q-ctl);
+  border-radius: calc(3 * var(--u));
 }
 
-/* Counters are CSS counters fed by registered integers, so a scroll timeline
-   can count them up. The resting value is the last frame. */
+.q-filter .on,
+.q-chips .on {
+  background: var(--q-on);
+}
+
+.q-chips .last {
+  margin-left: auto;
+}
+
+.q-card {
+  margin-bottom: calc(5 * var(--u));
+  padding: calc(5 * var(--u)) calc(7 * var(--u)) calc(7 * var(--u));
+  background: var(--q-card);
+  border-radius: calc(4 * var(--u));
+}
+
+.q-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: calc(5 * var(--u));
+}
+
+.q-head span {
+  display: flex;
+  align-items: center;
+  gap: calc(4 * var(--u));
+  padding: calc(2 * var(--u)) calc(7 * var(--u)) calc(2 * var(--u)) calc(5 * var(--u));
+  background: var(--q-on);
+  border-radius: calc(3 * var(--u));
+}
+
+.q-head small {
+  color: rgba(255, 255, 255, 0.45);
+  font-size: calc(7 * var(--u));
+}
+
+.q-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(4 * var(--u));
+}
+
+/* One registered number drives a tile's fill, its label and its gear. */
+.q-tile {
+  --on: 1;
+  display: flex;
+  align-items: center;
+  height: calc(17 * var(--u));
+  padding: 0 calc(6 * var(--u));
+  color: rgba(255, 255, 255, calc(0.6 + 0.4 * var(--on)));
+  background: color-mix(in srgb, var(--q-on) calc(var(--on) * 100%), var(--q-ctl));
+  border-radius: calc(3 * var(--u));
+}
+
+.q-tile em {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.q-tile.off {
+  --on: 0;
+}
+
+.q-tile .ico {
+  width: 1.1em;
+  height: 1.1em;
+  opacity: calc(var(--on) * 0.6);
+}
+
+.count {
+  counter-reset: n var(--n);
+}
+
+.count::after {
+  content: counter(n);
+}
+
+/* Quartz: overlays in Reorganize. */
+.q-box {
+  border: 1px solid #8c5c5c;
+  border-radius: calc(2.5 * var(--u));
+}
+
+.q-tag {
+  position: absolute;
+  top: calc(100% + 2 * var(--u));
+  left: 0;
+  padding: calc(1 * var(--u)) calc(4 * var(--u));
+  font-size: calc(6.4 * var(--u));
+  line-height: 1.3;
+  white-space: nowrap;
+  background: rgba(0, 0, 0, 0.55);
+  border-radius: calc(3 * var(--u));
+}
+
+.q-tag.end {
+  right: 0;
+  left: auto;
+}
+
+.q-tag.top {
+  top: auto;
+  bottom: calc(100% + 2 * var(--u));
+}
+
+.q-tag.right {
+  top: 0;
+  left: calc(100% + 2 * var(--u));
+}
+
+.q-tag.side {
+  top: 0;
+  right: calc(100% + 2 * var(--u));
+  left: auto;
+}
+
+.q-text {
+  padding: calc(3.5 * var(--u)) calc(6 * var(--u));
+  font-size: calc(7.8 * var(--u));
+  font-weight: 700;
+  line-height: 1.18;
+  white-space: nowrap;
+}
+
+.q-text.end {
+  text-align: right;
+}
+
+.q-text.mid {
+  text-align: center;
+}
+
+.q-progress {
+  position: absolute;
+  inset: calc(1.5 * var(--u)) calc(2 * var(--u));
+  overflow: hidden;
+  background: #222;
+  border: 1px solid #777;
+  border-radius: 99px;
+}
+
+.q-progress i {
+  display: block;
+  width: 41.27%;
+  height: 100%;
+  background: #b4f5aa;
+  border-radius: 99px;
+}
+
+.q-combo {
+  display: grid;
+  height: 100%;
+  place-content: center;
+  font-size: calc(7.5 * var(--u));
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+}
+
+.q-combo b {
+  font-size: calc(19 * var(--u));
+  font-weight: 800;
+}
+
+.q-hub {
+  display: grid;
+  justify-items: center;
+  gap: calc(4 * var(--u));
+  font-size: calc(8.5 * var(--u));
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+}
+
+.q-hub .q-logo {
+  width: calc(32 * var(--u));
+  height: calc(32 * var(--u));
+}
+
+.q-hub span {
+  width: 100%;
+  padding: calc(3.5 * var(--u)) 0;
+  font-size: calc(7.6 * var(--u));
+  letter-spacing: 0;
+  text-align: center;
+  background: var(--q-ctl);
+  border-radius: calc(2.5 * var(--u));
+}
+
+.q-hub .on {
+  background: var(--q-on);
+}
+
+.q-judge {
+  display: flex;
+  justify-content: center;
+  gap: calc(2.2 * var(--u));
+  padding-top: calc(2.5 * var(--u));
+  font-size: calc(9 * var(--u));
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+/* Quartz: the TUF browser. */
+.q-find {
+  padding: calc(3.5 * var(--u)) calc(7 * var(--u));
+  color: var(--q-soft);
+  background: var(--q-ctl);
+  border-radius: calc(3 * var(--u));
+}
+
+.q-levels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(5 * var(--u));
+  margin-top: calc(6 * var(--u));
+}
+
+.q-level {
+  position: relative;
+  padding: calc(5 * var(--u)) calc(7 * var(--u)) calc(6 * var(--u)) calc(12 * var(--u));
+  font-size: calc(6.6 * var(--u));
+  line-height: 1.35;
+  background: #45353a;
+  border-radius: calc(4 * var(--u));
+}
+
+.q-level::before {
+  content: "";
+  position: absolute;
+  inset: calc(5 * var(--u)) auto calc(5 * var(--u)) calc(4 * var(--u));
+  width: calc(3 * var(--u));
+  background: var(--d);
+  border-radius: calc(1 * var(--u));
+}
+
+.q-level p {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.q-level p small {
+  margin-right: calc(6 * var(--u));
+  font-size: inherit;
+}
+
+.q-level p b {
+  color: color-mix(in oklab, var(--d) 70%, #fff);
+  font-weight: 700;
+}
+
+.q-level strong {
+  display: block;
+  overflow: hidden;
+  font-size: calc(8.6 * var(--u));
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.q-get {
+  position: relative;
+  display: grid;
+  height: calc(14 * var(--u));
+  margin-top: calc(4 * var(--u));
+  overflow: hidden;
+  font-size: calc(7.2 * var(--u));
+  place-items: center;
+  background: #5c474c;
+  border-radius: calc(3 * var(--u));
+}
+
+.q-get > * {
+  grid-area: 1 / 1;
+}
+
+.q-get .fill {
+  width: 100%;
+  background: var(--q-on);
+}
+
+.q-get .gone {
+  opacity: 0;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+}
+
+/* Key viewers. --s scales the mod's own sizes: keys sit 14.5 units apart, in
+   two rows of the same width. */
+.kv {
+  --k: calc(var(--s) * var(--u));
+  width: calc(116 * var(--k));
+  font-size: calc(4.8 * var(--k));
+  line-height: 1.15;
+}
+
+.kv p {
+  display: flex;
+  gap: calc(1 * var(--k));
+}
+
+.kv p + p {
+  margin-top: calc(1 * var(--k));
+}
+
+.k {
+  display: grid;
+  flex: 1 1 0;
+  place-content: center;
+  height: calc(15 * var(--k));
+  text-align: center;
+  white-space: nowrap;
+}
+
+.k b {
+  display: block;
+  font-size: 0.8em;
+}
+
+.flat .k {
+  background: rgba(0, 0, 0, 0.75);
+  border: 1px solid #555;
+  border-radius: calc(1 * var(--k));
+}
+
+.round .k {
+  color: color-mix(in srgb, #000 calc(var(--held) * 100%), #fff);
+  background: color-mix(in srgb, #fff calc(var(--held) * 100%), #07070a);
+  border-radius: calc(2 * var(--k));
+}
+
+.round p + p .k {
+  height: calc(11.5 * var(--k));
+}
+
+.round .k b {
+  opacity: 0.75;
+}
+
+.k.scrub b::after {
+  counter-reset: n calc(var(--base) + var(--n));
+  content: counter(n);
+}
+
+/* Rain rises out of the key. Notes start below the track's bottom edge, out
+   of sight, and the tape carrying them slides up through it. */
+.rain {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: calc(200 * var(--u));
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, #000 25%);
+  mask-image: linear-gradient(transparent, #000 25%);
+}
+
+.tape {
+  position: absolute;
+  inset: 100% 0 auto;
+  transform: translateY(calc(-560 * var(--u)));
+}
+
+.tape i {
+  position: absolute;
+  top: calc(var(--a) * var(--u));
+  left: calc(var(--c) * (100% + 1 * var(--k)) / 8);
+  width: calc((100% - 7 * var(--k)) / 8);
+  height: calc(var(--h) * var(--u));
+  background: #fff;
+}
+
+.tape .low {
+  width: calc((100% - 7 * var(--k)) / 8 * 0.86);
+  margin-left: calc((100% - 7 * var(--k)) / 8 * 0.07);
+  background: var(--t-acc);
+}
+
+/* Numbers that count are CSS counters fed by registered integers, so a scroll
+   timeline can run them. The resting value is the last frame. */
 @property --progress {
   syntax: "<integer>";
   inherits: false;
   initial-value: 0;
 }
 
-@property --combo {
+@property --n {
   syntax: "<integer>";
-  inherits: false;
-  initial-value: 0;
-}
-
-@property --total {
-  syntax: "<integer>";
-  inherits: false;
+  inherits: true;
   initial-value: 0;
 }
 
 @property --held {
   syntax: "<integer>";
-  inherits: false;
+  inherits: true;
   initial-value: 0;
 }
 
@@ -1529,355 +1754,931 @@ h3.reveal {
   initial-value: 0;
 }
 
-.progress {
+/* Topaz: the overlay. */
+.t-bar {
+  height: calc(2 * var(--u));
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.t-bar .fill {
+  background: var(--t-acc);
+}
+
+.t-stats,
+.t-combo,
+.t-scale,
+.t-judge {
+  font-size: calc(8.6 * var(--u));
+  line-height: 1.25;
+  text-shadow: calc(0.6 * var(--u)) calc(0.6 * var(--u)) 0 rgba(0, 0, 0, 0.5);
+}
+
+.t-stats.end {
+  text-align: right;
+}
+
+.t-stats b {
+  color: #b8caff;
+}
+
+.t-stats .t-progress {
   --progress: 100;
+  color: #81a4ff;
   counter-reset: progress var(--progress);
-  color: #f2c14e;
 }
 
-.progress::after {
-  content: counter(progress) "%";
+.t-progress::after {
+  content: counter(progress) ".00%";
 }
 
-.combo {
-  line-height: 1;
+.t-combo,
+.t-scale {
   text-align: center;
 }
 
-.combo span {
+.t-combo-n {
+  --n: 512;
   display: block;
-  margin-bottom: calc(4 * var(--u));
-  font-size: calc(10 * var(--u));
+  color: var(--t-acc);
+  font-size: calc(29 * var(--u));
+  line-height: 1.05;
+  counter-reset: n var(--n);
 }
 
-.combo-n {
-  --combo: 512;
-  counter-reset: combo var(--combo);
-  color: #a9c8ff;
-  font-size: calc(36 * var(--u));
+.t-combo-n::after {
+  content: counter(n);
 }
 
-.combo-n::after {
-  content: counter(combo);
+.t-scale {
+  font-size: calc(7.6 * var(--u));
 }
 
-.judgements {
+.t-judge {
   display: flex;
   justify-content: center;
-  gap: calc(12 * var(--u));
-  font-weight: 600;
+  gap: calc(4.5 * var(--u));
+  font-size: calc(9.5 * var(--u));
 }
 
-.judgements span:nth-child(1),
-.judgements span:nth-child(7) {
-  color: #ff6257;
+/* Topaz: the position editor. */
+.t-done {
+  padding: calc(2.5 * var(--u)) 0;
+  color: #000;
+  font-size: calc(7.4 * var(--u));
+  font-weight: 700;
+  text-align: center;
+  background: var(--t-acc);
+  border-radius: 99px;
 }
 
-.judgements span:nth-child(2),
-.judgements span:nth-child(6) {
-  color: #ffa24c;
+.t-layers {
+  display: flex;
+  gap: calc(2 * var(--u));
 }
 
-.judgements span:nth-child(3),
-.judgements span:nth-child(5) {
-  color: #cbe35a;
+.t-layers span {
+  flex: 1;
+  padding: calc(1.5 * var(--u)) 0;
+  color: #94949e;
+  font-size: calc(7 * var(--u));
+  text-align: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 99px;
 }
 
-.judgements span:nth-child(4) {
-  color: #5ee08a;
+.t-layers .on {
+  color: #000;
+  background: var(--t-acc);
+  border-color: var(--t-acc);
 }
 
-.kv {
+.t-hint {
+  color: #94949e;
+  font-size: calc(6 * var(--u));
+  text-align: center;
+}
+
+.t-handle {
   display: grid;
-  grid-template-columns: repeat(4, calc(40 * var(--u))) repeat(2, calc(48 * var(--u)));
-  gap: calc(4 * var(--u));
-  align-items: end;
+  place-items: center;
+  align-content: center;
+  color: #fff;
+  font-weight: 700;
+  line-height: 1;
+  background: color-mix(in srgb, var(--t-acc) 12%, transparent);
+  border: calc(0.8 * var(--u)) solid var(--t-acc);
+  border-radius: calc(1.5 * var(--u));
 }
 
-/* Rain rises out of the key. Notes start below the track's bottom edge, out
-   of sight, and the tape carrying them slides up through it. */
-.rain {
-  position: relative;
-  height: calc(120 * var(--u));
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(transparent, #000 45%);
-  mask-image: linear-gradient(transparent, #000 45%);
+.t-handle small {
+  position: absolute;
+  bottom: calc(2 * var(--u));
+  font-size: calc(5.4 * var(--u));
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
 }
 
-.tape {
+.t-handle i {
+  position: absolute;
+  width: calc(4.6 * var(--u));
+  height: calc(4.6 * var(--u));
+  background: var(--t-acc);
+  border: 1px solid rgba(0, 0, 0, 0.6);
+  border-radius: calc(0.8 * var(--u));
+}
+
+.t-handle i:nth-last-of-type(4) {
+  top: calc(-2.7 * var(--u));
+  left: calc(-2.7 * var(--u));
+}
+
+.t-handle i:nth-last-of-type(3) {
+  top: calc(-2.7 * var(--u));
+  right: calc(-2.7 * var(--u));
+}
+
+.t-handle i:nth-last-of-type(2) {
+  bottom: calc(-2.7 * var(--u));
+  left: calc(-2.7 * var(--u));
+}
+
+.t-handle i:nth-last-of-type(1) {
+  right: calc(-2.7 * var(--u));
+  bottom: calc(-2.7 * var(--u));
+}
+
+.t-handle .knob {
+  top: calc(-12 * var(--u));
+  border-radius: 50%;
+}
+
+.t-handle .knob::after {
+  content: "";
   position: absolute;
   top: 100%;
-  left: calc(4 * var(--u));
-  right: calc(4 * var(--u));
+  left: calc(50% - 0.4 * var(--u));
+  width: calc(0.8 * var(--u));
+  height: calc(7 * var(--u));
+  background: var(--t-acc);
+  opacity: 0.6;
 }
 
-.tape i {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(var(--a) * var(--u));
-  height: calc(var(--h) * var(--u));
-  background: #fff;
+.t-percent {
+  padding-bottom: calc(6 * var(--u));
+  font-size: calc(36 * var(--u));
+  transform: translate(calc(-150 * var(--u)), calc(60 * var(--u))) scale(0.62);
 }
 
-.key,
-.kv-stat {
-  display: grid;
-  place-items: center;
-  height: calc(40 * var(--u));
-  border-radius: calc(7 * var(--u));
+.t-count {
+  padding-bottom: calc(5 * var(--u));
+  font-size: calc(20 * var(--u));
+  transform: scale(1.5);
 }
 
-.key {
-  color: color-mix(in srgb, #000 calc(var(--held) * 100%), #fff);
-  font-size: calc(14 * var(--u));
-  font-weight: 600;
-  background: color-mix(in srgb, #fff calc(var(--held) * 100%), #1d212b);
-}
-
-.kv-stat {
-  align-content: center;
-  gap: calc(2 * var(--u));
-  font-size: calc(13 * var(--u));
-  font-weight: 600;
-  line-height: 1;
-  background: #1d212b;
-}
-
-.kv-stat small {
-  color: var(--scr-dim);
-  font-size: calc(8 * var(--u));
+.t-auto {
+  padding-bottom: calc(6 * var(--u));
+  font-size: calc(12 * var(--u));
   font-weight: 400;
+  transform: rotate(-9deg);
 }
 
-.total {
-  --total: 16;
-  counter-reset: total var(--total);
+/* Sapphire: what is always on screen in the editor. */
+.s-file,
+.s-tools,
+.s-modes,
+.s-pitch,
+.s-chips span {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: calc(2.6 * var(--u));
 }
 
-.total::after {
-  content: counter(total);
+.s-file {
+  padding: calc(2.4 * var(--u)) calc(6 * var(--u));
+  font-size: calc(6.6 * var(--u));
+  background: #14141a;
 }
 
-/* Handles for things being moved: dashed bounds with two corner grips. */
-.handle,
-.drag {
+.s-file::before {
+  content: "";
+  display: inline-block;
+  width: calc(3.5 * var(--u));
+  height: calc(3.5 * var(--u));
+  margin-right: calc(4 * var(--u));
+  vertical-align: 10%;
+  background: var(--s-acc);
+  border-radius: 50%;
+}
+
+.s-tools {
+  display: flex;
+  justify-content: space-between;
+  padding: calc(1.8 * var(--u));
+  background: #1a1a1f;
+}
+
+.s-tools span {
+  display: flex;
+  gap: calc(1.4 * var(--u));
+}
+
+.s-tools i {
   display: grid;
   place-items: center;
-  padding: calc(5 * var(--u));
-  line-height: 1;
-  border: 1px dashed color-mix(in oklab, var(--gem) 75%, #fff);
+  width: calc(13 * var(--u));
+  height: calc(13 * var(--u));
+  color: #d1d1db;
+  background: var(--s-ctl);
+  border-radius: calc(2 * var(--u));
 }
 
-.handle::before,
-.handle::after,
-.drag::before,
-.drag::after {
+.s-tools .on {
+  background: #29427e;
+}
+
+.s-tools .ico {
+  width: calc(9 * var(--u));
+  height: calc(9 * var(--u));
+}
+
+.s-power {
+  padding-top: calc(13 * var(--u));
+  color: #a6a6b2;
+  font-size: calc(5.4 * var(--u));
+  text-align: right;
+  white-space: nowrap;
+  direction: rtl;
+}
+
+.s-power::before,
+.s-power::after {
   content: "";
   position: absolute;
-  width: calc(5 * var(--u));
-  height: calc(5 * var(--u));
+  top: 0;
+  right: 0;
+  width: calc(20 * var(--u));
+  height: calc(11 * var(--u));
+  background: var(--s-acc);
+  border-radius: 99px;
+}
+
+.s-power::after {
+  top: calc(1.2 * var(--u));
+  right: calc(1.2 * var(--u));
+  width: calc(8.6 * var(--u));
+  height: calc(8.6 * var(--u));
   background: #fff;
 }
 
-.handle::before,
-.drag::before {
-  top: calc(-3 * var(--u));
-  left: calc(-3 * var(--u));
-}
-
-.handle::after,
-.drag::after {
-  right: calc(-3 * var(--u));
-  bottom: calc(-3 * var(--u));
-}
-
-.ui-chip.editing {
-  color: var(--scr-ink);
-  border-color: color-mix(in oklab, var(--gem) 60%, transparent);
-}
-
-.percent {
-  font-size: calc(40 * var(--u));
-  font-weight: 700;
-}
-
-.countdown {
-  font-size: calc(28 * var(--u));
-  font-weight: 700;
-}
-
-.autoplay {
-  color: var(--scr-dim);
-}
-
-/* Quartz: the menu, Reorganize, TUF. */
-.menu {
-  display: grid;
-  grid-template-columns: calc(96 * var(--u)) 1fr;
-  overflow: hidden;
-  background: var(--scr-2);
-  border: 1px solid var(--scr-line);
-  border-radius: calc(8 * var(--u));
-}
-
-.menu-side {
-  margin: 0;
-  padding: calc(10 * var(--u)) calc(6 * var(--u));
-  font-size: calc(10 * var(--u));
-  list-style: none;
-  background: var(--scr);
-  border-right: 1px solid var(--scr-line);
-}
-
-.menu-side li {
-  padding: calc(6 * var(--u)) calc(8 * var(--u));
-  color: var(--scr-dim);
-  border-radius: calc(4 * var(--u));
-}
-
-.menu-side li.on {
-  color: var(--scr-ink);
-  background: color-mix(in oklab, var(--gem) 24%, transparent);
-}
-
-.menu-body {
-  padding: calc(12 * var(--u)) calc(14 * var(--u));
-}
-
-.menu-title {
-  margin: 0 0 calc(6 * var(--u));
-  font-size: calc(13 * var(--u));
-  font-weight: 600;
-}
-
-.mod-row,
-.level-row {
+.s-pitch,
+.s-modes,
+.s-chips {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: calc(10 * var(--u));
-  margin: 0;
-  padding: calc(8 * var(--u)) 0;
-  font-size: calc(10.5 * var(--u));
-  border-bottom: 1px solid var(--scr-line);
-}
-
-/* One registered number drives both the track colour and the knob. */
-.switch {
-  --on: 1;
-  position: relative;
-  width: calc(26 * var(--u));
-  height: calc(14 * var(--u));
-  background: color-mix(in srgb, var(--gem) calc(var(--on) * 100%), var(--scr-3));
-  border-radius: 999px;
-}
-
-.switch::after {
-  content: "";
-  position: absolute;
-  top: calc(2 * var(--u));
-  left: calc((2 + 12 * var(--on)) * var(--u));
-  width: calc(10 * var(--u));
-  height: calc(10 * var(--u));
-  background: #fff;
-  border-radius: 50%;
-}
-
-.meter {
-  display: block;
-  flex: none;
-  width: calc(70 * var(--u));
-  height: calc(5 * var(--u));
-  overflow: hidden;
-  background: var(--scr-3);
-  border-radius: 999px;
-}
-
-.fill {
-  display: block;
-  height: 100%;
-  background: var(--gem);
-  transform-origin: left;
-}
-
-/* TUF difficulty: the letter over the number on a disc of the level's colour. */
-.diff {
-  display: grid;
-  flex: none;
-  place-content: center;
-  width: calc(24 * var(--u));
-  height: calc(24 * var(--u));
-  color: #fff;
-  font-size: calc(10.5 * var(--u));
-  font-weight: 700;
+  font-size: calc(6 * var(--u));
   line-height: 1;
+}
+
+.s-pitch {
+  gap: calc(5 * var(--u));
+  height: calc(13 * var(--u));
+  padding: 0 calc(5 * var(--u));
+  background: #1a1a1f;
+}
+
+.s-pitch i {
+  color: var(--s-dim);
+}
+
+.s-modes {
+  height: calc(13 * var(--u));
+  padding: calc(1.4 * var(--u));
+  background: #1a1a1f;
+}
+
+.s-modes span {
+  display: grid;
+  place-items: center;
+  width: calc(27 * var(--u));
+  height: 100%;
+  color: var(--s-dim);
+  border-radius: calc(2 * var(--u));
+}
+
+.s-modes .on {
+  color: #fff;
+  font-weight: 700;
+  background: #3769dc;
+}
+
+.s-chips {
+  justify-content: flex-end;
+  gap: calc(2.5 * var(--u));
+  height: calc(13 * var(--u));
+  pointer-events: none;
+}
+
+.s-chips span {
+  padding: calc(2.4 * var(--u)) calc(5 * var(--u));
+  color: #c4c4cc;
+  background: #1a1a1f;
+}
+
+/* Sapphire: windows, sidebars and the rail they dock to. */
+.s-win {
+  overflow: hidden;
+  font-size: calc(7 * var(--u));
+  line-height: 1.25;
+  background: color-mix(in srgb, var(--s-win) 94%, transparent);
+  border: 1px solid var(--s-line);
+  border-radius: calc(1.6 * var(--u));
+}
+
+.s-bar {
+  display: flex;
+  gap: calc(7 * var(--u));
+  align-items: center;
+  height: calc(13 * var(--u));
+  padding: 0 calc(5 * var(--u));
+  font-size: calc(7.4 * var(--u));
+  background: var(--s-head);
+}
+
+.s-bar i:first-of-type {
+  margin-left: auto;
+}
+
+.s-bar i {
+  color: #b4b4bd;
+  font-size: calc(8.5 * var(--u));
+}
+
+.s-side {
+  font-size: calc(6.6 * var(--u));
+  background: var(--s-win);
+}
+
+.s-tabs {
+  display: flex;
+  gap: 1px;
+  padding: 1px;
+  background: #141418;
+}
+
+.s-tabs span {
+  flex: 1 1 auto;
+  padding: calc(2.6 * var(--u)) calc(2 * var(--u));
+  color: rgba(235, 235, 240, 0.72);
+  font-size: calc(6 * var(--u));
   text-align: center;
+  white-space: nowrap;
+  background: #242428;
+  border-bottom: calc(1.2 * var(--u)) solid transparent;
+}
+
+.s-tabs .on {
+  color: var(--scr-ink);
+  font-weight: 700;
+  background: #1e2d51;
+  border-color: var(--s-acc);
+}
+
+.s-search {
+  margin: calc(4 * var(--u));
+  padding: calc(2.4 * var(--u)) calc(5 * var(--u));
+  color: var(--s-dim);
+  background: var(--s-ctl);
+  border-radius: calc(1.6 * var(--u));
+}
+
+.s-events {
+  display: flex;
+  gap: calc(4 * var(--u));
+  padding: 0 calc(4 * var(--u));
+}
+
+.s-events p {
+  display: grid;
+  gap: calc(2 * var(--u));
+  align-content: start;
+}
+
+.s-events p i {
+  display: grid;
+  width: calc(14 * var(--u));
+  height: calc(14 * var(--u));
+  place-items: center;
+  border-radius: calc(2 * var(--u));
+}
+
+.s-events p i:first-child {
+  background: var(--s-on);
+}
+
+.s-events p i::before {
+  content: "";
+  width: 46%;
+  height: 46%;
   background: var(--d);
-  border: calc(1.5 * var(--u)) solid rgba(255, 255, 255, 0.85);
-  border-radius: 50%;
+  border-radius: 28%;
 }
 
-.diff small {
-  font-size: calc(5 * var(--u));
-  font-weight: 600;
-}
-
-.lines {
+.s-events ul {
   display: grid;
   flex: 1;
-  gap: calc(5 * var(--u));
+  gap: calc(2 * var(--u));
+  align-content: start;
 }
 
-.lines i {
-  display: block;
-  height: calc(5 * var(--u));
-  background: var(--scr-3);
-  border-radius: 999px;
+.s-events li {
+  padding: calc(2.6 * var(--u)) calc(6 * var(--u));
+  background: #1e1e23;
+  border-radius: calc(2 * var(--u));
 }
 
-.lines .short {
-  width: 55%;
+.s-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: #141418;
 }
 
-.edge-progress {
-  height: calc(4 * var(--u));
-  background: var(--scr-3);
+.s-rail span {
+  display: grid;
+  place-items: center;
+  height: calc(52 * var(--u));
+  color: rgba(235, 235, 240, 0.72);
+  font-size: calc(6.2 * var(--u));
+  white-space: nowrap;
+  background: #242428;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
 }
 
-.edge-progress i {
-  display: block;
-  width: 62%;
-  height: 100%;
-  background: var(--gem);
+/* Docked by the end, so that is what rests there without motion. */
+.float-win {
+  opacity: 0;
 }
 
-.drag {
-  background: rgba(255, 255, 255, 0.03);
+/* Sapphire: the timeline. */
+.s-strip {
+  fill: #0b0b0e;
 }
 
-.combo-box {
-  font-size: calc(22 * var(--u));
-  font-weight: 700;
+.s-measure,
+.s-grid {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.09);
+  stroke-width: 0.7;
 }
 
-.combo-box small {
-  margin-bottom: calc(3 * var(--u));
-  color: var(--scr-dim);
-  font-size: calc(8 * var(--u));
-  font-weight: 500;
+.s-lane,
+.s-tile,
+.s-axis {
+  fill: #d9d9e0;
+  font-size: 7px;
+  text-anchor: end;
 }
 
-.keys-box {
-  grid-auto-flow: column;
-  gap: calc(4 * var(--u));
+.s-lane.start,
+.s-tile {
+  text-anchor: start;
 }
 
-.keys-box i {
-  width: calc(22 * var(--u));
-  height: calc(22 * var(--u));
-  background: #1d212b;
+.s-tile.dim,
+.s-axis {
+  fill: #999ead;
+  font-size: 6px;
+}
+
+.s-axis.mid {
+  text-anchor: middle;
+}
+
+.s-play {
+  fill: #d9d9e0;
+}
+
+.s-head {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1;
+}
+
+.s-knob {
+  fill: #fff;
+}
+
+.s-graph {
+  background: #0d0d12;
   border-radius: calc(4 * var(--u));
+}
+
+.s-gtabs {
+  position: absolute;
+  inset: calc(4 * var(--u)) calc(6 * var(--u)) auto;
+  display: flex;
+  gap: calc(2 * var(--u));
+  align-items: center;
+  font-size: calc(6.6 * var(--u));
+}
+
+.s-gtabs span {
+  padding: calc(2 * var(--u)) calc(7 * var(--u));
+  background: #202025;
+  border-radius: calc(1.6 * var(--u));
+}
+
+.s-gtabs .on {
+  background: #244082;
+}
+
+.s-gtabs em {
+  margin-inline: auto;
+  color: var(--s-dim);
+}
+
+.s-gtabs small {
+  margin-right: calc(5 * var(--u));
+  color: var(--s-dim);
+  font-size: inherit;
+}
+
+.s-curve {
+  fill: none;
+  stroke-width: 1.3;
+}
+
+/* Sapphire: Quickchart Mode. */
+.s-tip {
+  padding: calc(4 * var(--u)) calc(6 * var(--u));
+  font-size: calc(6.6 * var(--u));
+  line-height: 1.5;
+  background: #0d0d12;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: calc(1.6 * var(--u));
+}
+
+.s-tip p {
+  color: var(--s-dim);
+}
+
+.s-tip p:first-child {
+  display: flex;
+  justify-content: space-between;
+  color: var(--scr-ink);
+}
+
+.s-tip kbd {
+  display: inline-block;
+  min-width: calc(30 * var(--u));
+  color: var(--scr-ink);
+  font: inherit;
+}
+
+.s-tip p:first-child kbd {
+  min-width: 0;
+  color: var(--s-dim);
+}
+
+.s-field {
+  display: flex;
+  gap: calc(4 * var(--u));
+  margin: calc(4 * var(--u)) calc(5 * var(--u));
+}
+
+.s-field span {
+  flex: 1;
+  padding: calc(3 * var(--u)) calc(5 * var(--u));
+  background: #2a2a2e;
+  border-radius: calc(1.8 * var(--u));
+}
+
+.s-field b {
+  display: grid;
+  width: calc(38 * var(--u));
+  place-items: center;
+  background: #253866;
+  border: 1px solid #2a4688;
+  border-radius: calc(1.8 * var(--u));
+}
+
+/* Typed by stepping its width a character at a time — the mono face makes
+   every character exactly 1ch. The right border is the caret. */
+.typed {
+  display: inline-block;
+  width: calc(var(--n) * 1ch);
+  overflow: hidden;
+  font-family: var(--mono);
+  font-size: calc(7.6 * var(--u));
+  white-space: nowrap;
+  vertical-align: bottom;
+  border-right: 1px solid #fff;
+}
+
+.s-repeat {
+  display: flex;
+  gap: calc(4 * var(--u));
+  align-items: center;
+  padding: 0 calc(5 * var(--u)) calc(5 * var(--u));
+  color: var(--s-dim);
+  font-size: calc(6.4 * var(--u));
+}
+
+.s-repeat :is(span, u) {
+  padding: calc(1.6 * var(--u)) calc(6 * var(--u));
+  background: #2c2c31;
+  border-radius: calc(1.6 * var(--u));
+}
+
+.s-repeat span {
+  color: var(--scr-ink);
+}
+
+.s-repeat small {
+  margin-left: auto;
+  font-size: inherit;
+}
+
+/* Sapphire: variables, the event panel and the script. */
+.s-note {
+  padding: calc(4 * var(--u)) calc(5 * var(--u)) calc(2 * var(--u));
+  color: var(--s-dim);
+  font-size: calc(5.8 * var(--u));
+}
+
+.s-var,
+.s-row {
+  display: flex;
+  gap: calc(4 * var(--u));
+  align-items: center;
+  padding: calc(1.5 * var(--u)) calc(5 * var(--u));
+}
+
+.s-var b,
+.s-row b {
+  position: relative;
+  flex: 1;
+  padding: calc(2.1 * var(--u)) calc(5 * var(--u));
+  background: var(--s-ctl);
+  border-radius: calc(1.6 * var(--u));
+}
+
+.s-var b:first-child {
+  flex: 0 0 calc(44 * var(--u));
+}
+
+.s-var small {
+  width: calc(28 * var(--u));
+  color: var(--s-dim);
+  font-size: inherit;
+  text-align: right;
+}
+
+.s-var i {
+  color: var(--s-dim);
+}
+
+.s-add {
+  margin: calc(3 * var(--u)) calc(5 * var(--u));
+  padding: calc(2.2 * var(--u));
+  text-align: center;
+  background: #203464;
+  border-radius: calc(1.6 * var(--u));
+}
+
+.s-event {
+  margin: calc(4 * var(--u)) calc(5 * var(--u)) calc(2.5 * var(--u));
+  padding: calc(2.2 * var(--u)) calc(5 * var(--u));
+  background: #32617f;
+  border-radius: calc(1.6 * var(--u));
+}
+
+.s-row {
+  color: var(--s-dim);
+}
+
+.s-row u {
+  flex: none;
+  width: calc(7 * var(--u));
+  height: calc(7 * var(--u));
+  border: calc(1 * var(--u)) solid var(--s-acc);
+  border-radius: 50%;
+}
+
+.s-row b {
+  color: var(--scr-ink);
+}
+
+.s-row b:first-of-type {
+  margin-left: auto;
+}
+
+.s-row b:only-of-type {
+  flex: 0 0 calc(96 * var(--u));
+}
+
+.s-row b:not(:only-of-type) {
+  flex: 0 0 calc(46 * var(--u));
+}
+
+.s-row .s-formula {
+  background: #1b2747;
+}
+
+.s-hover {
+  position: absolute;
+  top: 50%;
+  right: calc(5 * var(--u));
+  padding: calc(1.5 * var(--u)) calc(5 * var(--u));
+  background: #0d0d12;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: calc(1.6 * var(--u));
+  translate: 0 -50%;
+}
+
+.s-foot {
+  display: flex;
+  gap: calc(4 * var(--u));
+  align-items: center;
+  padding: calc(5 * var(--u));
+}
+
+.s-foot b {
+  padding: calc(2.6 * var(--u)) calc(12 * var(--u));
+  background: #203464;
+  border-radius: calc(1.6 * var(--u));
+}
+
+.s-foot .plain {
+  background: var(--s-ctl);
+}
+
+.s-foot small {
+  margin-left: auto;
+  color: var(--s-dim);
+  font-size: calc(6 * var(--u));
+}
+
+.s-code {
+  display: flex;
+  height: calc(138 * var(--u));
+  margin: 0 calc(5 * var(--u));
+  padding: calc(5 * var(--u)) 0;
+  font-size: calc(7.8 * var(--u));
+  line-height: 1.75;
+  background: #0a0b0f;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: calc(2 * var(--u));
+}
+
+.s-code ol {
+  width: calc(17 * var(--u));
+  margin-right: calc(6 * var(--u));
+  color: rgba(255, 255, 255, 0.28);
+  text-align: right;
+}
+
+.s-code pre {
+  height: calc(var(--lines) * 1.75em);
+  overflow: hidden;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  tab-size: 4;
+}
+
+.s-code b {
+  color: #8ab4ff;
+}
+
+.s-code u {
+  color: #d79bff;
+}
+
+.s-code i {
+  color: #f2a36b;
+}
+
+.s-code em {
+  color: #8fd19e;
+}
+
+.s-status {
+  height: calc(28 * var(--u));
+  margin: calc(4 * var(--u)) calc(5 * var(--u));
+  padding: calc(4 * var(--u)) calc(6 * var(--u));
+  color: #8fd19e;
+  background: var(--s-head);
+  border-radius: calc(1.6 * var(--u));
+}
+
+/* Sapphire: the shape library. */
+.s-shapes {
+  display: grid;
+  grid-template-columns: calc(132 * var(--u)) minmax(0, 1fr);
+  gap: calc(8 * var(--u));
+  padding: calc(5 * var(--u));
+}
+
+.s-list {
+  display: grid;
+  gap: calc(1.6 * var(--u));
+}
+
+.s-list li {
+  padding: calc(3 * var(--u)) calc(5 * var(--u)) calc(3 * var(--u)) calc(13 * var(--u));
+  border-radius: calc(1.6 * var(--u));
+}
+
+.s-list .cat {
+  display: flex;
+  justify-content: space-between;
+  padding-left: calc(5 * var(--u));
+  background: #202025;
+}
+
+.s-list .cat i {
+  color: var(--s-dim);
+}
+
+.s-list .on {
+  background: var(--s-on);
+}
+
+.s-list .add {
+  display: flex;
+  gap: calc(3 * var(--u));
+  padding: calc(2 * var(--u)) 0 0;
+}
+
+.s-list .add b {
+  flex: 1;
+  padding: calc(3 * var(--u)) 0;
+  text-align: center;
+  background: #203464;
+  border-radius: calc(1.6 * var(--u));
+}
+
+.s-cap {
+  padding: calc(3 * var(--u)) 0 calc(5 * var(--u));
+}
+
+.s-angles {
+  display: flex;
+  gap: calc(4 * var(--u));
+  align-items: center;
+  color: var(--s-dim);
+}
+
+.s-angles b {
+  width: calc(30 * var(--u));
+  padding: calc(2.4 * var(--u)) calc(5 * var(--u));
+  color: var(--scr-ink);
+  background: var(--s-ctl);
+  border-radius: calc(1.6 * var(--u));
+}
+
+.s-angles small {
+  font-size: inherit;
+}
+
+.s-angles em {
+  margin-left: auto;
+}
+
+.s-preview {
+  display: block;
+  width: 100%;
+  margin: calc(6 * var(--u)) 0 calc(1 * var(--u));
+  background: #0c0c0f;
+  border-radius: calc(2 * var(--u));
+}
+
+.s-run {
+  fill: none;
+  stroke: #dbc78c;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.s-shapes .s-foot {
+  padding-inline: 0;
+}
+
+.s-shapes .s-foot b {
+  padding-inline: calc(22 * var(--u));
+  background: #22396f;
+}
+
+/* The docking scene's copy is too small to show a shape, so it is the list. */
+.float-win .s-shapes {
+  grid-template-columns: minmax(0, 1fr);
+  padding: calc(4 * var(--u));
+}
+
+.float-win .s-shapes > div {
+  display: none;
 }
 
 /* ---------- more, get, pager ---------- */
@@ -1918,10 +2719,14 @@ h3.reveal {
   border-bottom: 1px solid var(--line);
 }
 
+.more-list a,
+.more-list li:not(:has(a)) {
+  padding: 1.2rem 0 1.35rem;
+}
+
 .more-list a {
   display: block;
   height: 100%;
-  padding: 1.2rem 0 1.35rem;
   text-decoration: none;
 }
 
@@ -1942,6 +2747,344 @@ h3.reveal {
 
 .more-list a:hover .more-name {
   color: var(--gem-ink);
+}
+
+/* Tour: one window, as large as the screen allows, pinned while its steps pass.
+   Each step dims the window except the parts it is about, draws a line out of
+   each, and writes the note at the line's end. Below 60rem the window is too
+   small to write on, so the notes go under it. */
+.tour {
+  display: grid;
+  margin-top: 12vh;
+}
+
+.tour-stage,
+.tour-steps {
+  grid-area: 1 / 1;
+}
+
+.tour-stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  height: 100vh;
+  height: 100svh;
+  padding: 0 var(--pad);
+}
+
+/* One swipe, one step: scrolling stops at each step even when flicked, and a
+   step is taller than the screen, so a little more scrolling stays on it. */
+:root:has(.tour) {
+  scroll-snap-type: y proximity;
+  scrollbar-gutter: stable;
+}
+
+.tour-steps .step {
+  height: 150vh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* The first step waits until the window has nearly reached its place. */
+.tour-steps {
+  padding-top: 35vh;
+}
+
+.tour-steps .step:first-child {
+  height: 115vh;
+  scroll-margin-top: 35vh;
+}
+
+.tour-frame {
+  position: relative;
+  display: grid;
+  align-content: start;
+  width: 100%;
+}
+
+.tour-window {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 8 / 5;
+  background: #1c1c1c;
+  border-radius: clamp(8px, 1.1vw, 14px);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.09), 0 2rem 6rem -1rem color-mix(in srgb, var(--gem) 38%, transparent);
+}
+
+.tour-shot,
+.tour-marks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 350ms;
+}
+
+.tour-shot.on,
+.tour-marks.on {
+  opacity: 1;
+}
+
+/* The app starting up, in its own timing. The notes wait for it. */
+.tour:has(.tour-start) [data-step="0"] {
+  --wait: 1000ms;
+}
+
+.tour-start img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  clip-path: inset(var(--t) 0 var(--b));
+}
+
+.tour-start.on .fade {
+  animation: tour-fade 300ms var(--out) backwards;
+}
+
+.tour-start.on .rise {
+  animation: tour-rise 380ms var(--d) var(--out) backwards;
+}
+
+.tour-start.on .line {
+  animation: tour-line 700ms var(--out) backwards;
+}
+
+@keyframes tour-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes tour-rise {
+  from {
+    opacity: 0;
+    transform: translateY(2.3%);
+  }
+}
+
+@keyframes tour-line {
+  from {
+    opacity: 0;
+    clip-path: inset(var(--t) 50% var(--b));
+  }
+}
+
+.tour-dim {
+  fill: #08090b;
+  opacity: 0;
+  transition: opacity 350ms;
+}
+
+.on .tour-dim {
+  opacity: 0.78;
+  transition: opacity 450ms calc(250ms + var(--wait, 0ms));
+}
+
+.tour-ring,
+.tour-lead {
+  fill: none;
+  stroke: #a9d0f2;
+  stroke-width: 1.4;
+}
+
+.tour-ring {
+  opacity: 0;
+}
+
+.on .tour-ring {
+  opacity: 1;
+  transition: opacity 400ms calc(300ms + var(--wait, 0ms) + var(--i) * 250ms);
+}
+
+.tour-lead {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.on .tour-lead {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 450ms calc(400ms + var(--wait, 0ms) + var(--i) * 250ms) var(--out);
+}
+
+@media (max-width: 59.99rem) {
+  .tour-lead {
+    display: none;
+  }
+}
+
+.tour-text {
+  grid-area: 2 / 1;
+  visibility: hidden;
+  padding-top: 1.5rem;
+}
+
+.tour-text.on {
+  visibility: visible;
+}
+
+.tour-text h3 {
+  margin: 0 0 0.9rem;
+  font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.tour-note {
+  margin: 0 0 0.8rem;
+  color: var(--muted);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.tour-note strong {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+:root[lang="ko-KR"] .tour-note {
+  word-break: keep-all;
+}
+
+/* Written left to right, title first. */
+.tour-text h3,
+.tour-note strong,
+.tour-note span {
+  clip-path: inset(-0.2em 100% -0.2em 0);
+}
+
+.tour-note span {
+  display: block;
+}
+
+.tour-text.on h3,
+.tour-text.on strong,
+.tour-text.on span {
+  clip-path: inset(-0.2em -0.2em -0.2em 0);
+  transition: clip-path 700ms calc(550ms + var(--wait, 0ms) + var(--i, 0) * 250ms) var(--out);
+}
+
+.tour-text.on h3 {
+  transition-delay: calc(150ms + var(--wait, 0ms));
+}
+
+.tour-text.on span {
+  transition-delay: calc(650ms + var(--wait, 0ms) + var(--i, 0) * 250ms);
+}
+
+@media (min-width: 60rem) {
+  .tour-stage {
+    padding: 0 2rem;
+  }
+
+  .tour-frame {
+    width: min(100%, 82rem, (100svh - 8.5rem) * 1.6);
+    padding-top: 4.25rem;
+    container-type: inline-size;
+  }
+
+  .tour-text {
+    grid-area: auto;
+    position: absolute;
+    inset: 4.25rem 0 0;
+    padding: 0;
+    pointer-events: none;
+  }
+
+  .tour-text h3 {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    margin: 0 0 1rem;
+  }
+
+  /* On the window, so always light on dark. */
+  .tour-note {
+    position: absolute;
+    left: calc(var(--x) / 960 * 100%);
+    top: calc(var(--y) / 600 * 100%);
+    width: calc(var(--w) / 960 * 100%);
+    margin: 0;
+    color: #b9bec7;
+    font-size: max(0.85rem, 1.4cqw);
+    line-height: 1.4;
+    text-align: var(--align, left);
+  }
+
+  .tour-note strong {
+    color: #fff;
+    font-size: 1.3em;
+    line-height: 1.3;
+  }
+}
+
+.loader-intro .get-note {
+  margin-bottom: 0;
+}
+
+
+.compare-scroll {
+  overflow-x: auto;
+  border-block: 1px solid var(--line);
+}
+
+.compare table {
+  width: 100%;
+  min-width: 46rem;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.compare th,
+.compare td {
+  padding: 0.8rem 0.6rem;
+  text-align: center;
+  font-weight: 400;
+}
+
+.compare thead th {
+  font-weight: 600;
+}
+
+/* Row names stay in view while a phone scrolls the loaders sideways. */
+.compare tr > :first-child {
+  position: sticky;
+  left: 0;
+  padding-left: 0;
+  background: var(--paper);
+  text-align: left;
+}
+
+.compare tbody tr > * {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.compare tbody th,
+.compare tbody .yes {
+  color: inherit;
+}
+
+/* The app's own loader. */
+.compare tr > :nth-child(2) {
+  background: color-mix(in srgb, var(--gem-ink) 9%, transparent);
+}
+
+.compare tbody .yes {
+  font-weight: 600;
+}
+
+.compare-note {
+  max-width: 72ch;
+  word-break: keep-all;
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.85rem;
 }
 
 .get-note {
@@ -2143,7 +3286,7 @@ h3.reveal {
       animation-name: tab-in;
     }
 
-    .side-tabs {
+    .s-rail {
       animation-name: rail-glow;
     }
 
@@ -2152,23 +3295,20 @@ h3.reveal {
       animation-timing-function: steps(var(--lines), end);
     }
 
-    .appear {
+    .appear,
+    .s-hover {
       animation-name: appear;
-    }
-
-    .picked {
-      animation-name: pick;
     }
 
     .orbit {
       animation-name: orbit;
     }
 
-    .progress {
+    .t-progress {
       animation-name: progress;
     }
 
-    .combo-n {
+    .t-combo-n {
       animation-name: combo;
     }
 
@@ -2176,51 +3316,44 @@ h3.reveal {
       animation-name: rain;
     }
 
-    .kv-col[data-key="d"] .key {
-      animation-name: kv-d;
+    .k.scrub {
+      animation-name: var(--kf);
     }
 
-    .kv-col[data-key="f"] .key {
-      animation-name: kv-f;
-    }
-
-    .kv-col[data-key="j"] .key {
-      animation-name: kv-j;
-    }
-
-    .kv-col[data-key="k"] .key {
-      animation-name: kv-k;
-    }
-
-    .total {
-      animation-name: kv-total;
-    }
-
-    .percent {
+    .t-percent {
       animation-name: move-percent;
     }
 
-    .countdown {
-      animation-name: grow;
+    .t-count,
+    .t-auto {
+      animation-name: untouched;
     }
 
-    .autoplay {
-      animation-name: hide;
-    }
-
-    .switch {
+    .q-tile {
       animation-name: switch-on;
+    }
+
+    .count {
+      animation-name: count-up;
     }
 
     .fill {
       animation-name: fill-up;
     }
 
-    .combo-box {
+    .gone {
+      animation-name: gone;
+    }
+
+    .come {
+      animation-name: come;
+    }
+
+    .move-combo {
       animation-name: drag-combo;
     }
 
-    .keys-box {
+    .move-keys {
       animation-name: drag-keys;
     }
   }
@@ -2301,66 +3434,6 @@ h3.reveal {
   }
 }
 
-@keyframes scan {
-  from {
-    transform: none;
-  }
-
-  to {
-    transform: translateX(376px);
-  }
-}
-
-@keyframes dock {
-
-  from,
-  12% {
-    transform: none;
-    opacity: 1;
-  }
-
-  70% {
-    transform: translate(calc(-190 * var(--u)), calc(-22 * var(--u))) scale(0.4);
-    opacity: 1;
-  }
-
-  80%,
-  to {
-    transform: translate(calc(-190 * var(--u)), calc(-22 * var(--u))) scale(0.4);
-    opacity: 0;
-  }
-}
-
-@keyframes tab-in {
-
-  from,
-  72% {
-    opacity: 0;
-    transform: scale(0.6);
-  }
-
-  82%,
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes rail-glow {
-
-  from,
-  40%,
-  90%,
-  to {
-    box-shadow: none;
-  }
-
-  55%,
-  78% {
-    box-shadow: 0 0 0 1px var(--gem), 0 0 calc(16 * var(--u)) color-mix(in oklab, var(--gem) 40%, transparent);
-  }
-}
-
 @keyframes lines-in {
   from {
     height: 0;
@@ -2385,19 +3458,6 @@ h3.reveal {
   }
 }
 
-@keyframes pick {
-
-  from,
-  55% {
-    border-color: var(--scr-line);
-  }
-
-  62%,
-  to {
-    border-color: var(--gem);
-  }
-}
-
 @keyframes orbit {
   from {
     transform: none;
@@ -2405,142 +3465,6 @@ h3.reveal {
 
   to {
     transform: rotate(-540deg);
-  }
-}
-
-@keyframes progress {
-  from {
-    --progress: 0;
-    color: #8f97a6;
-  }
-
-  99% {
-    --progress: 99;
-    color: #7fb2ff;
-  }
-
-  to {
-    --progress: 100;
-    color: #f2c14e;
-  }
-}
-
-@keyframes combo {
-  from {
-    --combo: 0;
-    color: #fff;
-  }
-}
-
-/* The tape travels its full length (the deepest note plus the visible track),
-   and the keyframes below light each key while one of its notes crosses the
-   key's top edge. Offsets are note depth ÷ 634, generated from the note
-   positions in topaz/index.html; move a note and regenerate these. */
-@keyframes rain {
-  from {
-    transform: none;
-  }
-
-  to {
-    transform: translateY(calc(-634 * var(--u)));
-  }
-}
-
-@keyframes kv-d {
-  0%, 3.15% { --held: 0; }
-  3.16%, 5.36% { --held: 1; }
-  5.37%, 20.5% { --held: 0; }
-  20.51%, 22.71% { --held: 1; }
-  22.72%, 39.43% { --held: 0; }
-  39.44%, 47.32% { --held: 1; }
-  47.33%, 61.51% { --held: 0; }
-  61.52%, 63.72% { --held: 1; }
-  63.73%, 100% { --held: 0; }
-}
-
-@keyframes kv-f {
-  0%, 9.46% { --held: 0; }
-  9.47%, 11.67% { --held: 1; }
-  11.68%, 26.81% { --held: 0; }
-  26.82%, 29.02% { --held: 1; }
-  29.03%, 50.47% { --held: 0; }
-  50.48%, 52.68% { --held: 1; }
-  52.69%, 67.82% { --held: 0; }
-  67.83%, 70.03% { --held: 1; }
-  70.04%, 100% { --held: 0; }
-}
-
-@keyframes kv-j {
-  0%, 14.98% { --held: 0; }
-  14.99%, 17.19% { --held: 1; }
-  17.2%, 33.12% { --held: 0; }
-  33.13%, 35.33% { --held: 1; }
-  35.34%, 39.43% { --held: 0; }
-  39.44%, 47.32% { --held: 1; }
-  47.33%, 72.56% { --held: 0; }
-  72.57%, 74.76% { --held: 1; }
-  74.77%, 100% { --held: 0; }
-}
-
-@keyframes kv-k {
-  0%, 6.31% { --held: 0; }
-  6.32%, 8.52% { --held: 1; }
-  8.53%, 23.66% { --held: 0; }
-  23.67%, 33.12% { --held: 1; }
-  33.13%, 55.99% { --held: 0; }
-  56%, 58.2% { --held: 1; }
-  58.21%, 78.86% { --held: 0; }
-  78.87%, 81.07% { --held: 1; }
-  81.08%, 100% { --held: 0; }
-}
-
-/* One step per note start; the chord at 39.44% adds two. */
-@keyframes kv-total {
-  0%, 3.15% { --total: 0; }
-  3.16%, 6.31% { --total: 1; }
-  6.32%, 9.46% { --total: 2; }
-  9.47%, 14.98% { --total: 3; }
-  14.99%, 20.5% { --total: 4; }
-  20.51%, 23.66% { --total: 5; }
-  23.67%, 26.81% { --total: 6; }
-  26.82%, 33.12% { --total: 7; }
-  33.13%, 39.43% { --total: 8; }
-  39.44%, 50.47% { --total: 10; }
-  50.48%, 55.99% { --total: 11; }
-  56%, 61.51% { --total: 12; }
-  61.52%, 67.82% { --total: 13; }
-  67.83%, 72.56% { --total: 14; }
-  72.57%, 78.86% { --total: 15; }
-  78.87%, 100% { --total: 16; }
-}
-
-@keyframes move-percent {
-  from {
-    transform: none;
-  }
-
-  to {
-    transform: translate(calc(-150 * var(--u)), calc(150 * var(--u))) scale(0.5);
-  }
-}
-
-@keyframes grow {
-  from {
-    transform: none;
-  }
-
-  to {
-    transform: scale(1.6);
-  }
-}
-
-@keyframes hide {
-  from {
-    opacity: 1;
-  }
-
-  to {
-    opacity: 0.25;
   }
 }
 
@@ -2564,24 +3488,577 @@ h3.reveal {
   }
 }
 
-@keyframes drag-combo {
+@keyframes scan {
   from {
-    transform: translate(calc(120 * var(--u)), calc(90 * var(--u)));
+    transform: none;
   }
 
   to {
+    transform: translateX(var(--dx));
+  }
+}
+
+/* The window follows the cursor onto the rail and is gone once it is a tab. */
+@keyframes dock {
+
+  from,
+  12% {
     transform: none;
+    opacity: 1;
+  }
+
+  70%,
+  78% {
+    transform: translate(calc(150 * var(--u)), calc(14 * var(--u)));
+    opacity: 1;
+  }
+
+  80%,
+  to {
+    transform: translate(calc(150 * var(--u)), calc(14 * var(--u)));
+    opacity: 0;
+  }
+}
+
+@keyframes tab-in {
+
+  from,
+  78% {
+    opacity: 0;
+  }
+
+  80%,
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes rail-glow {
+
+  from,
+  52%,
+  80%,
+  to {
+    background: #141418;
+  }
+
+  56%,
+  78% {
+    background: var(--s-acc);
+  }
+}
+
+@keyframes progress {
+  from {
+    --progress: 0;
+    color: #d2ddff;
+  }
+
+  99% {
+    --progress: 99;
+    color: #9ab4ff;
+  }
+
+  to {
+    --progress: 100;
+    color: #81a4ff;
+  }
+}
+
+@keyframes combo {
+  from {
+    --n: 0;
+    color: #d2ddff;
+  }
+}
+
+@keyframes count-up {
+  from {
+    --n: var(--from);
+  }
+}
+
+@keyframes gone {
+  from {
+    opacity: 1;
+  }
+}
+
+@keyframes come {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Where the game puts them, before they are dragged. */
+@keyframes move-percent {
+  from {
+    transform: none;
+  }
+}
+
+@keyframes untouched {
+  from {
+    transform: none;
+  }
+}
+
+@keyframes drag-combo {
+  from {
+    transform: translate(calc(-130 * var(--u)), calc(70 * var(--u)));
   }
 }
 
 @keyframes drag-keys {
   from {
-    transform: translate(calc(170 * var(--u)), calc(-100 * var(--u)));
+    transform: translate(calc(60 * var(--u)), calc(-90 * var(--u)));
   }
+}
 
-  to {
+/* The tape slides up 560 units, and the keyframes below light each key while
+   one of its notes crosses the key's top edge. Offsets are note depth ÷ 560,
+   generated from the note positions in topaz/index.html; move a note and
+   regenerate these. */
+@keyframes rain {
+  from {
     transform: none;
   }
+}
+
+@keyframes kv-tab {
+  0%, 33.93% { --held: 0; --n: 0; }
+  33.94%, 36.79% { --held: 1; --n: 1; }
+  36.8%, 39.2% { --held: 0; --n: 1; }
+  39.21%, 42.05% { --held: 1; --n: 2; }
+  42.06%, 44.46% { --held: 0; --n: 2; }
+  44.47%, 47.32% { --held: 1; --n: 3; }
+  47.33%, 49.73% { --held: 0; --n: 3; }
+  49.74%, 52.59% { --held: 1; --n: 4; }
+  52.6%, 81.34% { --held: 0; --n: 4; }
+  81.35%, 84.2% { --held: 1; --n: 5; }
+  84.21%, 86.61% { --held: 0; --n: 5; }
+  86.62%, 89.46% { --held: 1; --n: 6; }
+  89.47%, 91.88% { --held: 0; --n: 6; }
+  91.89%, 94.73% { --held: 1; --n: 7; }
+  94.74%, 97.14% { --held: 0; --n: 7; }
+  97.15%, 100% { --held: 1; --n: 8; }
+}
+
+@keyframes kv-bslash {
+  0%, 36.39% { --held: 0; --n: 0; }
+  36.4%, 39.43% { --held: 1; --n: 1; }
+  39.44%, 41.64% { --held: 0; --n: 1; }
+  41.65%, 44.68% { --held: 1; --n: 2; }
+  44.69%, 46.93% { --held: 0; --n: 2; }
+  46.94%, 49.96% { --held: 1; --n: 3; }
+  49.97%, 52.18% { --held: 0; --n: 3; }
+  52.19%, 55.21% { --held: 1; --n: 4; }
+  55.22%, 83.79% { --held: 0; --n: 4; }
+  83.8%, 86.82% { --held: 1; --n: 5; }
+  86.83%, 89.07% { --held: 0; --n: 5; }
+  89.08%, 92.11% { --held: 1; --n: 6; }
+  92.12%, 94.32% { --held: 0; --n: 6; }
+  94.33%, 97.36% { --held: 1; --n: 7; }
+  97.37%, 99.61% { --held: 0; --n: 7; }
+  99.62%, 100% { --held: 1; --n: 8; }
+}
+
+@keyframes kv-one {
+  0%, 12.68% { --held: 0; --n: 0; }
+  12.69%, 18.21% { --held: 1; --n: 1; }
+  18.22%, 23.21% { --held: 0; --n: 1; }
+  23.22%, 28.75% { --held: 1; --n: 2; }
+  28.76%, 33.75% { --held: 0; --n: 2; }
+  33.76%, 36.79% { --held: 1; --n: 3; }
+  36.8%, 39.02% { --held: 0; --n: 3; }
+  39.03%, 42.05% { --held: 1; --n: 4; }
+  42.06%, 44.29% { --held: 0; --n: 4; }
+  44.3%, 47.32% { --held: 1; --n: 5; }
+  47.33%, 49.55% { --held: 0; --n: 5; }
+  49.56%, 52.59% { --held: 1; --n: 6; }
+  52.6%, 65.36% { --held: 0; --n: 6; }
+  65.37%, 70.89% { --held: 1; --n: 7; }
+  70.9%, 81.16% { --held: 0; --n: 7; }
+  81.17%, 84.2% { --held: 1; --n: 8; }
+  84.21%, 86.43% { --held: 0; --n: 8; }
+  86.44%, 89.46% { --held: 1; --n: 9; }
+  89.47%, 91.7% { --held: 0; --n: 9; }
+  91.71%, 94.73% { --held: 1; --n: 10; }
+  94.74%, 96.96% { --held: 0; --n: 10; }
+  96.97%, 100% { --held: 1; --n: 11; }
+}
+
+@keyframes kv-two {
+  0%, 2.14% { --held: 0; --n: 0; }
+  2.15%, 7.68% { --held: 1; --n: 1; }
+  7.69%, 12.86% { --held: 0; --n: 1; }
+  12.87%, 18.21% { --held: 1; --n: 2; }
+  18.22%, 23.21% { --held: 0; --n: 2; }
+  23.22%, 28.75% { --held: 1; --n: 3; }
+  28.76%, 34.46% { --held: 0; --n: 3; }
+  34.47%, 36.43% { --held: 1; --n: 4; }
+  36.44%, 39.73% { --held: 0; --n: 4; }
+  39.74%, 41.7% { --held: 1; --n: 5; }
+  41.71%, 45% { --held: 0; --n: 5; }
+  45.01%, 46.96% { --held: 1; --n: 6; }
+  46.97%, 50.27% { --held: 0; --n: 6; }
+  50.28%, 52.23% { --held: 1; --n: 7; }
+  52.24%, 54.82% { --held: 0; --n: 7; }
+  54.83%, 60.36% { --held: 1; --n: 8; }
+  60.37%, 65.71% { --held: 0; --n: 8; }
+  65.72%, 70.89% { --held: 1; --n: 9; }
+  70.9%, 75.89% { --held: 0; --n: 9; }
+  75.9%, 81.43% { --held: 1; --n: 10; }
+  81.44%, 81.88% { --held: 0; --n: 10; }
+  81.89%, 83.84% { --held: 1; --n: 11; }
+  83.85%, 87.14% { --held: 0; --n: 11; }
+  87.15%, 89.11% { --held: 1; --n: 12; }
+  89.12%, 92.41% { --held: 0; --n: 12; }
+  92.42%, 94.38% { --held: 1; --n: 13; }
+  94.39%, 97.68% { --held: 0; --n: 13; }
+  97.69%, 99.64% { --held: 1; --n: 14; }
+  99.65%, 100% { --held: 0; --n: 14; }
+}
+
+@keyframes kv-e {
+  0%, 3.75% { --held: 0; --n: 0; }
+  3.76%, 7.68% { --held: 1; --n: 1; }
+  7.69%, 15.18% { --held: 0; --n: 1; }
+  15.19%, 18.21% { --held: 1; --n: 2; }
+  18.22%, 25.54% { --held: 0; --n: 2; }
+  25.55%, 28.75% { --held: 1; --n: 3; }
+  28.76%, 34.64% { --held: 0; --n: 3; }
+  34.65%, 36.61% { --held: 1; --n: 4; }
+  36.62%, 39.91% { --held: 0; --n: 4; }
+  39.92%, 41.88% { --held: 1; --n: 5; }
+  41.88%, 45.18% { --held: 0; --n: 5; }
+  45.19%, 47.14% { --held: 1; --n: 6; }
+  47.15%, 50.45% { --held: 0; --n: 6; }
+  50.46%, 52.41% { --held: 1; --n: 7; }
+  52.42%, 56.25% { --held: 0; --n: 7; }
+  56.26%, 60.36% { --held: 1; --n: 8; }
+  60.37%, 68.04% { --held: 0; --n: 8; }
+  68.05%, 70.89% { --held: 1; --n: 9; }
+  70.9%, 76.25% { --held: 0; --n: 9; }
+  76.26%, 81.43% { --held: 1; --n: 10; }
+  81.44%, 82.05% { --held: 0; --n: 10; }
+  82.06%, 84.02% { --held: 1; --n: 11; }
+  84.03%, 87.32% { --held: 0; --n: 11; }
+  87.33%, 89.29% { --held: 1; --n: 12; }
+  89.3%, 92.59% { --held: 0; --n: 12; }
+  92.6%, 94.55% { --held: 1; --n: 13; }
+  94.56%, 97.86% { --held: 0; --n: 13; }
+  97.87%, 99.82% { --held: 1; --n: 14; }
+  99.83%, 100% { --held: 0; --n: 14; }
+}
+
+@keyframes kv-p {
+  0%, 9.73% { --held: 0; --n: 0; }
+  9.74%, 12.95% { --held: 1; --n: 1; }
+  12.96%, 20.45% { --held: 0; --n: 1; }
+  20.46%, 23.48% { --held: 1; --n: 2; }
+  23.49%, 30.98% { --held: 0; --n: 2; }
+  30.99%, 34.02% { --held: 1; --n: 3; }
+  34.03%, 37.29% { --held: 0; --n: 3; }
+  37.3%, 39.25% { --held: 1; --n: 4; }
+  39.26%, 42.54% { --held: 0; --n: 4; }
+  42.55%, 44.5% { --held: 1; --n: 5; }
+  44.51%, 47.82% { --held: 0; --n: 5; }
+  47.83%, 49.79% { --held: 1; --n: 6; }
+  49.8%, 53.07% { --held: 0; --n: 6; }
+  53.08%, 55.04% { --held: 1; --n: 7; }
+  55.05%, 62.41% { --held: 0; --n: 7; }
+  62.42%, 65.62% { --held: 1; --n: 8; }
+  65.64%, 72.59% { --held: 0; --n: 8; }
+  72.6%, 76.16% { --held: 1; --n: 9; }
+  76.17%, 84.68% { --held: 0; --n: 9; }
+  84.69%, 86.64% { --held: 1; --n: 10; }
+  86.65%, 89.96% { --held: 0; --n: 10; }
+  89.97%, 91.93% { --held: 1; --n: 11; }
+  91.94%, 95.21% { --held: 0; --n: 11; }
+  95.22%, 97.18% { --held: 1; --n: 12; }
+  97.19%, 100% { --held: 0; --n: 12; }
+}
+
+@keyframes kv-eq {
+  0%, 7.41% { --held: 0; --n: 0; }
+  7.42%, 12.95% { --held: 1; --n: 1; }
+  12.96%, 17.95% { --held: 0; --n: 1; }
+  17.96%, 23.48% { --held: 1; --n: 2; }
+  23.49%, 28.66% { --held: 0; --n: 2; }
+  28.67%, 34.02% { --held: 1; --n: 3; }
+  34.03%, 37.11% { --held: 0; --n: 3; }
+  37.12%, 39.07% { --held: 1; --n: 4; }
+  39.08%, 42.36% { --held: 0; --n: 4; }
+  42.37%, 44.32% { --held: 1; --n: 5; }
+  44.33%, 47.64% { --held: 0; --n: 5; }
+  47.65%, 49.61% { --held: 1; --n: 6; }
+  49.62%, 52.89% { --held: 0; --n: 6; }
+  52.9%, 54.86% { --held: 1; --n: 7; }
+  54.87%, 60.09% { --held: 0; --n: 7; }
+  60.1%, 65.62% { --held: 1; --n: 8; }
+  65.64%, 70.62% { --held: 0; --n: 8; }
+  70.64%, 76.16% { --held: 1; --n: 9; }
+  76.17%, 84.5% { --held: 0; --n: 9; }
+  84.51%, 86.46% { --held: 1; --n: 10; }
+  86.47%, 89.79% { --held: 0; --n: 10; }
+  89.8%, 91.75% { --held: 1; --n: 11; }
+  91.76%, 95.04% { --held: 0; --n: 11; }
+  95.05%, 97% { --held: 1; --n: 12; }
+  97.01%, 100% { --held: 0; --n: 12; }
+}
+
+@keyframes kv-back {
+  0%, 18.12% { --held: 0; --n: 0; }
+  18.14%, 23.48% { --held: 1; --n: 1; }
+  23.49%, 28.48% { --held: 0; --n: 1; }
+  28.49%, 34.02% { --held: 1; --n: 2; }
+  34.03%, 36.57% { --held: 0; --n: 2; }
+  36.58%, 39.43% { --held: 1; --n: 3; }
+  39.44%, 41.82% { --held: 0; --n: 3; }
+  41.83%, 44.68% { --held: 1; --n: 4; }
+  44.69%, 47.11% { --held: 0; --n: 4; }
+  47.12%, 49.96% { --held: 1; --n: 5; }
+  49.97%, 52.36% { --held: 0; --n: 5; }
+  52.37%, 55.21% { --held: 1; --n: 6; }
+  55.22%, 83.96% { --held: 0; --n: 6; }
+  83.97%, 86.82% { --held: 1; --n: 7; }
+  86.83%, 89.25% { --held: 0; --n: 7; }
+  89.26%, 92.11% { --held: 1; --n: 8; }
+  92.12%, 94.5% { --held: 0; --n: 8; }
+  94.51%, 97.36% { --held: 1; --n: 9; }
+  97.37%, 99.79% { --held: 0; --n: 9; }
+  99.8%, 100% { --held: 1; --n: 10; }
+}
+
+@keyframes kv-c {
+  0%, 34.64% { --held: 0; --n: 0; }
+  34.65%, 36.25% { --held: 1; --n: 1; }
+  36.26%, 39.91% { --held: 0; --n: 1; }
+  39.92%, 41.52% { --held: 1; --n: 2; }
+  41.53%, 45.18% { --held: 0; --n: 2; }
+  45.19%, 46.79% { --held: 1; --n: 3; }
+  46.8%, 50.45% { --held: 0; --n: 3; }
+  50.46%, 52.05% { --held: 1; --n: 4; }
+  52.06%, 82.05% { --held: 0; --n: 4; }
+  82.06%, 83.66% { --held: 1; --n: 5; }
+  83.67%, 87.32% { --held: 0; --n: 5; }
+  87.33%, 88.93% { --held: 1; --n: 6; }
+  88.94%, 92.59% { --held: 0; --n: 6; }
+  92.6%, 94.2% { --held: 1; --n: 7; }
+  94.21%, 97.86% { --held: 0; --n: 7; }
+  97.87%, 99.46% { --held: 1; --n: 8; }
+  99.47%, 100% { --held: 0; --n: 8; }
+}
+
+@keyframes kv-space {
+  0%, 24.82% { --held: 0; --n: 0; }
+  24.83%, 27.68% { --held: 1; --n: 1; }
+  27.69%, 34.82% { --held: 0; --n: 1; }
+  34.83%, 36.43% { --held: 1; --n: 2; }
+  36.44%, 40.09% { --held: 0; --n: 2; }
+  40.1%, 41.7% { --held: 1; --n: 3; }
+  41.71%, 45.36% { --held: 0; --n: 3; }
+  45.37%, 46.96% { --held: 1; --n: 4; }
+  46.97%, 50.62% { --held: 0; --n: 4; }
+  50.63%, 52.23% { --held: 1; --n: 5; }
+  52.24%, 82.23% { --held: 0; --n: 5; }
+  82.24%, 83.84% { --held: 1; --n: 6; }
+  83.85%, 87.5% { --held: 0; --n: 6; }
+  87.51%, 89.11% { --held: 1; --n: 7; }
+  89.12%, 92.77% { --held: 0; --n: 7; }
+  92.78%, 94.38% { --held: 1; --n: 8; }
+  94.39%, 98.04% { --held: 0; --n: 8; }
+  98.05%, 99.64% { --held: 1; --n: 9; }
+  99.65%, 100% { --held: 0; --n: 9; }
+}
+
+@keyframes kv-ralt {
+  0%, 30.98% { --held: 0; --n: 0; }
+  30.99%, 32.95% { --held: 1; --n: 1; }
+  32.96%, 37.29% { --held: 0; --n: 1; }
+  37.3%, 38.89% { --held: 1; --n: 2; }
+  38.9%, 42.54% { --held: 0; --n: 2; }
+  42.55%, 44.14% { --held: 1; --n: 3; }
+  44.15%, 47.82% { --held: 0; --n: 3; }
+  47.83%, 49.43% { --held: 1; --n: 4; }
+  49.44%, 53.07% { --held: 0; --n: 4; }
+  53.08%, 54.68% { --held: 1; --n: 5; }
+  54.69%, 84.68% { --held: 0; --n: 5; }
+  84.69%, 86.29% { --held: 1; --n: 6; }
+  86.3%, 89.96% { --held: 0; --n: 6; }
+  89.97%, 91.57% { --held: 1; --n: 7; }
+  91.58%, 95.21% { --held: 0; --n: 7; }
+  95.22%, 96.82% { --held: 1; --n: 8; }
+  96.83%, 100% { --held: 0; --n: 8; }
+}
+
+@keyframes kv-dot {
+  0%, 37.46% { --held: 0; --n: 0; }
+  37.47%, 39.07% { --held: 1; --n: 1; }
+  39.08%, 42.71% { --held: 0; --n: 1; }
+  42.72%, 44.32% { --held: 1; --n: 2; }
+  44.33%, 48% { --held: 0; --n: 2; }
+  48.01%, 49.61% { --held: 1; --n: 3; }
+  49.62%, 53.25% { --held: 0; --n: 3; }
+  53.26%, 54.86% { --held: 1; --n: 4; }
+  54.87%, 84.86% { --held: 0; --n: 4; }
+  84.87%, 86.46% { --held: 1; --n: 5; }
+  86.47%, 90.14% { --held: 0; --n: 5; }
+  90.15%, 91.75% { --held: 1; --n: 6; }
+  91.76%, 95.39% { --held: 0; --n: 6; }
+  95.4%, 97% { --held: 1; --n: 7; }
+  97.01%, 100% { --held: 0; --n: 7; }
+}
+
+@keyframes kv-kps {
+  0%, 2.14% { --n: 0; }
+  2.15%, 4.78% { --n: 1; }
+  4.79%, 7.41% { --n: 2; }
+  7.42%, 10.04% { --n: 3; }
+  10.05%, 12.68% { --n: 4; }
+  12.69%, 15.31% { --n: 5; }
+  15.32%, 17.95% { --n: 7; }
+  17.96%, 20.58% { --n: 8; }
+  20.59%, 23.21% { --n: 10; }
+  23.22%, 25.85% { --n: 12; }
+  25.86%, 28.48% { --n: 14; }
+  28.49%, 31.12% { --n: 15; }
+  31.13%, 33.75% { --n: 18; }
+  33.76%, 36.38% { --n: 19; }
+  36.39%, 39.02% { --n: 24; }
+  39.03%, 41.65% { --n: 31; }
+  41.66%, 44.29% { --n: 37; }
+  44.3%, 46.92% { --n: 42; }
+  46.93%, 49.55% { --n: 46; }
+  49.56%, 52.19% { --n: 52; }
+  52.2%, 54.82% { --n: 57; }
+  54.83%, 57.46% { --n: 62; }
+  57.47%, 60.09% { --n: 61; }
+  60.1%, 62.72% { --n: 61; }
+  62.73%, 65.36% { --n: 60; }
+  65.37%, 67.99% { --n: 59; }
+  68%, 70.62% { --n: 58; }
+  70.64%, 73.26% { --n: 59; }
+  73.27%, 75.89% { --n: 57; }
+  75.9%, 78.53% { --n: 57; }
+  78.54%, 81.16% { --n: 53; }
+  81.17%, 83.79% { --n: 47; }
+  83.8%, 86.43% { --n: 47; }
+  86.44%, 89.06% { --n: 47; }
+  89.07%, 91.7% { --n: 47; }
+  91.71%, 94.33% { --n: 47; }
+  94.34%, 96.96% { --n: 47; }
+  96.97%, 99.6% { --n: 47; }
+  99.61%, 100% { --n: 51; }
+}
+
+@keyframes kv-total {
+  0%, 2.14% { --n: 0; }
+  2.15%, 3.75% { --n: 1; }
+  3.76%, 7.41% { --n: 2; }
+  7.42%, 9.73% { --n: 3; }
+  9.74%, 12.68% { --n: 4; }
+  12.69%, 12.86% { --n: 5; }
+  12.87%, 15.18% { --n: 6; }
+  15.19%, 17.95% { --n: 7; }
+  17.96%, 18.12% { --n: 8; }
+  18.14%, 20.45% { --n: 9; }
+  20.46%, 23.21% { --n: 10; }
+  23.22%, 24.82% { --n: 12; }
+  24.83%, 25.54% { --n: 13; }
+  25.55%, 28.48% { --n: 14; }
+  28.49%, 28.66% { --n: 15; }
+  28.67%, 30.98% { --n: 16; }
+  30.99%, 33.75% { --n: 18; }
+  33.76%, 33.93% { --n: 19; }
+  33.94%, 34.46% { --n: 20; }
+  34.47%, 34.64% { --n: 21; }
+  34.65%, 34.82% { --n: 23; }
+  34.83%, 36.39% { --n: 24; }
+  36.4%, 36.57% { --n: 25; }
+  36.58%, 37.11% { --n: 26; }
+  37.12%, 37.29% { --n: 27; }
+  37.3%, 37.46% { --n: 29; }
+  37.47%, 39.02% { --n: 30; }
+  39.03%, 39.2% { --n: 31; }
+  39.21%, 39.73% { --n: 32; }
+  39.74%, 39.91% { --n: 33; }
+  39.92%, 40.09% { --n: 35; }
+  40.1%, 41.64% { --n: 36; }
+  41.65%, 41.82% { --n: 37; }
+  41.83%, 42.36% { --n: 38; }
+  42.37%, 42.54% { --n: 39; }
+  42.55%, 42.71% { --n: 41; }
+  42.72%, 44.29% { --n: 42; }
+  44.3%, 44.46% { --n: 43; }
+  44.47%, 45% { --n: 44; }
+  45.01%, 45.18% { --n: 45; }
+  45.19%, 45.36% { --n: 47; }
+  45.37%, 46.93% { --n: 48; }
+  46.94%, 47.11% { --n: 49; }
+  47.12%, 47.64% { --n: 50; }
+  47.65%, 47.82% { --n: 51; }
+  47.83%, 48% { --n: 53; }
+  48.01%, 49.55% { --n: 54; }
+  49.56%, 49.73% { --n: 55; }
+  49.74%, 50.27% { --n: 56; }
+  50.28%, 50.45% { --n: 57; }
+  50.46%, 50.62% { --n: 59; }
+  50.63%, 52.18% { --n: 60; }
+  52.19%, 52.36% { --n: 61; }
+  52.37%, 52.89% { --n: 62; }
+  52.9%, 53.07% { --n: 63; }
+  53.08%, 53.25% { --n: 65; }
+  53.26%, 54.82% { --n: 66; }
+  54.83%, 56.25% { --n: 67; }
+  56.26%, 60.09% { --n: 68; }
+  60.1%, 62.41% { --n: 69; }
+  62.42%, 65.36% { --n: 70; }
+  65.37%, 65.71% { --n: 71; }
+  65.72%, 68.04% { --n: 72; }
+  68.05%, 70.62% { --n: 73; }
+  70.64%, 72.59% { --n: 74; }
+  72.6%, 75.89% { --n: 75; }
+  75.9%, 76.25% { --n: 76; }
+  76.26%, 81.16% { --n: 77; }
+  81.17%, 81.34% { --n: 78; }
+  81.35%, 81.88% { --n: 79; }
+  81.89%, 82.05% { --n: 80; }
+  82.06%, 82.23% { --n: 82; }
+  82.24%, 83.79% { --n: 83; }
+  83.8%, 83.96% { --n: 84; }
+  83.97%, 84.5% { --n: 85; }
+  84.51%, 84.68% { --n: 86; }
+  84.69%, 84.86% { --n: 88; }
+  84.87%, 86.43% { --n: 89; }
+  86.44%, 86.61% { --n: 90; }
+  86.62%, 87.14% { --n: 91; }
+  87.15%, 87.32% { --n: 92; }
+  87.33%, 87.5% { --n: 94; }
+  87.51%, 89.07% { --n: 95; }
+  89.08%, 89.25% { --n: 96; }
+  89.26%, 89.79% { --n: 97; }
+  89.8%, 89.96% { --n: 98; }
+  89.97%, 90.14% { --n: 100; }
+  90.15%, 91.7% { --n: 101; }
+  91.71%, 91.88% { --n: 102; }
+  91.89%, 92.41% { --n: 103; }
+  92.42%, 92.59% { --n: 104; }
+  92.6%, 92.77% { --n: 106; }
+  92.78%, 94.32% { --n: 107; }
+  94.33%, 94.5% { --n: 108; }
+  94.51%, 95.04% { --n: 109; }
+  95.05%, 95.21% { --n: 110; }
+  95.22%, 95.39% { --n: 112; }
+  95.4%, 96.96% { --n: 113; }
+  96.97%, 97.14% { --n: 114; }
+  97.15%, 97.68% { --n: 115; }
+  97.69%, 97.86% { --n: 116; }
+  97.87%, 98.04% { --n: 118; }
+  98.05%, 99.61% { --n: 119; }
+  99.62%, 99.79% { --n: 120; }
+  99.8%, 100% { --n: 121; }
 }
 
 @media (prefers-reduced-motion: reduce) {

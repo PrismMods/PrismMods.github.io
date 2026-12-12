@@ -26,9 +26,11 @@ const STRINGS = {
     LANG_SWITCH: 'Switch to Korean',
     SKIP_TO_MODS: 'Skip to the mods',
     SKIP_TO_CONTENT: 'Skip to content',
-    FOOTER_NOTE: 'Unofficial community mods. Not affiliated with 7th Beat Games.',
-    FOOTER_SAFETY: 'Mods and mod loaders can crash the game. After a game update, uninstall your mod loader. Install it again once your mods support the new version.',
-    FOOTER_AI: 'Major AI use: AI tools wrote much of the code, text and graphics of these projects and this site. People direct, review and test the work.',
+    FOOTER_NOTE: 'Unofficial community mods and mod manager. Not affiliated with 7th Beat Games.',
+    FOOTER_SAFETY_TITLE: 'Crashes',
+    FOOTER_SAFETY: 'Mods and mod loaders can crash the game. If you run into problems, try playing without mods, reinstall your mod loader, or contact the mod\'s developers.',
+    FOOTER_AI_TITLE: 'Major AI use',
+    FOOTER_AI: 'AI tools wrote much of the code, text and graphics of these projects and this site. People direct, review and test the work.',
     THEME_TO_DARK: 'Switch to dark theme',
     THEME_TO_LIGHT: 'Switch to light theme',
     PAGER_LABEL: 'Mods',
@@ -70,7 +72,6 @@ const STRINGS = {
     QUARTZ_TITLE: 'Quartz — PrismMods',
     QUARTZ_DESC: 'Quartz is an all-in-one mod for A Dance of Fire and Ice, with overlays, input tools, calibration and a TUF level browser.',
     QUARTZ_TAG: 'An all-in-one mod for A\u00a0Dance of Fire and Ice.',
-    QUARTZ_STATEMENT: 'Quartz adds overlays, input tools, calibration, visual settings and a TUF level browser. Everything is included, and you choose what to turn on.',
     QUARTZ_S1_TITLE: 'Features',
     QUARTZ_S1_BODY: 'The Features tab lists everything in Quartz, each with its own switch. A feature that is off does not run, and it keeps its settings.',
     QUARTZ_S2_TITLE: 'Overlays',
@@ -112,7 +113,6 @@ const STRINGS = {
     SAPPHIRE_TITLE: 'Sapphire — PrismMods',
     SAPPHIRE_DESC: 'Sapphire adds tools to the A Dance of Fire and Ice level editor: an event timeline, keyboard charting, audio analysis and ready-made effects.',
     SAPPHIRE_TAG: 'Tools for the A\u00a0Dance of Fire and Ice level editor.',
-    SAPPHIRE_STATEMENT: 'Sapphire adds an event timeline, keyboard charting, audio analysis and ready-made effects to the level editor. Levels made with it play without the mod.',
     SAPPHIRE_S1_TITLE: 'Docking',
     SAPPHIRE_S1_BODY: 'Drag a window to a sidebar to dock it as a tab, or pull it back out. Sapphire can keep the layout for next time.',
     SAPPHIRE_S2_TITLE: 'Quick charting',
@@ -120,7 +120,7 @@ const STRINGS = {
     SAPPHIRE_S3_TITLE: 'Event timeline',
     SAPPHIRE_S3_BODY: 'Events, camera moves, decorations and filters each have a tab along the song. Camera moves can be edited as curves on a graph.',
     SAPPHIRE_S4_TITLE: 'Variables and Script',
-    SAPPHIRE_S4_BODY: 'Number fields take formulas such as $beat*2 and update when the variable changes. Scripts turn into normal events.',
+    SAPPHIRE_S4_BODY: 'Number fields take formulas such as $beat*2 and update when the variable changes. Scripts turn into normal events, so levels play without Sapphire.',
     SAPPHIRE_S5_TITLE: 'Shape library',
     SAPPHIRE_S5_BODY: 'Built-in shapes and your own, with a preview for each key count. Save new ones from the angle pad or from selected tiles.',
     SAPPHIRE_F_VFX: 'VFX window',
@@ -154,7 +154,6 @@ const STRINGS = {
     TOPAZ_TITLE: 'Topaz — PrismMods',
     TOPAZ_DESC: 'Topaz is a lighter version of Quartz for A Dance of Fire and Ice, with stat overlays, a key viewer and custom fonts.',
     TOPAZ_TAG: 'A lighter version of Quartz with overlays and basic tools.',
-    TOPAZ_STATEMENT: 'Topaz shows your stats and key presses, changes the game\'s fonts and lets you rearrange its UI. It has fewer features than Quartz.',
     TOPAZ_S1_TITLE: 'Overlay',
     TOPAZ_S1_BODY: 'Progress, accuracy, BPM, KPS, judgements, combo, attempts and more. Each has its own switch, position and colours.',
     TOPAZ_S2_TITLE: 'Key viewer',
@@ -188,24 +187,93 @@ const STRINGS = {
     AMETHYST_TITLE: 'Amethyst — PrismMods',
     AMETHYST_DESC: 'Amethyst is an online multiplayer mod for A Dance of Fire and Ice. It is in development.',
     AMETHYST_TAG: 'Online multiplayer for A\u00a0Dance of Fire and Ice.',
-    AMETHYST_STATEMENT: 'Amethyst is in development. There is nothing to download yet.',
     AMETHYST_GET: 'Updates',
     AMETHYST_GET_NOTE: 'It will be released on the PrismMods GitHub.',
 
     CELESTINE_TITLE: 'Celestine Client — PrismMods',
     CELESTINE_DESC: 'Celestine Client installs a mod loader and mods for A Dance of Fire and Ice, on macOS and Linux.',
     CELESTINE_TAG: 'A mod manager for A\u00a0Dance of Fire and Ice.',
-    CELESTINE_STATEMENT: 'Celestine Client installs a mod loader, then the mods you choose. It also shows which ones have an update.',
-    CELESTINE_GET_NOTE: 'For macOS 13 or later and 64-bit Linux. Works with MelonLoader and UnityModManager. The download is still named Installer.',
+    CELESTINE_L_TITLE: 'Introducing Celestine, our own mod loader',
+    CELESTINE_L_LEAD: 'Runs UnityModManager and MelonLoader mods together, from one Mods folder. Coming soon.',
+    CELESTINE_S1_TITLE: 'Play',
+    CELESTINE_S1_N1: 'Start the game',
+    CELESTINE_S1_N1_LINE: 'With or without Steam',
+    CELESTINE_S1_N2: 'Updates',
+    CELESTINE_S1_N2_LINE: 'See mod updates and loader problems',
+    CELESTINE_S2_TITLE: 'Find mods',
+    CELESTINE_S2_N1: 'One list',
+    CELESTINE_S2_N1_LINE: 'Search mods from modlist.org, TUF and our own list',
+    CELESTINE_S2_N2: 'Install',
+    CELESTINE_S2_N2_LINE: 'Get the file for your game version',
+    CELESTINE_S3_TITLE: 'Manage mods',
+    CELESTINE_S3_N1: 'On or Off',
+    CELESTINE_S3_N1_LINE: 'Toggle mods',
+    CELESTINE_S3_N2: 'Versions',
+    CELESTINE_S3_N2_LINE: 'Select the mod version you want',
+    CELESTINE_S3_N3: 'Undo',
+    CELESTINE_S3_N3_LINE: 'Revert recent changes',
+    CELESTINE_S4_TITLE: 'Mod loader',
+    CELESTINE_S4_N1: 'Checks',
+    CELESTINE_S4_N1_LINE: 'Find and fix loader problems',
+    CELESTINE_S4_N2: 'Switch loaders',
+    CELESTINE_S4_N2_LINE: 'Keep your mods when you change loaders',
+    CELESTINE_L1_TITLE: 'Loading screen',
+    CELESTINE_L1_N1: 'Progress',
+    CELESTINE_L1_N1_LINE: 'See which mods are loading. Press Tab for details',
+    CELESTINE_L2_TITLE: 'In-game menu',
+    CELESTINE_L2_N1: 'All your mods',
+    CELESTINE_L2_N1_LINE: 'UnityModManager and MelonLoader mods with their settings',
+    CELESTINE_L2_N2: 'Status',
+    CELESTINE_L2_N2_LINE: 'Green: loaded, ring: off, blue: update available',
+    CELESTINE_L2_N3: 'Opens with Ctrl + F10',
+    CELESTINE_L2_N3_LINE: 'Toggle mods in game. Some need a restart',
+    CELESTINE_L3_TITLE: 'Crashes',
+    CELESTINE_L3_N1: 'Safe start',
+    CELESTINE_L3_N1_LINE: 'Turns off a mod that crashed the game at startup',
+    CELESTINE_F_FITS: 'Version compatibility',
+    CELESTINE_F_FITS_LINE: 'Shows which mods support the installed game version',
+    CELESTINE_F_MANY: 'Batch actions',
+    CELESTINE_F_MANY_LINE: 'Update, disable or remove multiple mods at once',
+    CELESTINE_F_QUEUE: 'Changes during play',
+    CELESTINE_F_QUEUE_LINE: 'Changes are applied after the game closes',
+    CELESTINE_F_FAILED: 'Load failures',
+    CELESTINE_F_FAILED_LINE: 'Lists mods that failed to load at the last launch',
+    CELESTINE_F_REPORT: 'Problem reports',
+    CELESTINE_F_REPORT_LINE: 'Sends logs to the developers, excluding your user name and Steam ID',
+    CELESTINE_F_CLI: 'Command line',
+    CELESTINE_F_CLI_LINE: 'All main features are also available through the cmm command',
+    CELESTINE_C_TITLE: 'Mod loader comparison',
+    CELESTINE_C_LEAD: 'Celestine Client can install the first three.',
+    CELESTINE_C_R1: 'Available to download',
+    CELESTINE_C_R2: 'Works with other Unity games',
+    CELESTINE_C_R3: 'Loads UMM mods',
+    CELESTINE_C_R4: 'Loads MelonLoader mods',
+    CELESTINE_C_R5: 'Loads BepInEx plugins',
+    CELESTINE_C_R6: 'In-game mod menu',
+    CELESTINE_C_R7: 'Turn mods on or off in game',
+    CELESTINE_C_R8: 'Reload mods without restarting',
+    CELESTINE_C_R9: 'Shows mod updates in game',
+    CELESTINE_C_R10: 'Install mods in game',
+    CELESTINE_C_R11: 'Turns off a mod that crashed at startup',
+    CELESTINE_C_R12: 'Native on Apple Silicon',
+    CELESTINE_C_SOON: 'Soon',
+    CELESTINE_C_PLUGIN: 'Plugin',
+    CELESTINE_C_NEXT: 'Next version',
+    CELESTINE_C_UMMVER: '0.34.0 or later',
+    CELESTINE_C_BEPVER: '5.4.23.6 or later',
+    CELESTINE_C_NOTE: 'X: not supported. ?: unconfirmed. Plugin: needs a separate plugin, and some are old. Reloading only works for mods that allow it. Checked in December 2026 against each project\'s code, releases and documentation.',
+    CELESTINE_GET_NOTE: 'For macOS 13 or later and 64-bit Linux. Only tested on a Mac so far. The current download is an older version called Installer, and does not include some of the features shown here.',
   },
   'ko-KR': {
     LANG_NAME: 'English',
     LANG_SWITCH: '영어로 전환',
     SKIP_TO_MODS: '모드 목록으로 건너뛰기',
     SKIP_TO_CONTENT: '본문으로 건너뛰기',
-    FOOTER_NOTE: '비공식 커뮤니티 모드입니다. 7th Beat Games와 관련이 없습니다.',
-    FOOTER_SAFETY: '모드와 모드 로더 때문에 게임이 튕길 수 있습니다. 게임이 업데이트되면 모드 로더를 제거하고, 사용하는 모드가 새 버전을 지원하면 다시 설치하십시오.',
-    FOOTER_AI: 'AI 사용 비중 높음(Major AI use): 이 프로젝트들과 사이트의 코드, 문구, 그래픽 상당 부분을 AI 도구로 작성했습니다. 방향 결정, 검토, 테스트는 사람이 합니다.',
+    FOOTER_NOTE: '비공식 커뮤니티 모드와 모드 매니저입니다. 7th Beat Games와 관련이 없습니다.',
+    FOOTER_SAFETY_TITLE: '충돌',
+    FOOTER_SAFETY: '모드와 모드 로더 때문에 게임이 튕길 수 있습니다. 문제가 생기면 모드 없이 실행해 보거나, 모드 로더를 다시 설치하거나, 모드 개발자에게 문의하십시오.',
+    FOOTER_AI_TITLE: 'AI 사용 비중 높음 (Major AI use)',
+    FOOTER_AI: '이 프로젝트들과 사이트의 코드, 문구, 그래픽 상당 부분을 AI 도구로 작성했습니다. 방향 결정, 검토, 테스트는 사람이 합니다.',
     THEME_TO_DARK: '다크 테마로 전환',
     THEME_TO_LIGHT: '라이트 테마로 전환',
     PAGER_LABEL: '모드',
@@ -247,7 +315,6 @@ const STRINGS = {
     QUARTZ_TITLE: 'Quartz — PrismMods',
     QUARTZ_DESC: 'Quartz는 불과 얼음의 춤을 위한 올인원 모드입니다. 오버레이, 입력 도구, 보정, TUF 레벨 브라우저를 담았습니다.',
     QUARTZ_TAG: '불과 얼음의 춤을 위한 올인원 모드.',
-    QUARTZ_STATEMENT: 'Quartz는 오버레이, 입력 도구, 보정, 화면 설정, TUF 레벨 브라우저를 추가합니다. 모든 기능이 들어 있고, 필요한 것만 켜서 씁니다.',
     QUARTZ_S1_TITLE: '기능',
     QUARTZ_S1_BODY: '기능 탭에 Quartz의 모든 기능이 스위치와 함께 나옵니다. 꺼진 기능은 실행되지 않으며, 설정은 그대로 남습니다.',
     QUARTZ_S2_TITLE: '오버레이',
@@ -289,7 +356,6 @@ const STRINGS = {
     SAPPHIRE_TITLE: 'Sapphire — PrismMods',
     SAPPHIRE_DESC: 'Sapphire는 불과 얼음의 춤 레벨 에디터에 이벤트 타임라인, 키보드 차팅, 오디오 분석, 기본 제공 이펙트를 추가합니다.',
     SAPPHIRE_TAG: '불과 얼음의 춤 레벨 에디터를 위한 도구.',
-    SAPPHIRE_STATEMENT: 'Sapphire는 레벨 에디터에 이벤트 타임라인, 키보드 차팅, 오디오 분석, 기본 제공 이펙트를 추가합니다. 만든 레벨은 모드 없이도 플레이됩니다.',
     SAPPHIRE_S1_TITLE: '도킹',
     SAPPHIRE_S1_BODY: '창을 사이드바로 끌면 탭으로 도킹되고, 다시 꺼낼 수도 있습니다. 배치는 다음 실행 때도 유지할 수 있습니다.',
     SAPPHIRE_S2_TITLE: '빠른 차팅',
@@ -297,7 +363,7 @@ const STRINGS = {
     SAPPHIRE_S3_TITLE: '이벤트 타임라인',
     SAPPHIRE_S3_BODY: '이벤트, 카메라, 장식, 필터가 곡의 시간 축 위에 탭으로 나뉩니다. 카메라 움직임은 그래프에서 곡선으로 편집합니다.',
     SAPPHIRE_S4_TITLE: '변수와 스크립트',
-    SAPPHIRE_S4_BODY: '숫자 입력란에 $beat*2 같은 수식을 쓰면 변수가 바뀔 때 값도 바뀝니다. 스크립트는 일반 이벤트로 변환됩니다.',
+    SAPPHIRE_S4_BODY: '숫자 입력란에 $beat*2 같은 수식을 쓰면 변수가 바뀔 때 값도 바뀝니다. 스크립트는 일반 이벤트로 변환되어 Sapphire 없이도 플레이됩니다.',
     SAPPHIRE_S5_TITLE: '도형 라이브러리',
     SAPPHIRE_S5_BODY: '기본 도형과 직접 만든 도형을 키 수별로 미리 봅니다. 각도 패드나 선택한 타일에서 새 도형을 저장합니다.',
     SAPPHIRE_F_VFX: '시각 효과 창',
@@ -331,7 +397,6 @@ const STRINGS = {
     TOPAZ_TITLE: 'Topaz — PrismMods',
     TOPAZ_DESC: 'Topaz는 불과 얼음의 춤을 위한 Quartz의 경량 버전입니다. 통계 오버레이, 키뷰어, 커스텀 폰트를 담았습니다.',
     TOPAZ_TAG: '오버레이와 기본 도구를 담은 Quartz의 경량 버전.',
-    TOPAZ_STATEMENT: 'Topaz는 통계와 키 입력을 표시하고, 게임 폰트를 바꾸고, 게임 UI를 재배치합니다. Quartz보다 기능이 적습니다.',
     TOPAZ_S1_TITLE: '오버레이',
     TOPAZ_S1_BODY: '진행도, 정확도, BPM, KPS, 판정, 콤보, 시도 횟수 등. 항목마다 켜고 끄고, 위치와 색을 정합니다.',
     TOPAZ_S2_TITLE: '키뷰어',
@@ -365,15 +430,82 @@ const STRINGS = {
     AMETHYST_TITLE: 'Amethyst — PrismMods',
     AMETHYST_DESC: 'Amethyst는 불과 얼음의 춤을 위한 온라인 멀티플레이어 모드이며, 개발 중입니다.',
     AMETHYST_TAG: '불과 얼음의 춤을 위한 온라인 멀티플레이어.',
-    AMETHYST_STATEMENT: 'Amethyst는 개발 중입니다. 아직 다운로드할 수 없습니다.',
     AMETHYST_GET: '소식',
     AMETHYST_GET_NOTE: 'PrismMods GitHub에 공개될 예정입니다.',
 
     CELESTINE_TITLE: 'Celestine Client — PrismMods',
     CELESTINE_DESC: 'Celestine Client는 불과 얼음의 춤의 모드 로더와 모드를 설치하는 앱입니다. macOS와 Linux를 지원합니다.',
     CELESTINE_TAG: '불과 얼음의 춤을 위한 모드 매니저.',
-    CELESTINE_STATEMENT: 'Celestine Client는 모드 로더를 설치하고, 고른 모드를 설치합니다. 업데이트가 있는 모드도 표시합니다.',
-    CELESTINE_GET_NOTE: 'macOS 13 이상과 64비트 Linux에서 실행됩니다. MelonLoader와 UnityModManager를 지원합니다. 다운로드 파일 이름은 아직 Installer입니다.',
+    CELESTINE_L_TITLE: '새로운 자체 모드 로더 Celestine을 소개합니다',
+    CELESTINE_L_LEAD: 'UnityModManager 모드와 MelonLoader 모드를 하나의 Mods 폴더에서 함께 실행합니다. 곧 출시됩니다.',
+    CELESTINE_S1_TITLE: '플레이',
+    CELESTINE_S1_N1: '게임 실행',
+    CELESTINE_S1_N1_LINE: 'Steam 없이도 가능',
+    CELESTINE_S1_N2: '업데이트',
+    CELESTINE_S1_N2_LINE: '모드 업데이트와 로더 문제 확인',
+    CELESTINE_S2_TITLE: '모드 찾기',
+    CELESTINE_S2_N1: '하나의 목록',
+    CELESTINE_S2_N1_LINE: 'modlist.org, TUF, 자체 목록의 모드 검색',
+    CELESTINE_S2_N2: '설치',
+    CELESTINE_S2_N2_LINE: '게임 버전에 맞는 파일 설치',
+    CELESTINE_S3_TITLE: '모드 관리',
+    CELESTINE_S3_N1: '켜기/끄기',
+    CELESTINE_S3_N1_LINE: '모드 켜고 끄기',
+    CELESTINE_S3_N2: '버전',
+    CELESTINE_S3_N2_LINE: '원하는 모드 버전 선택',
+    CELESTINE_S3_N3: '되돌리기',
+    CELESTINE_S3_N3_LINE: '최근 변경 되돌리기',
+    CELESTINE_S4_TITLE: '모드 로더',
+    CELESTINE_S4_N1: '설치 검사',
+    CELESTINE_S4_N1_LINE: '로더 문제 찾기 및 해결',
+    CELESTINE_S4_N2: '로더 바꾸기',
+    CELESTINE_S4_N2_LINE: '로더를 바꿔도 모드는 그대로',
+    CELESTINE_L1_TITLE: '로딩 화면',
+    CELESTINE_L1_N1: '진행 상황',
+    CELESTINE_L1_N1_LINE: '불러오는 모드 확인. Tab 키로 자세히 보기',
+    CELESTINE_L2_TITLE: '게임 내 메뉴',
+    CELESTINE_L2_N1: '모든 모드',
+    CELESTINE_L2_N1_LINE: 'UnityModManager와 MelonLoader 모드와 설정',
+    CELESTINE_L2_N2: '상태',
+    CELESTINE_L2_N2_LINE: '초록: 로드됨, 고리: 꺼짐, 파랑: 업데이트 있음',
+    CELESTINE_L2_N3: 'Ctrl + F10으로 열기',
+    CELESTINE_L2_N3_LINE: '게임에서 모드 켜고 끄기. 일부는 재시작 필요',
+    CELESTINE_L3_TITLE: '충돌',
+    CELESTINE_L3_N1: '안전한 시작',
+    CELESTINE_L3_N1_LINE: '시작 중 게임을 충돌시킨 모드 끄기',
+    CELESTINE_F_FITS: '버전 호환성',
+    CELESTINE_F_FITS_LINE: '설치된 게임 버전을 지원하는 모드 표시',
+    CELESTINE_F_MANY: '일괄 작업',
+    CELESTINE_F_MANY_LINE: '여러 모드를 한 번에 업데이트, 비활성화, 제거',
+    CELESTINE_F_QUEUE: '게임 실행 중 변경',
+    CELESTINE_F_QUEUE_LINE: '게임 종료 후 변경 사항 적용',
+    CELESTINE_F_FAILED: '로드 실패',
+    CELESTINE_F_FAILED_LINE: '마지막 실행에서 불러오지 못한 모드 표시',
+    CELESTINE_F_REPORT: '문제 보고',
+    CELESTINE_F_REPORT_LINE: '사용자 이름과 Steam ID를 제외한 로그를 개발자에게 전송',
+    CELESTINE_F_CLI: '커맨드 라인',
+    CELESTINE_F_CLI_LINE: 'cmm 명령어로도 주요 기능 사용 가능',
+    CELESTINE_C_TITLE: '모드 로더 비교',
+    CELESTINE_C_LEAD: 'Celestine Client로 앞의 세 로더를 설치할 수 있습니다.',
+    CELESTINE_C_R1: '다운로드 가능',
+    CELESTINE_C_R2: '다른 Unity 게임 지원',
+    CELESTINE_C_R3: 'UMM 모드 로드',
+    CELESTINE_C_R4: 'MelonLoader 모드 로드',
+    CELESTINE_C_R5: 'BepInEx 플러그인 로드',
+    CELESTINE_C_R6: '게임 내 모드 메뉴',
+    CELESTINE_C_R7: '게임에서 모드 켜기/끄기',
+    CELESTINE_C_R8: '재시작 없이 모드 다시 불러오기',
+    CELESTINE_C_R9: '게임에서 모드 업데이트 표시',
+    CELESTINE_C_R10: '게임에서 모드 설치',
+    CELESTINE_C_R11: '시작 중 충돌한 모드 끄기',
+    CELESTINE_C_R12: 'Apple Silicon 네이티브',
+    CELESTINE_C_SOON: '예정',
+    CELESTINE_C_PLUGIN: '플러그인',
+    CELESTINE_C_NEXT: '다음 버전',
+    CELESTINE_C_UMMVER: '0.34.0 이상',
+    CELESTINE_C_BEPVER: '5.4.23.6 이상',
+    CELESTINE_C_NOTE: 'X: 지원 안 함. ?: 확인하지 못함. 플러그인: 별도 플러그인이 필요하며 일부는 오래되었습니다. 다시 불러오기는 이를 허용하는 모드에서만 됩니다. 2026년 12월에 각 프로젝트의 코드, 릴리스, 문서를 확인했습니다.',
+    CELESTINE_GET_NOTE: 'macOS 13 이상, 64비트 Linux용입니다. 지금까지 Mac에서만 테스트했습니다. 지금 받을 수 있는 파일은 Installer라는 이름의 이전 버전이라, 여기 나온 기능 일부가 없습니다.',
   },
 };
 
@@ -475,7 +607,7 @@ for (const el of document.querySelectorAll('[data-repo]')) {
 // script, so browsers without scroll timelines still get the right picture.
 // The line sits just under the sticky stage on phones and near the middle on
 // wider screens, which is where the eye already is in both layouts.
-for (const scene of document.querySelectorAll('.scene')) {
+for (const scene of document.querySelectorAll('.scene, .tour')) {
   const parts = scene.querySelectorAll('[data-step]');
   const reading = new IntersectionObserver((entries) => {
     for (const entry of entries) {
@@ -485,6 +617,42 @@ for (const scene of document.querySelectorAll('.scene')) {
     }
   }, { rootMargin: '-58% 0px -41% 0px' });
   scene.querySelectorAll('.step').forEach((el) => reading.observe(el));
+}
+
+// Tours: a trackpad flick would coast past several steps, so wheel scrolling
+// holds at each step until the flick has died down. A new push lets go.
+const stops = [...document.querySelectorAll('.tour-steps .step')];
+if (stops.length) {
+  const root = document.documentElement;
+  let y = scrollY, wheelAt = -1e4, push = 0, held = 0;
+  const release = () => { held = 0; root.style.overflow = ''; };
+  const wait = () => {
+    if (!held) return;
+    const now = performance.now(), t = now - held;
+    if (t > 1600 || (t > 600 && now - wheelAt > 100)) release();
+    else setTimeout(wait, 50);
+  };
+  addEventListener('wheel', (e) => {
+    const d = Math.abs(e.deltaY), now = performance.now();
+    if (held && now - held > 600 && d > 30 && d > push * 1.5) release();
+    push = d;
+    wheelAt = now;
+  }, { passive: true });
+  addEventListener('scroll', () => {
+    const from = y;
+    y = scrollY;
+    if (held || performance.now() - wheelAt > 200) return;
+    for (const stop of stops) {
+      const at = Math.round(stop.getBoundingClientRect().top + y - (parseFloat(getComputedStyle(stop).scrollMarginTop) || 0));
+      if (!((from < at && y >= at) || (from > at && y <= at))) continue;
+      held = performance.now();
+      y = at;
+      scrollTo({ top: at, behavior: 'instant' });
+      root.style.overflow = 'hidden';
+      wait();
+      break;
+    }
+  }, { passive: true });
 }
 
 // ---------------------------------------------------------------------------

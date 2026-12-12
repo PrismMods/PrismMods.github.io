@@ -85,160 +85,257 @@
       <canvas class="gem" data-crystal="sapphire" aria-hidden="true"></canvas>
     </section>
 
-    <section class="statement">
-      <p><span data-i18n="SAPPHIRE_STATEMENT">Sapphire adds an event timeline, keyboard charting, audio analysis and ready-made effects to the level editor. Levels made with it play without the mod.</span></p>
-    </section>
-
     <section class="scene">
       <div class="scene-stage" aria-hidden="true">
-        <div class="screen editor">
+        <div class="screen sapphire">
 
-          <!-- Docking: the shape library is dragged onto the sidebar's tab rail,
-               which lights while it hovers, and becomes a tab there. -->
+          <svg class="sheet" width="0" height="0">
+            <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/></symbol>
+            <symbol id="i-angle" viewBox="0 0 24 24"><path d="M20.5 19H3.5L17 5M10.5 19a7 7 0 0 0-1.64-4.5"/></symbol>
+            <symbol id="i-pseudo" viewBox="0 0 24 24"><path d="m8.5 8.7 5.3 5.3-5.3 5.3L3.2 14Z"/><path class="solid" d="m15.5 3.6 6.4 6.4-6.4 6.4L9.1 10Z"/></symbol>
+            <symbol id="i-zip" viewBox="0 0 24 24"><path d="M3.3 7.1 8.9 5.1 9.1 11 14.7 9 14.9 15 20.5 12.9 20.7 18.9"/></symbol>
+            <symbol id="i-shape" viewBox="0 0 24 24"><path d="M12 3.9 20.56 10.12 17.29 20.18H6.71L3.44 10.12Z"/></symbol>
+            <symbol id="i-magic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.75"/><path d="M12 4.6 16.35 17.99 4.96 9.71H19.04L7.65 17.99Z"/></symbol>
+            <symbol id="i-track" viewBox="0 0 24 24"><path d="M2.5 18h8l5-10.5h6M6.5 15.5v5M18.5 5v5"/></symbol>
+            <symbol id="i-deco" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1.5"/><circle class="solid" cx="9" cy="9.5" r="1.6"/><path d="M4.75 17.25 9.5 12.5l3.25 3.25 2.5-2.5 4 4"/></symbol>
+            <symbol id="i-dropper" viewBox="0 0 24 24"><circle class="solid" cx="17.75" cy="6.25" r="2.4"/><path d="M16.25 7.75 5.5 18.5"/></symbol>
+            <symbol id="i-camera" viewBox="0 0 24 24"><rect x="3.75" y="7.25" width="16.5" height="12" rx="2.25"/><path d="M8.5 7.25 9.75 5h4.5l1.25 2.25"/><circle cx="12" cy="13.25" r="2.75"/></symbol>
+            <symbol id="i-vfx" viewBox="0 0 24 24"><path d="M3 12Q12 2.8 21 12 12 21.2 3 12ZM4.5 19.5l15-15"/><circle cx="12" cy="12" r="2.45"/></symbol>
+            <symbol id="i-hz" viewBox="0 0 24 24"><g class="solid"><ellipse cx="8.96" cy="18.6" rx="4.6" ry="3.1" transform="rotate(-24 8.96 18.6)"/><path d="M11.05 18.3V2.2h2.3C15.3 4.6 19.8 7.2 19.5 12.4c-.1 1.6-.6 2.9-1.3 3.9.3-3.5-1.7-6.9-4.85-8.9V18.3Z"/></g></symbol>
+            <symbol id="i-quick" viewBox="0 0 24 24"><path class="solid" d="M14 2.7 5.8 11.3 11 14.6 10 21.3 18.2 12.7 13 9.4Z"/></symbol>
+          </svg>
+
+          <!-- Docking: the shape library is dragged onto the right-hand tab rail, which
+               lights up while the window is over it, and becomes a tab there. -->
           <div class="pane on" data-step="0">
             <svg class="track" viewBox="0 0 480 300">
-              <path class="tiles" d="M160,170 L310,170 L310,110 L400,110" />
-              <path class="cuts" d="M160,170 L310,170 L310,110 L400,110" />
+              <path class="tiles" d="M170,180 L320,180 L320,120 L410,120" />
+              <path class="cuts" d="M170,180 L320,180 L320,120 L410,120" />
             </svg>
-            <div class="toolbar" style="--x:0;--y:0;--w:480"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="side" style="--x:0;--y:22;--w:128;--h:278">
-              <p class="side-tabs scrub"><span class="on">Events</span><span>Level</span><span
-                  class="new-tab scrub">Shapes</span></p>
-              <div class="lines"><i></i><i class="short"></i><i></i><i></i><i class="short"></i><i></i><i
-                  class="short"></i><i></i></div>
+            <svg class="track" viewBox="0 0 480 300">
+              <path class="s-strip" d="M0 248H480V300H0Z" />
+              <path class="s-measure" d="M58 252V300M82 252V300M106 252V300M130 252V300M154 252V300M178 252V300M202 252V300M226 252V300M250 252V300M274 252V300M298 252V300M322 252V300M346 252V300M370 252V300M394 252V300M418 252V300" />
+              <text class="s-lane" x="52" y="263">Gameplay</text>
+              <path fill="#ff5e5e" d="M60 254h3v12h-3ZM84 254h3v12h-3ZM108 254h3v12h-3ZM120 254h3v12h-3ZM156 254h3v12h-3ZM180 254h3v12h-3ZM204 254h3v12h-3ZM252 254h3v12h-3ZM264 254h3v12h-3ZM300 254h3v12h-3ZM348 254h3v12h-3ZM372 254h3v12h-3ZM396 254h3v12h-3ZM420 254h3v12h-3Z" />
+              <text class="s-lane" x="52" y="278">Track FX</text>
+              <path fill="#ffb547" d="M60 269h3v12h-3ZM96 269h3v12h-3ZM156 269h3v12h-3ZM192 269h3v12h-3ZM252 269h3v12h-3ZM288 269h3v12h-3ZM348 269h3v12h-3ZM408 269h3v12h-3Z" />
+              <text class="s-lane" x="52" y="293">Visual FX</text>
+              <path fill="#59c2ff" d="M108 284h3v12h-3ZM156 284h3v12h-3ZM240 284h3v12h-3ZM252 284h3v12h-3ZM324 284h3v12h-3ZM348 284h3v12h-3ZM396 284h3v12h-3Z" />
+              <g class="playhead scrub" style="--dx:372px"><path class="s-head" d="M61 250V300" /><rect class="s-knob" x="58" y="248" width="6" height="4" rx="1.2" /></g>
+            </svg>
+            <span class="s-file" style="--x:5;--y:4">level.adofai</span>
+            <p class="s-tools" style="--x:140;--y:3;--w:200"><span><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-circle" /></svg></i><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-angle" /></svg></i><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-pseudo" /></svg></i><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-zip" /></svg></i><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-shape" /></svg></i><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-magic" /></svg></i></span><span><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-track" /></svg></i><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-deco" /></svg></i></span><span><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-dropper" /></svg></i></span><span><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-camera" /></svg></i><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-vfx" /></svg></i></span><span><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-hz" /></svg></i><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-quick" /></svg></i></span></p>
+            <span class="s-power" style="--x:451;--y:4;--w:24">Sapphire</span>
+            <p class="s-modes" style="--x:138;--y:234"><span class="on">EVENTS</span><span>CAM</span><span>DECO</span><span>FILTER</span></p>
+            <p class="s-chips" style="--x:0;--y:234;--w:460"><span>NORMAL</span><span>NO FAIL</span><span>AUTO</span></p>
+            <div class="s-side" style="--x:0;--y:27;--w:130;--h:221">
+              <p class="s-tabs"><span class="on">Events</span><span>Decorations</span><span>Level settings</span></p>
+              <p class="s-bar">Events<i>×</i></p>
+              <p class="s-search">Search events</p>
+              <div class="s-events">
+                <p><i style="--d:#ff5e5e"></i><i style="--d:#ffb547"></i><i style="--d:#b07dff"></i><i style="--d:#59c2ff"></i><i style="--d:#63e3a6"></i><i style="--d:#f7eb59"></i><i style="--d:#ff7ad9"></i><i style="--d:#9e9ea8"></i></p>
+                <ul><li>1. Set Speed</li><li>2. Twirl</li><li>3. Checkpoint</li><li>4. Set Hitsound</li><li>5. Play Sound</li><li>6. Set Planet Rotation</li><li>7. Pause</li><li>8. Hold</li><li>9. Multi Planet</li></ul>
+              </div>
             </div>
-            <div class="strip" style="--x:128;--y:230;--w:352;--h:70"><i style="--at:6%;--len:28%"></i><i
-                style="--at:30%;--len:20%"></i><i style="--at:54%;--len:38%"></i></div>
-            <div class="ui-card float-win scrub" style="--x:262;--y:52;--w:172">
-              <p class="ui-title">Shape library</p>
-              <svg viewBox="0 0 150 56">
-                <path class="mini" d="M14,46 L14,12 L48,12 L48,46 Z" />
-                <path class="mini" d="M65,46 L85,46 L95,29 L85,12 L65,12 L55,29 Z" />
-                <path class="mini" d="M106,46 L140,46 L123,14 Z" />
-              </svg>
-              <i class="cursor"></i>
+            <p class="s-rail scrub" style="--x:467;--y:27;--w:13;--h:221"><span>VFX</span><span class="new-tab scrub">Shape library</span></p>
+            <div class="s-win float-win scrub" style="--x:196;--y:44;--w:176;--h:118">
+              <p class="s-bar">Shape library<i>×</i></p>
+              <div class="s-shapes">
+                <ul class="s-list">
+                  <li class="cat">Curves<i>+</i></li>
+                  <li class="cat">Pseudo curves<i>+</i></li>
+                  <li class="cat">Pseudo polygons<i>−</i></li>
+                  <li>Triangle · 240°</li>
+                  <li>Square · 270°</li>
+                  <li class="cat">Triplet chords<i>−</i></li>
+                  <li>Triplet ring</li>
+                  <li>Triplet line</li>
+                  <li>Triplet curve 15+45</li>
+                  <li class="cat">From Angle Pad<i>+</i></li>
+                  <li class="add"><b>+ Category</b><b>+ Shape</b></li>
+                </ul>
+                <div><p class="s-cap">Triangle · 2-key</p></div>
+              </div>
             </div>
           </div>
 
-          <!-- Quick chart: the angle pad types itself while its ghost run draws
-               ahead of the selected tile, then the run turns solid on Place. -->
+          <!-- Quickchart Mode: the angle pad types itself while its ghost run draws ahead of
+               the last tile, then the run turns solid on Place. -->
           <div class="pane" data-step="1">
             <svg class="track" viewBox="0 0 480 300">
-              <path class="tiles" d="M40,250 L160,250" />
-              <path class="cuts" d="M40,250 L160,250" />
-              <path class="ghost scrub run" pathLength="1" d="M160,250 L160,220 L160,190 L190,190 L220,190 L220,160 L220,130 L250,130 L280,130 L280,100 L280,70 L310,70 L340,70" />
+              <path class="tiles" d="M40,215 L130,215" />
+              <path class="cuts" d="M40,215 L130,215" />
+              <path class="ghost scrub run" pathLength="1" d="M130,215 L130,185 L130,155 L160,155 L190,155 L190,125 L190,95 L220,95 L250,95 L250,65 L250,35 L280,35 L310,35" />
               <g class="placed scrub">
-                <path class="tiles" d="M160,250 L160,220 L160,190 L190,190 L220,190 L220,160 L220,130 L250,130 L280,130 L280,100 L280,70 L310,70 L340,70" />
-                <path class="cuts" d="M160,250 L160,220 L160,190 L190,190 L220,190 L220,160 L220,130 L250,130 L280,130 L280,100 L280,70 L310,70 L340,70" />
+                <path class="tiles" d="M130,215 L130,185 L130,155 L160,155 L190,155 L190,125 L190,95 L220,95 L250,95 L250,65 L250,35 L280,35 L310,35" />
+                <path class="cuts" d="M130,215 L130,185 L130,155 L160,155 L190,155 L190,125 L190,95 L220,95 L250,95 L250,65 L250,35 L280,35 L310,35" />
               </g>
-              <circle class="anchor" cx="160" cy="250" r="12" />
+              <circle class="planet fire" cx="130" cy="215" r="8" />
+              <circle class="planet ice" cx="100" cy="215" r="8" />
             </svg>
-            <div class="ui-card hints" style="--x:14;--y:14;--w:128">
-              <p class="ui-title">Quick chart</p>
-              <p><kbd>I</kbd>Twirl</p>
+            <span class="s-file" style="--x:5;--y:4">level.adofai</span>
+            <p class="s-tools" style="--x:140;--y:3;--w:200"><span><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-circle" /></svg></i><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-angle" /></svg></i><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-pseudo" /></svg></i><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-zip" /></svg></i><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-shape" /></svg></i><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-magic" /></svg></i></span><span><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-track" /></svg></i><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-deco" /></svg></i></span><span><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-dropper" /></svg></i></span><span><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-camera" /></svg></i><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-vfx" /></svg></i></span><span><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-hz" /></svg></i><i class="on"><svg class="ico" viewBox="0 0 24 24"><use href="#i-quick" /></svg></i></span></p>
+            <span class="s-power" style="--x:451;--y:4;--w:24">Sapphire</span>
+            <p class="s-pitch" style="--x:8;--y:281">Pitch <i>‹</i><b>100</b><i>›</i><i>Reset</i></p>
+            <p class="s-modes" style="--x:94;--y:281"><span class="on">EVENTS</span><span>CAM</span><span>DECO</span><span>FILTER</span></p>
+            <p class="s-chips" style="--x:0;--y:281;--w:472"><span>NORMAL</span><span>NO FAIL</span><span>AUTO</span></p>
+            <div class="s-tip" style="--x:336;--y:24;--w:136">
+              <p>Quickchart Mode<kbd>Shift+K</kbd></p>
+              <p><kbd>I</kbd>Swirl on/off</p>
               <p><kbd>O</kbd>Set speed</p>
-              <p><kbd>[</kbd><kbd>]</kbd>Halve, double</p>
-              <p><kbd>⇧G</kbd>Angle pad</p>
+              <p><kbd>[ / ]</kbd>Halve / double speed</p>
+              <p><kbd>Shift+P</kbd>Pause event</p>
+              <p><kbd>Shift+O</kbd>Hold event</p>
+              <p><kbd>U</kbd>Edit this tile's event</p>
+              <p><kbd>Shift+G</kbd>Angle pad</p>
             </div>
-            <div class="ui-card pad" style="--x:300;--y:196;--w:164">
-              <p class="ui-title">Angle pad</p>
-              <p class="pad-field"><code class="typed scrub" style="--n:18">(90 180 270 180)*3</code></p>
-              <p class="pad-foot"><span class="ui-chip">× 1</span><span class="ui-btn press scrub">Place</span></p>
+            <div class="s-win s-pad" style="--x:212;--y:206;--w:196">
+              <p class="s-bar">Angle pad<i>–</i><i>?</i><i>+</i><i>×</i></p>
+              <p class="s-field"><span><em class="typed scrub" style="--n:18">(90 180 270 180)*3</em></span><b class="press scrub">Place</b></p>
+              <p class="s-repeat">Repeat:<span>1</span><u>Add to Shape Library</u><small class="appear scrub">12 tiles placed</small></p>
             </div>
           </div>
 
-          <!-- Cam mode: a value graph over Position, Rotation and Zoom lanes,
-               with the playhead running through the tweens. -->
+          <!-- Cam tab: the graph window over Position, Rotation and Zoom lanes, with the
+               playhead running through the keyframes. -->
           <div class="pane" data-step="2">
             <svg class="track" viewBox="0 0 480 300">
-              <path class="graph-grid" d="M90 44H466M90 84H466M90 124H466M90 164H466" />
-              <path class="curve scrub draw" pathLength="1"
-                d="M90,150 C140,150 150,60 200,60 C240,60 250,110 280,110 C310,110 330,100 360,100 C400,100 420,52 466,52" />
-              <path class="kf" d="M90 144l6 6-6 6-6-6zM200 54l6 6-6 6-6-6zM280 104l6 6-6 6-6-6zM360 94l6 6-6 6-6-6zM466 46l6 6-6 6-6-6z" />
-              <path class="lane" d="M90 188H466M90 218H466M90 248H466M90 278H466" />
-              <rect class="tween" x="90" y="194" width="110" height="18" rx="3" />
-              <rect class="tween" x="280" y="194" width="80" height="18" rx="3" />
-              <rect class="tween" x="200" y="224" width="80" height="18" rx="3" />
-              <rect class="tween" x="360" y="254" width="106" height="18" rx="3" />
-              <path class="kf" d="M90 197l6 6-6 6-6-6zM280 197l6 6-6 6-6-6zM200 227l6 6-6 6-6-6zM360 257l6 6-6 6-6-6z" />
-              <path class="playhead scrub" d="M90 36V284" />
+              <path class="s-strip" d="M0 222H480V300H0Z" />
+              <path class="s-measure" d="M66 226V300M91 226V300M116 226V300M141 226V300M166 226V300M191 226V300M216 226V300M241 226V300M266 226V300M291 226V300M316 226V300M341 226V300M366 226V300M391 226V300M416 226V300M441 226V300M466 226V300M0 248H480M0 265.5H480M0 283H480" />
+              <text class="s-tile" x="38" y="234">tile 12  ·  beat 8</text>
+              <text class="s-tile dim" x="38" y="243">base 120  ·  eff 120 bpm  ·  4/4</text>
+              <path class="s-play" d="M9 236l6-4v8ZM24 231l8 5-8 5Z" />
+              <text class="s-lane start" x="6" y="259.5">Position ›</text>
+              <path fill="#59c2ff" opacity=".47" d="M66 251h111v11.5h-111ZM178 251h95v11.5h-95ZM274 251h87v11.5h-87ZM362 251h103v11.5h-103Z" />
+              <path fill="#59c2ff" d="M66 249.5h1.8v14.5h-1.8ZM176.4 251h.6v11.5h-.6ZM178 249.5h1.8v14.5h-1.8ZM272.4 251h.6v11.5h-.6ZM274 249.5h1.8v14.5h-1.8ZM360.4 251h.6v11.5h-.6ZM362 249.5h1.8v14.5h-1.8ZM464.4 251h.6v11.5h-.6Z" />
+              <text class="s-lane start" x="6" y="277">Rotation ›</text>
+              <path fill="#ffb547" opacity=".47" d="M178 268.5h95v11.5h-95ZM362 268.5h55v11.5h-55Z" />
+              <path fill="#ffb547" d="M178 267h1.8v14.5h-1.8ZM272.4 268.5h.6v11.5h-.6ZM362 267h1.8v14.5h-1.8ZM416.4 268.5h.6v11.5h-.6Z" />
+              <text class="s-lane start" x="6" y="294.5">Zoom ›</text>
+              <path fill="#63e3a6" opacity=".47" d="M66 286h79v11.5h-79ZM274 286h119v11.5h-119Z" />
+              <path fill="#63e3a6" d="M66 284.5h1.8v14.5h-1.8ZM144.4 286h.6v11.5h-.6ZM274 284.5h1.8v14.5h-1.8ZM392.4 286h.6v11.5h-.6Z" />
+              <g class="playhead scrub" style="--dx:398px"><path class="s-head" d="M67 247V300" /><rect class="s-knob" x="64" y="245" width="6" height="4" rx="1.2" /></g>
             </svg>
-            <p class="modes" style="--x:14;--y:12"><span>Normal</span><span class="on">Cam</span><span>Deco</span><span>Filter</span></p>
-            <p class="lane-labels" style="--x:14;--y:188"><span>Position</span><span>Rotation</span><span>Zoom</span></p>
+            <span class="s-file" style="--x:5;--y:4">level.adofai</span>
+            <p class="s-tools" style="--x:140;--y:3;--w:200"><span><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-circle" /></svg></i><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-angle" /></svg></i><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-pseudo" /></svg></i><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-zip" /></svg></i><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-shape" /></svg></i><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-magic" /></svg></i></span><span><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-track" /></svg></i><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-deco" /></svg></i></span><span><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-dropper" /></svg></i></span><span><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-camera" /></svg></i><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-vfx" /></svg></i></span><span><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-hz" /></svg></i><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-quick" /></svg></i></span></p>
+            <span class="s-power" style="--x:451;--y:4;--w:24">Sapphire</span>
+            <p class="s-pitch" style="--x:8;--y:207">Pitch <i>‹</i><b>100</b><i>›</i><i>Reset</i></p>
+            <p class="s-modes" style="--x:94;--y:207"><span>EVENTS</span><span class="on">CAM</span><span>DECO</span><span>FILTER</span></p>
+            <p class="s-chips" style="--x:0;--y:207;--w:472"><span>NORMAL</span><span>NO FAIL</span><span>AUTO</span></p>
+            <div class="s-win s-graph" style="--x:8;--y:28;--w:464">
+              <p class="s-gtabs"><span class="on">Position</span><span>X</span><span>Y</span><span>Rotation</span><span>Zoom</span><span>X·Y</span><em>Graph View</em><small>#12 &nbsp;150% &nbsp;OutQuad</small><i>×</i></p>
+              <svg viewBox="0 0 464 164">
+                <path class="s-grid" d="M52 40H448M52 77H448M52 114H448M52 151H448M52 40V151M101.5 40V151M151 40V151M200.5 40V151M250 40V151M299.5 40V151M349 40V151M398.5 40V151M448 40V151" />
+                <text class="s-axis" x="46" y="43">12</text>
+                <text class="s-axis" x="46" y="80">6</text>
+                <text class="s-axis" x="46" y="117">0</text>
+                <text class="s-axis" x="46" y="154">-6</text>
+                <text class="s-axis mid" x="52" y="160">0</text>
+                <text class="s-axis mid" x="151" y="160">4</text>
+                <text class="s-axis mid" x="250" y="160">8</text>
+                <text class="s-axis mid" x="349" y="160">12</text>
+                <text class="s-axis mid" x="448" y="160">16</text>
+                <path class="s-curve scrub draw" pathLength="1" stroke="#78ebd6" d="M52,96 C68.63,120 96.35,120 162.88,120 C177.14,84 200.9,84 257.92,84 C270.99,132 292.77,132 345.04,132 C360.48,112 386.22,112 448,112" />
+                <path class="s-curve scrub draw" pathLength="1" stroke="#59c2ff" d="M52,150 C68.63,74 96.35,74 162.88,74 C177.14,120 200.9,120 257.92,120 C270.99,104 292.77,104 345.04,104 C360.48,60 386.22,60 448,60" />
+                <path fill="#78ebd6" d="M52 93l3 3-3 3-3-3ZM162.88 117l3 3-3 3-3-3ZM257.92 81l3 3-3 3-3-3ZM345.04 129l3 3-3 3-3-3ZM448 109l3 3-3 3-3-3Z" />
+                <path fill="#59c2ff" d="M52 147l3 3-3 3-3-3ZM162.88 71l3 3-3 3-3-3ZM257.92 117l3 3-3 3-3-3ZM345.04 101l3 3-3 3-3-3ZM448 57l3 3-3 3-3-3Z" />
+                <path fill="#fff" d="M162.88 70l4 4-4 4-4-4Z" />
+              </svg>
+            </div>
           </div>
 
-          <!-- Variables feed a formula field; the script writes itself, then
-               compiles. -->
+          <!-- A variable feeds a s-formula in the event panel, and its result shows on hover.
+               The script writes itself, then compiles. -->
           <div class="pane" data-step="3">
-            <div class="ui-card" style="--x:14;--y:16;--w:182">
-              <p class="ui-title">Variables</p>
-              <p class="code"><b>bpm</b> = <em>180</em></p>
-              <p class="code"><b>beat</b> = <em>60</em>/$bpm</p>
-              <p class="code"><b>step</b> = $beat/<em>2</em></p>
+            <svg class="track" viewBox="0 0 480 300" style="opacity:.6">
+              <path class="tiles" d="M0,262 L480,262" />
+              <path class="cuts" d="M0,262 L480,262" />
+            </svg>
+            <span class="s-file" style="--x:5;--y:4">level.adofai</span>
+            <p class="s-tools" style="--x:140;--y:3;--w:200"><span><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-circle" /></svg></i><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-angle" /></svg></i><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-pseudo" /></svg></i><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-zip" /></svg></i><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-shape" /></svg></i><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-magic" /></svg></i></span><span><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-track" /></svg></i><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-deco" /></svg></i></span><span><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-dropper" /></svg></i></span><span><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-camera" /></svg></i><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-vfx" /></svg></i></span><span><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-hz" /></svg></i><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-quick" /></svg></i></span></p>
+            <span class="s-power" style="--x:451;--y:4;--w:24">Sapphire</span>
+            <p class="s-pitch" style="--x:8;--y:281">Pitch <i>‹</i><b>100</b><i>›</i><i>Reset</i></p>
+            <p class="s-modes" style="--x:94;--y:281"><span class="on">EVENTS</span><span>CAM</span><span>DECO</span><span>FILTER</span></p>
+            <p class="s-chips" style="--x:0;--y:281;--w:472"><span>NORMAL</span><span>NO FAIL</span><span>AUTO</span></p>
+            <div class="s-win" style="--x:8;--y:28;--w:182;--h:106">
+              <p class="s-bar">Variables<i>×</i></p>
+              <p class="s-note">Write $name in any number field. The level saves the numbers, so it plays without Sapphire.</p>
+              <p class="s-var"><b>bpm</b>=<b>180</b><small>180</small><i>×</i></p>
+              <p class="s-var"><b>beat</b>=<b>60/$bpm</b><small>0.3333</small><i>×</i></p>
+              <p class="s-var"><b>step</b>=<b>$beat/2</b><small>0.1667</small><i>×</i></p>
+              <p class="s-add">+ Variable</p>
             </div>
-            <div class="ui-card" style="--x:14;--y:122;--w:182">
-              <p class="ui-title">Move Camera · Duration</p>
-              <p class="pad-field formula-field"><span>$beat*2</span><span class="peek">0.667</span></p>
+            <div class="s-win" style="--x:8;--y:141;--w:182;--h:102">
+              <p class="s-bar">Event settings<i>×</i></p>
+              <p class="s-event">Move Camera</p>
+              <p class="s-row"><u></u>Duration<b class="s-formula">$beat*2<em class="s-hover scrub">= 0.6667</em></b></p>
+              <p class="s-row"><u></u>Position<b>4</b><b>0</b></p>
+              <p class="s-row"><u></u>Zoom<b>150</b></p>
+              <p class="s-row"><u></u>Ease<b>OutQuad</b></p>
             </div>
-            <div class="ui-card" style="--x:210;--y:16;--w:256">
-              <p class="ui-title">Script</p>
-              <pre class="code code-lines scrub" style="--lines:9"><b>flag</b> lights
-<b>counter</b> hits <em>0..3</em> <b>wrap</b>
-<b>on key</b> Up <b>nohit</b>:
+            <div class="s-win" style="--x:198;--y:28;--w:274;--h:215">
+              <p class="s-bar">Script<i>×</i></p>
+              <p class="s-foot"><b class="press scrub">Compile</b><b class="plain">Remove</b><b class="plain">Help</b><small>Runs in the unmodded game</small></p>
+              <div class="s-code"><ol><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li></ol><pre class="code-lines scrub" style="--lines:9"><b>flag</b> lights
+<b>counter</b> hits <i>0..3</i> <b>wrap</b>
+<b>on key</b> <u>Up</u> <b>nohit</b>:
     <b>toggle</b> lights
-    hits += <em>1</em>
-    <b>if</b> hits == <em>3</em>:
-        <b>run</b> flash
+    hits += <i>1</i>
+    <b>if</b> hits == <i>3</i>:
+        <b>run</b> <em>flash</em>
 <b>when</b> lights:
-    <b>run</b> grey</pre>
-              <p class="pad-foot"><span class="ui-chip appear scrub">Compiled</span><span
-                  class="ui-btn press scrub">Compile</span></p>
+    <b>run</b> <em>grey</em></pre></div>
+              <p class="s-status"><span class="appear scrub">Ready · 8 states · host tile #0</span></p>
             </div>
           </div>
 
-          <!-- Shape library: previews draw in turn, one is picked, Insert.
-               Swirl markers turn blue where a tile's angle reaches 180°. -->
+          <!-- Shape library: categories and shapes on the left; the angles, a drawn preview
+               and Insert on the right. -->
           <div class="pane" data-step="4">
-            <div class="ui-card" style="--x:24;--y:16;--w:432;--h:268">
-              <p class="ui-title">Shape library</p>
-              <div class="shape-body">
-                <ul class="menu-side">
-                  <li class="on">Built-in</li>
-                  <li>My shapes</li>
-                  <li>From Angle Pad</li>
+            <span class="s-file" style="--x:5;--y:4">level.adofai</span>
+            <p class="s-tools" style="--x:140;--y:3;--w:200"><span><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-circle" /></svg></i><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-angle" /></svg></i><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-pseudo" /></svg></i><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-zip" /></svg></i><i class="on"><svg class="ico" viewBox="0 0 24 24"><use href="#i-shape" /></svg></i><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-magic" /></svg></i></span><span><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-track" /></svg></i><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-deco" /></svg></i></span><span><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-dropper" /></svg></i></span><span><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-camera" /></svg></i><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-vfx" /></svg></i></span><span><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-hz" /></svg></i><i><svg class="ico" viewBox="0 0 24 24"><use href="#i-quick" /></svg></i></span></p>
+            <span class="s-power" style="--x:451;--y:4;--w:24">Sapphire</span>
+            <p class="s-pitch" style="--x:8;--y:281">Pitch <i>‹</i><b>100</b><i>›</i><i>Reset</i></p>
+            <p class="s-modes" style="--x:94;--y:281"><span class="on">EVENTS</span><span>CAM</span><span>DECO</span><span>FILTER</span></p>
+            <p class="s-chips" style="--x:0;--y:281;--w:472"><span>NORMAL</span><span>NO FAIL</span><span>AUTO</span></p>
+            <div class="s-win" style="--x:44;--y:36;--w:392;--h:214">
+              <p class="s-bar">Shape library<i>×</i></p>
+              <div class="s-shapes">
+                <ul class="s-list">
+                  <li class="cat">Curves<i>+</i></li>
+                  <li class="cat">Pseudo curves<i>+</i></li>
+                  <li class="cat">Pseudo polygons<i>−</i></li>
+                  <li>Triangle · 240°</li>
+                  <li>Square · 270°</li>
+                  <li class="cat">Triplet chords<i>−</i></li>
+                  <li>Triplet ring</li>
+                  <li class="on">Triplet line</li>
+                  <li>Triplet curve 15+45</li>
+                  <li class="cat">From Angle Pad<i>+</i></li>
+                  <li class="add"><b>+ Category</b><b>+ Shape</b></li>
                 </ul>
-                <div class="shape-grid">
-                  <figure class="shape-card"><svg viewBox="0 0 120 70">
-                      <path class="mini scrub draw" pathLength="1" style="--r:cover 26% cover 36%"
-                        d="M40,55 L40,15 L80,15 L80,55 Z" />
-                      <circle class="fire" cx="40" cy="55" r="4" />
-                    </svg>
-                    <figcaption>90°</figcaption>
-                  </figure>
-                  <figure class="shape-card picked scrub"><svg viewBox="0 0 120 70">
-                      <path class="mini scrub draw" pathLength="1" style="--r:cover 32% cover 42%"
-                        d="M49,54 L71,54 L82,35 L71,16 L49,16 L38,35 Z" />
-                      <circle class="fire" cx="49" cy="54" r="4" />
-                    </svg>
-                    <figcaption>120°</figcaption>
-                  </figure>
-                  <figure class="shape-card"><svg viewBox="0 0 120 70">
-                      <path class="mini scrub draw" pathLength="1" style="--r:cover 38% cover 48%"
-                        d="M71,54 L49,54 L38,35 L49,16 L71,16 L82,35 Z" />
-                      <circle class="ice" cx="71" cy="54" r="4" />
-                    </svg>
-                    <figcaption>240°</figcaption>
-                  </figure>
-                  <figure class="shape-card"><svg viewBox="0 0 120 70">
-                      <path class="mini scrub draw" pathLength="1" style="--r:cover 44% cover 54%"
-                        d="M80,55 L80,15 L40,15 L40,55 Z" />
-                      <circle class="ice" cx="80" cy="55" r="4" />
-                    </svg>
-                    <figcaption>270°</figcaption>
-                  </figure>
+                <div>
+                  <p class="s-cap">Triplet line · 3-key</p>
+                  <p class="s-angles"><b>30t</b><b>30t</b><b>180</b><small>(sum 240)</small><em>×</em><b>6</b></p>
+                  <svg class="s-preview" viewBox="0 0 236 104">
+                    <path class="s-run scrub draw" pathLength="1" style="--r:cover 28% cover 56%;stroke-width:15.09" d="M16 52 41.1 40.93 24.9 63.07 50 52 75.1 40.93 58.9 63.07 84 52 109.1 40.93 92.9 63.07 118 52 143.1 40.93 126.9 63.07 152 52 177.1 40.93 160.9 63.07 186 52 211.1 40.93 194.9 63.07 220 52" />
+                    <circle cx="16" cy="52" r="4.66" fill="#f2f2ff" />
+                    <circle cx="41.1" cy="40.93" r="4.12" fill="#cc333d" />
+                    <circle cx="24.9" cy="63.07" r="4.12" fill="#4270d9" />
+                    <circle cx="75.1" cy="40.93" r="4.12" fill="#cc333d" />
+                    <circle cx="58.9" cy="63.07" r="4.12" fill="#4270d9" />
+                    <circle cx="109.1" cy="40.93" r="4.12" fill="#cc333d" />
+                    <circle cx="92.9" cy="63.07" r="4.12" fill="#4270d9" />
+                    <circle cx="143.1" cy="40.93" r="4.12" fill="#cc333d" />
+                    <circle cx="126.9" cy="63.07" r="4.12" fill="#4270d9" />
+                    <circle cx="177.1" cy="40.93" r="4.12" fill="#cc333d" />
+                    <circle cx="160.9" cy="63.07" r="4.12" fill="#4270d9" />
+                    <circle cx="211.1" cy="40.93" r="4.12" fill="#cc333d" />
+                    <circle cx="194.9" cy="63.07" r="4.12" fill="#4270d9" />
+                  </svg>
+                  <p class="s-foot"><b class="press scrub">Insert</b><b>Rotate</b></p>
                 </div>
               </div>
-              <p class="pad-foot"><span class="ui-chip">2-key · n = 6</span><span class="ui-btn press scrub">Insert</span></p>
             </div>
           </div>
 
@@ -267,7 +364,7 @@
         <div class="step" data-step="3">
           <div class="step-copy">
             <h2 data-i18n="SAPPHIRE_S4_TITLE">Variables and Script</h2>
-            <p data-i18n="SAPPHIRE_S4_BODY">Number fields take formulas such as $beat*2 and update when the variable changes. Scripts turn into normal events.</p>
+            <p data-i18n="SAPPHIRE_S4_BODY">Number fields take formulas such as $beat*2 and update when the variable changes. Scripts turn into normal events, so levels play without Sapphire.</p>
           </div>
         </div>
         <div class="step" data-step="4">
@@ -333,10 +430,27 @@
   </main>
 
   <footer class="foot">
-    <p><a href="https://github.com/PrismMods">github.com/PrismMods</a></p>
-    <p data-i18n="FOOTER_NOTE">Unofficial community mods. Not affiliated with 7th Beat Games.</p>
-    <p data-i18n="FOOTER_SAFETY">Mods and mod loaders can crash the game. After a game update, uninstall your mod loader. Install it again once your mods support the new version.</p>
-    <p data-i18n="FOOTER_AI">Major AI use: AI tools wrote much of the code, text and graphics of these projects and this site. People direct, review and test the work.</p>
+    <section>
+      <h2>PrismMods</h2>
+      <p data-i18n="FOOTER_NOTE">Unofficial community mods and mod manager. Not affiliated with 7th Beat Games.</p>
+      <p><a href="https://github.com/PrismMods">GitHub</a></p>
+    </section>
+    <section>
+      <h2>Celestine Client</h2>
+      <p data-i18n="CELESTINE_BLURB">Installs a mod loader and your mods, on macOS and Linux.</p>
+      <p>
+        <a href="https://github.com/sbrothers7/CelestineClient/releases/latest" data-i18n="BTN_DOWNLOAD">Download</a>
+        <a href="https://github.com/sbrothers7/CelestineClient" data-i18n="BTN_SOURCE">Source</a>
+      </p>
+    </section>
+    <section>
+      <h2 data-i18n="FOOTER_SAFETY_TITLE">Crashes</h2>
+      <p data-i18n="FOOTER_SAFETY">Mods and mod loaders can crash the game. If you run into problems, try playing without mods, reinstall your mod loader, or contact the mod's developers.</p>
+    </section>
+    <section>
+      <h2 data-i18n="FOOTER_AI_TITLE">Major AI use</h2>
+      <p data-i18n="FOOTER_AI">AI tools wrote much of the code, text and graphics of these projects and this site. People direct, review and test the work.</p>
+    </section>
   </footer>
 
   <script src="../site.js"></script>

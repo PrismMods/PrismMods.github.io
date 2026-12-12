@@ -85,81 +85,143 @@
       <canvas class="gem" data-crystal="quartz" aria-hidden="true"></canvas>
     </section>
 
-    <section class="statement">
-      <p><span data-i18n="QUARTZ_STATEMENT">Quartz adds overlays, input tools, calibration, visual settings and a TUF level browser. Everything is included, and you choose what to turn on.</span></p>
-    </section>
-
     <section class="scene">
       <div class="scene-stage" aria-hidden="true">
-        <div class="screen game">
+        <div class="screen quartz">
 
-          <!-- Features tab: everything is built in. Overlay Core switches on
-               first, then the features that need it. -->
+          <svg class="sheet" width="0" height="0">
+            <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3Z"/></symbol>
+            <symbol id="i-features" viewBox="0 0 24 24"><path d="m10 4 2 6 6 2-6 2-2 6-2-6-6-2 6-2ZM19 3v5M16.5 5.5h5"/></symbol>
+            <symbol id="i-overlay" viewBox="0 0 24 24"><path d="M2.5 4h19v12h-19ZM8 20.5h8M12 16v4.5"/></symbol>
+            <symbol id="i-gameplay" viewBox="0 0 24 24"><path d="M7 6.5h10a5 5 0 0 1 4.7 6l-.7 3.5a2.4 2.4 0 0 1-4.2 1L15 15.5H9L7.2 17A2.4 2.4 0 0 1 3 16l-.7-3.5a5 5 0 0 1 4.7-6ZM8 9.5v3M6.5 11h3M16 11h.01"/></symbol>
+            <symbol id="i-visuals" viewBox="0 0 24 24"><path d="M3.5 3.5h17v17h-17ZM4 17l5-5 8 8"/><circle cx="15" cy="9" r="1.7"/></symbol>
+            <symbol id="i-tweaks" viewBox="0 0 24 24"><path d="M3 6h9M18 6h3M3 12h2M11 12h10M3 18h9M18 18h3"/><circle cx="15" cy="6" r="2.5"/><circle cx="8" cy="12" r="2.5"/><circle cx="15" cy="18" r="2.5"/></symbol>
+            <symbol id="i-editor" viewBox="0 0 24 24"><path d="m3.5 20.5 1.5-6L16.5 3l4.5 4.5L9.5 19Z"/></symbol>
+            <symbol id="i-tuf" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><ellipse cx="12" cy="12" rx="11" ry="3.5" transform="rotate(-40 12 12)"/></symbol>
+            <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+            <symbol id="i-profiles" viewBox="0 0 24 24"><circle cx="9" cy="7.5" r="4"/><path d="M2 21v-1a7 7 0 0 1 14 0v1M16 3.7a4 4 0 0 1 0 7.6M18.5 14a7 7 0 0 1 3.5 6v1"/></symbol>
+            <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 6C9.5 4.5 6 4 2.5 4v14.5c3.5 0 7 .5 9.5 2 2.5-1.5 6-2 9.5-2V4C18 4 14.5 4.5 12 6Zm0 0v14.5"/></symbol>
+            <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m10 2-.6 3-2.4 1.4-2.9-1-2 3.4 2.3 2v2.4l-2.3 2 2 3.4 2.9-1L9.4 19l.6 3h4l.6-3 2.4-1.4 2.9 1 2-3.4-2.3-2v-2.4l2.3-2-2-3.4-2.9 1L14.6 5 14 2Z"/></symbol>
+            <symbol id="i-credits" viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1L7.3 14 2.5 9.4l6.6-.9Z"/></symbol>
+            <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v9M7 6a8 8 0 1 0 10 0"/></symbol>
+            <symbol id="i-close" viewBox="0 0 24 24"><path d="m4 4 16 16M20 4 4 20"/></symbol>
+          </svg>
+
+          <!-- Features tab: everything is built in. Tiles fill red as they are switched on,
+               Overlay Core first, then the features that need it. -->
           <div class="pane on" data-step="0">
-            <div class="menu" style="--x:36;--y:26;--w:408;--h:248">
-              <ul class="menu-side">
-                <li class="on">Features</li>
-                <li>Overlay</li>
-                <li>Gameplay</li>
-                <li>Visuals</li>
-                <li>Tweaks</li>
-                <li>TUF</li>
+            <div class="q-win" style="--x:22;--y:12;--w:436;--h:276">
+              <p class="q-top"><svg class="q-logo" viewBox="0 0 1000 1000"><rect width="1000" height="1000" rx="220" fill="#e5484d" /><path d="M380 188 292 838 373 913 388 918 546 900 446 1000H220Q0 1000 0 780V568Z" fill="#c93b41" /><path d="M373 913 292 838 380 188 537 82Z" fill="#ffd3d1" /><path d="M708 331 546 900 388 918 552 86Z" fill="#fff" /></svg>QUARTZ<svg class="ico" viewBox="0 0 24 24"><use href="#i-close" /></svg></p>
+              <ul class="q-side">
+                <li><svg class="ico" viewBox="0 0 24 24"><use href="#i-home" /></svg>Home</li>
+                <li class="on"><svg class="ico" viewBox="0 0 24 24"><use href="#i-features" /></svg>Features</li>
+                <li><svg class="ico" viewBox="0 0 24 24"><use href="#i-overlay" /></svg>Overlay</li>
+                <li><svg class="ico" viewBox="0 0 24 24"><use href="#i-gameplay" /></svg>Gameplay</li>
+                <li><svg class="ico" viewBox="0 0 24 24"><use href="#i-visuals" /></svg>Visuals</li>
+                <li><svg class="ico" viewBox="0 0 24 24"><use href="#i-tweaks" /></svg>Tweaks</li>
+                <li><svg class="ico" viewBox="0 0 24 24"><use href="#i-editor" /></svg>Editor</li>
+                <li><svg class="ico" viewBox="0 0 24 24"><use href="#i-tuf" /></svg>TUF</li>
+                <li><svg class="ico" viewBox="0 0 24 24"><use href="#i-search" /></svg>Search</li>
+                <li><svg class="ico" viewBox="0 0 24 24"><use href="#i-profiles" /></svg>Profiles</li>
+                <li><svg class="ico" viewBox="0 0 24 24"><use href="#i-import" /></svg>Import</li>
+                <li><svg class="ico" viewBox="0 0 24 24"><use href="#i-settings" /></svg>Settings</li>
+                <li><svg class="ico" viewBox="0 0 24 24"><use href="#i-credits" /></svg>Credits</li>
+                <li class="q-power">v3.0.2<svg class="ico" viewBox="0 0 24 24"><use href="#i-power" /></svg></li>
               </ul>
-              <div class="menu-body">
-                <p class="menu-title">Features</p>
-                <p class="mod-row"><span>Overlay Core</span><i class="switch scrub"
-                    style="--r:cover 26% cover 30%"></i></p>
-                <p class="mod-row"><span>Key Viewer</span><i class="switch scrub"
-                    style="--r:cover 32% cover 36%"></i></p>
-                <p class="mod-row"><span>Combo</span><i class="switch scrub" style="--r:cover 38% cover 42%"></i></p>
-                <p class="mod-row"><span>AntiChatter</span><i class="switch scrub"
-                    style="--r:cover 44% cover 48%"></i></p>
-                <p class="mod-row"><span>Tile Arc</span><i class="switch scrub"
-                    style="--r:cover 50% cover 54%"></i></p>
+              <div class="q-body">
+                <p class="q-tabs"><span class="on">Features</span><span>Addons</span></p>
+                <p class="q-title">Features<small><b class="count scrub" style="--from:5;--n:12;--r:cover 24% cover 52%"></b> of 28 on</small></p>
+                <p class="q-filter">Filter features<i></i><b class="on">All</b><b>On</b><b>Off</b></p>
+                <div class="q-card">
+                  <p class="q-head"><span><svg class="ico" viewBox="0 0 24 24"><use href="#i-overlay" /></svg>Overlay</span><small><b class="count scrub" style="--from:0;--n:7;--r:cover 24% cover 52%"></b> / 8</small></p>
+                  <div class="q-grid"><span class="q-tile scrub" style="--r:cover 24.0% cover 28.0%"><em>Overlay Core</em><svg class="ico" viewBox="0 0 24 24"><use href="#i-settings" /></svg></span><span class="q-tile scrub" style="--r:cover 27.5% cover 31.5%"><em>Key Viewer</em><svg class="ico" viewBox="0 0 24 24"><use href="#i-settings" /></svg></span><span class="q-tile scrub" style="--r:cover 31.0% cover 35.0%"><em>Progress Bar</em><svg class="ico" viewBox="0 0 24 24"><use href="#i-settings" /></svg></span><span class="q-tile scrub" style="--r:cover 34.5% cover 38.5%"><em>Combo</em><svg class="ico" viewBox="0 0 24 24"><use href="#i-settings" /></svg></span><span class="q-tile scrub" style="--r:cover 38.0% cover 42.0%"><em>Judgement</em><svg class="ico" viewBox="0 0 24 24"><use href="#i-settings" /></svg></span><span class="q-tile scrub" style="--r:cover 41.5% cover 45.5%"><em>Song Title</em><svg class="ico" viewBox="0 0 24 24"><use href="#i-settings" /></svg></span><span class="q-tile scrub" style="--r:cover 45.0% cover 49.0%"><em>Panels</em><svg class="ico" viewBox="0 0 24 24"><use href="#i-settings" /></svg></span><span class="q-tile off"><em>Calibration</em></span></div>
+                </div>
+                <div class="q-card">
+                  <p class="q-head"><span><svg class="ico" viewBox="0 0 24 24"><use href="#i-gameplay" /></svg>Gameplay</span><small>0 / 7</small></p>
+                  <div class="q-grid"><span class="q-tile off"><em>Key Limiter</em></span><span class="q-tile off"><em>Judgement Restriction</em></span><span class="q-tile off"><em>Death Limit</em></span><span class="q-tile off"><em>Countdown</em></span><span class="q-tile off"><em>Auto Deafen</em></span><span class="q-tile off"><em>Practice Difficulty</em></span></div>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Reorganize hub: the menu key dims the game, every overlay
-               becomes a draggable box, and Settings / Close sit mid-screen. -->
+          <!-- Reorganize hub: the menu key dims the game, every overlay becomes a box you
+               can drag, and Settings / Close sit mid-screen. -->
           <div class="pane" data-step="1">
-            <svg class="track" viewBox="0 0 480 300" style="opacity:.45">
-              <path class="lane-tiles" d="M96,168 L384,168" />
-              <circle class="planet fire" cx="240" cy="168" r="9" />
-              <circle class="planet ice" cx="270" cy="168" r="9" />
+            <svg class="track" viewBox="0 0 480 300" style="opacity:.5">
+              <path class="lane-tiles" d="M96,150 L384,150" />
+              <circle class="planet fire" cx="180" cy="150" r="9" />
+              <circle class="planet ice" cx="150" cy="150" r="9" />
             </svg>
-            <span class="edge-progress" style="--x:0;--y:0;--w:480"><i></i></span>
-            <span class="drag combo-box scrub" style="--x:190;--y:28;--w:100"><small>Combo</small>128</span>
-            <span class="drag keys-box scrub" style="--x:20;--y:232;--w:120"><i></i><i></i><i></i><i></i></span>
-            <span class="ui-btn" style="--x:172;--y:200;--w:64">Settings</span>
-            <span class="ui-btn" style="--x:244;--y:200;--w:64">Close</span>
+            <div class="q-box" style="--x:-2;--y:-2;--w:104;--h:53"><span class="q-tag">left</span><div class="q-text"><p>Progress | 41.27%</p><p>Best | 73.78%</p><p>X-Accuracy | 99.36%</p><p>Max X-Acc | 99.98%</p><p>FPS | 240</p></div></div>
+            <div class="q-box" style="--x:408;--y:-2;--w:74;--h:35"><span class="q-tag end">right</span><div class="q-text end"><p>TBPM | 255</p><p>CBPM | 340</p><p>KPS | 5.67</p></div></div>
+            <div class="q-box" style="--x:140;--y:2;--w:200;--h:9"><span class="q-tag">Progress Bar</span><i class="q-progress"><i></i></i></div>
+            <div class="q-box move-combo scrub" style="--x:160;--y:46;--w:160;--h:34"><span class="q-tag side">Combo</span><p class="q-combo"><b>42</b>Combo</p></div>
+            <div class="q-box" style="--x:196;--y:18;--w:88;--h:15"><span class="q-tag right">Song Title</span><p class="q-text mid">Artist - Title</p></div>
+            <div class="q-hub" style="--x:205;--y:104;--w:70"><svg class="q-logo" viewBox="0 0 1000 1000"><rect width="1000" height="1000" rx="220" fill="#e5484d" /><path d="M380 188 292 838 373 913 388 918 546 900 446 1000H220Q0 1000 0 780V568Z" fill="#c93b41" /><path d="M373 913 292 838 380 188 537 82Z" fill="#ffd3d1" /><path d="M708 331 546 900 388 918 552 86Z" fill="#fff" /></svg>QUARTZ<span class="on">Settings</span><span>Close</span></div>
+            <div class="q-box move-keys scrub" style="--x:10;--y:252;--w:133;--h:38"><span class="q-tag top">Key Viewer</span><div class="kv flat" style="--s:1.12;--x:1.5;--y:1.5">
+              <p><span class="k">Tab<b>720</b></span><span class="k">1<b>1376</b></span><span class="k">2<b>4092</b></span><span class="k">E<b>14939</b></span><span class="k">P<b>18098</b></span><span class="k">=<b>9422</b></span><span class="k">Back<b>1897</b></span><span class="k">\<b>776</b></span></p>
+              <p><span class="k">KPS<b>0</b></span><span class="k">Space<b>616</b></span><span class="k">RAlt<b>26</b></span><span class="k">Total<b>51962</b></span></p>
+            </div></div>
+            <div class="q-box" style="--x:192;--y:246;--w:96;--h:17"><span class="q-tag top">timing scale</span><p class="q-text mid">Timing Scale | 100%</p></div>
+            <div class="q-box" style="--x:188;--y:282;--w:104;--h:20"><span class="q-tag top">Judgement</span><p class="q-judge"><b style="color:#b45cff">0</b><b style="color:#ff3b3b">0</b><b style="color:#ff7038">0</b><b style="color:#a5ff4a">1</b><b style="color:#5cff4e">6</b><b style="color:#f4efff">32</b><b style="color:#5cff4e">0</b><b style="color:#a5ff4a">0</b><b style="color:#ff7038">0</b><b style="color:#ff3b3b">0</b><b style="color:#b45cff">0</b></p></div>
+            <div class="q-box" style="--x:388;--y:250;--w:94;--h:24"><span class="q-tag top end">attempts</span><div class="q-text end"><p>Attempt | 3</p><p>Total Attempts | 225</p></div></div>
           </div>
 
-          <!-- TUF browser: downloads fill in, one row at a time. -->
+          <!-- TUF browser in Grid View: a Download button fills, then turns into Load. -->
           <div class="pane" data-step="2">
-            <div class="menu" style="--x:36;--y:26;--w:408;--h:248">
-              <ul class="menu-side">
-                <li>Features</li>
-                <li>Overlay</li>
-                <li>Gameplay</li>
-                <li>Visuals</li>
-                <li>Tweaks</li>
-                <li class="on">TUF</li>
+            <div class="q-win" style="--x:22;--y:12;--w:436;--h:276">
+              <p class="q-top"><svg class="q-logo" viewBox="0 0 1000 1000"><rect width="1000" height="1000" rx="220" fill="#e5484d" /><path d="M380 188 292 838 373 913 388 918 546 900 446 1000H220Q0 1000 0 780V568Z" fill="#c93b41" /><path d="M373 913 292 838 380 188 537 82Z" fill="#ffd3d1" /><path d="M708 331 546 900 388 918 552 86Z" fill="#fff" /></svg>QUARTZ<svg class="ico" viewBox="0 0 24 24"><use href="#i-close" /></svg></p>
+              <ul class="q-side">
+                <li><svg class="ico" viewBox="0 0 24 24"><use href="#i-home" /></svg>Home</li>
+                <li><svg class="ico" viewBox="0 0 24 24"><use href="#i-features" /></svg>Features</li>
+                <li><svg class="ico" viewBox="0 0 24 24"><use href="#i-overlay" /></svg>Overlay</li>
+                <li><svg class="ico" viewBox="0 0 24 24"><use href="#i-gameplay" /></svg>Gameplay</li>
+                <li><svg class="ico" viewBox="0 0 24 24"><use href="#i-visuals" /></svg>Visuals</li>
+                <li><svg class="ico" viewBox="0 0 24 24"><use href="#i-tweaks" /></svg>Tweaks</li>
+                <li><svg class="ico" viewBox="0 0 24 24"><use href="#i-editor" /></svg>Editor</li>
+                <li class="on"><svg class="ico" viewBox="0 0 24 24"><use href="#i-tuf" /></svg>TUF</li>
+                <li><svg class="ico" viewBox="0 0 24 24"><use href="#i-search" /></svg>Search</li>
+                <li><svg class="ico" viewBox="0 0 24 24"><use href="#i-profiles" /></svg>Profiles</li>
+                <li><svg class="ico" viewBox="0 0 24 24"><use href="#i-import" /></svg>Import</li>
+                <li><svg class="ico" viewBox="0 0 24 24"><use href="#i-settings" /></svg>Settings</li>
+                <li><svg class="ico" viewBox="0 0 24 24"><use href="#i-credits" /></svg>Credits</li>
+                <li class="q-power">v3.0.2<svg class="ico" viewBox="0 0 24 24"><use href="#i-power" /></svg></li>
               </ul>
-              <div class="menu-body">
-                <p class="menu-title">TUF</p>
-                <p class="level-row"><span class="diff" style="--d:#1fa5f2"><small>P</small>4</span><span class="lines"><i></i><i
-                      class="short"></i></span><span class="meter"><i class="fill scrub"
-                      style="--r:cover 26% cover 40%"></i></span></p>
-                <p class="level-row"><span class="diff" style="--d:#6b4c8c"><small>U</small>8</span><span class="lines"><i></i><i
-                      class="short"></i></span><span class="meter"><i class="fill scrub"
-                      style="--r:cover 36% cover 52%"></i></span></p>
-                <p class="level-row"><span class="diff" style="--d:#44d433"><small>P</small>19</span><span class="lines"><i></i><i
-                      class="short"></i></span><span class="meter"><i class="fill scrub"
-                      style="--r:cover 46% cover 64%"></i></span></p>
-                <p class="level-row"><span class="diff" style="--d:#dc4450"><small>G</small>12</span><span class="lines"><i></i><i
-                      class="short"></i></span><span class="meter"><i class="fill scrub"
-                      style="--r:cover 56% cover 70%"></i></span></p>
+              <div class="q-body">
+                <p class="q-tabs"><span class="on">Levels</span><span>Packs</span><span>Settings</span></p>
+                <p class="q-title">Levels<small>Browse community levels, download them, then load them in the editor.</small></p>
+                <p class="q-chips"><b>Recent</b><b class="on">Difficulty</b><b>Clears</b><b>Likes</b><b>▾</b><b class="on last">Grid View</b></p>
+                <p class="q-find">Search levels…</p>
+                <div class="q-levels">
+                  <div class="q-level" style="--d:#1fa5f2">
+                    <p><small>#2145</small><b>P4</b></p>
+                    <strong>Für Elise</strong>
+                    <p>Beethoven</p>
+                    <p>✓ 1,204 &nbsp; ♥ 86</p>
+                    <span class="q-get"><i class="scrub fill" style="--r:cover 22% cover 36%"></i><em class="scrub gone" style="--r:cover 35% cover 37%">Download</em><em class="scrub come" style="--r:cover 35% cover 37%">Load</em></span>
+                  </div>
+                  <div class="q-level" style="--d:#6b4c8c">
+                    <p><small>#3310</small><b>U8</b></p>
+                    <strong>Flight of the Bumblebee</strong>
+                    <p>Rimsky-Korsakov</p>
+                    <p>✓ 37 &nbsp; ♥ 52</p>
+                    <span class="q-get"><i class="scrub fill" style="--r:cover 34% cover 48%"></i><em class="scrub gone" style="--r:cover 47% cover 49%">Download</em><em class="scrub come" style="--r:cover 47% cover 49%">Load</em></span>
+                  </div>
+                  <div class="q-level" style="--d:#44d433">
+                    <p><small>#1877</small><b>P19</b></p>
+                    <strong>Canon in D</strong>
+                    <p>Pachelbel</p>
+                    <p>✓ 412 &nbsp; ♥ 140</p>
+                    <span class="q-get"><i class="scrub fill" style="--r:cover 46% cover 60%"></i><em class="scrub gone" style="--r:cover 59% cover 61%">Download</em><em class="scrub come" style="--r:cover 59% cover 61%">Load</em></span>
+                  </div>
+                  <div class="q-level" style="--d:#dc4450">
+                    <p><small>#2962</small><b>G12</b></p>
+                    <strong>Winter</strong>
+                    <p>Vivaldi</p>
+                    <p>✓ 158 &nbsp; ♥ 73</p>
+                    <span class="q-get"><i class="scrub fill" style="--r:cover 58% cover 72%"></i><em class="scrub gone" style="--r:cover 71% cover 73%">Download</em><em class="scrub come" style="--r:cover 71% cover 73%">Load</em></span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -248,10 +310,27 @@
   </main>
 
   <footer class="foot">
-    <p><a href="https://github.com/PrismMods">github.com/PrismMods</a></p>
-    <p data-i18n="FOOTER_NOTE">Unofficial community mods. Not affiliated with 7th Beat Games.</p>
-    <p data-i18n="FOOTER_SAFETY">Mods and mod loaders can crash the game. After a game update, uninstall your mod loader. Install it again once your mods support the new version.</p>
-    <p data-i18n="FOOTER_AI">Major AI use: AI tools wrote much of the code, text and graphics of these projects and this site. People direct, review and test the work.</p>
+    <section>
+      <h2>PrismMods</h2>
+      <p data-i18n="FOOTER_NOTE">Unofficial community mods and mod manager. Not affiliated with 7th Beat Games.</p>
+      <p><a href="https://github.com/PrismMods">GitHub</a></p>
+    </section>
+    <section>
+      <h2>Celestine Client</h2>
+      <p data-i18n="CELESTINE_BLURB">Installs a mod loader and your mods, on macOS and Linux.</p>
+      <p>
+        <a href="https://github.com/sbrothers7/CelestineClient/releases/latest" data-i18n="BTN_DOWNLOAD">Download</a>
+        <a href="https://github.com/sbrothers7/CelestineClient" data-i18n="BTN_SOURCE">Source</a>
+      </p>
+    </section>
+    <section>
+      <h2 data-i18n="FOOTER_SAFETY_TITLE">Crashes</h2>
+      <p data-i18n="FOOTER_SAFETY">Mods and mod loaders can crash the game. If you run into problems, try playing without mods, reinstall your mod loader, or contact the mod's developers.</p>
+    </section>
+    <section>
+      <h2 data-i18n="FOOTER_AI_TITLE">Major AI use</h2>
+      <p data-i18n="FOOTER_AI">AI tools wrote much of the code, text and graphics of these projects and this site. People direct, review and test the work.</p>
+    </section>
   </footer>
 
   <script src="../site.js"></script>
