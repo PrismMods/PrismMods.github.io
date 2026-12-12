@@ -1,6 +1,6 @@
 # Install
 
-Sapphire is a UnityModManager mod. It also runs under MelonLoader with the UMMCompat plugin.
+Sapphire is a UnityModManager mod. It also runs under MelonLoader with the UMMBridge plugin.
 
 [Download Sapphire](https://github.com/PrismMods/Sapphire/releases){ .md-button .md-button--primary }
 
@@ -8,19 +8,30 @@ Every build is a pre-release while Sapphire is in alpha. Take the newest `Sapphi
 
 On macOS and Linux, [Celestine Client](https://prismmods.github.io/celestine/) can set up a mod loader for you.
 
+## Find your game folder
+
+In Steam, right-click **A Dance of Fire and Ice** in your Library and choose **Manage → Browse local files**. The window that opens is the game folder. Mods go inside it.
+
 ## UnityModManager
 
 1. Set up UnityModManager for A Dance of Fire and Ice.
 2. Download the newest `Sapphire-<version>.zip`.
-3. In the UnityModManager installer, use **Install mod** and pick the zip. Or extract the `Sapphire` folder into `…/A Dance of Fire and Ice/Mods/` yourself.
+3. In the UnityModManager installer, use **Install mod** and pick the zip. Or open the zip and drag the `Sapphire` folder into the `Mods` folder in your game folder.
 4. Start the game and check that **Sapphire** is on in the UnityModManager menu.
 5. Open the level editor. The power button in the top-right corner turns Sapphire on and off.
 
 ## MelonLoader
 
-1. Install the UMMCompat plugin.
-2. Extract the zip so that the `Sapphire` folder is in `…/A Dance of Fire and Ice/UMMMods/`.
+1. Get the [UMMBridge](https://github.com/modlist-org/UMMBridge/releases/latest) plugin. Celestine Client installs it together with MelonLoader on macOS and Linux. On Windows, follow [Installing UMMBridge on Windows](#installing-ummbridge-on-windows).
+2. Open the zip and drag the `Sapphire` folder into the `UMMMods` folder in your game folder. If there is no `UMMMods` folder, make one.
 3. Start the game and open the level editor.
+
+### Installing UMMBridge on Windows
+
+1. Close the game and [open your game folder](#find-your-game-folder). If its `Plugins` folder has `UMMCompat.dll`, delete that file. UMMBridge replaces it, and the two together crash the game.
+2. Download [`UMMBridge.zip`](https://github.com/modlist-org/UMMBridge/releases/latest/download/UMMBridge.zip). In your Downloads folder, right-click it and choose **Extract All**.
+3. You get two folders, `Plugins` and `__gamename___Data`. Rename `__gamename___Data` to `A Dance of Fire and Ice_Data`.
+4. Drag both folders into the game folder. Windows merges them with the ones that are there.
 
 !!! warning "macOS"
     When you copy a folder over another one, macOS **replaces** the whole folder instead of merging it. Copy the files inside it instead.
