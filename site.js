@@ -33,6 +33,8 @@ const STRINGS = {
     FOOTER_AI: 'AI tools wrote much of the code, text and graphics of these projects and this site. People direct, review and test the work.',
     THEME_TO_DARK: 'Switch to dark theme',
     THEME_TO_LIGHT: 'Switch to light theme',
+    TO_TOP: 'Go to top',
+    TO_BOTTOM: 'Go to bottom',
     PAGER_LABEL: 'Mods',
     CAT_GAMEPLAY: 'Gameplay',
     CAT_GAMEPLAY_LITE: 'Gameplay, lite',
@@ -243,7 +245,6 @@ const STRINGS = {
     CELESTINE_F_CLI: 'Command line',
     CELESTINE_F_CLI_LINE: 'All main features are also available through the cmm command',
     CELESTINE_C_TITLE: 'Mod loader comparison',
-    CELESTINE_C_LEAD: 'Celestine Client can install the first three.',
     CELESTINE_C_R1: 'Available to download',
     CELESTINE_C_R2: 'Works with other Unity games',
     CELESTINE_C_R3: 'Loads UMM mods',
@@ -254,8 +255,10 @@ const STRINGS = {
     CELESTINE_C_R8: 'Reload mods without restarting',
     CELESTINE_C_R9: 'Shows mod updates in game',
     CELESTINE_C_R10: 'Install mods in game',
-    CELESTINE_C_R11: 'Turns off a mod that crashed at startup',
-    CELESTINE_C_R12: 'Native on Apple Silicon',
+    CELESTINE_C_R11: 'Error tracing and recommended actions',
+    CELESTINE_C_R12: 'Restart the game from the menu',
+    CELESTINE_C_R13: 'Workshop levels without Steam',
+    CELESTINE_C_R14: 'Native on Apple Silicon',
     CELESTINE_C_SOON: 'Soon',
     CELESTINE_C_PLUGIN: 'Plugin',
     CELESTINE_C_NEXT: 'Next version',
@@ -276,6 +279,8 @@ const STRINGS = {
     FOOTER_AI: '이 프로젝트들과 사이트의 코드, 문구, 그래픽 상당 부분을 AI 도구로 작성했습니다. 방향 결정, 검토, 테스트는 사람이 합니다.',
     THEME_TO_DARK: '다크 테마로 전환',
     THEME_TO_LIGHT: '라이트 테마로 전환',
+    TO_TOP: '맨 위로',
+    TO_BOTTOM: '맨 아래로',
     PAGER_LABEL: '모드',
     CAT_GAMEPLAY: '게임플레이',
     CAT_GAMEPLAY_LITE: '게임플레이, 라이트',
@@ -464,7 +469,7 @@ const STRINGS = {
     CELESTINE_L1_N1: '진행 상황',
     CELESTINE_L1_N1_LINE: '불러오는 모드 확인. Tab 키로 자세히 보기',
     CELESTINE_L2_TITLE: '게임 내 메뉴',
-    CELESTINE_L2_N1: '모든 모드',
+    CELESTINE_L2_N1: '모드 목록',
     CELESTINE_L2_N1_LINE: 'UnityModManager와 MelonLoader 모드와 설정',
     CELESTINE_L2_N2: '상태',
     CELESTINE_L2_N2_LINE: '초록: 로드됨, 고리: 꺼짐, 파랑: 업데이트 있음',
@@ -486,7 +491,6 @@ const STRINGS = {
     CELESTINE_F_CLI: '커맨드 라인',
     CELESTINE_F_CLI_LINE: 'cmm 명령어로도 주요 기능 사용 가능',
     CELESTINE_C_TITLE: '모드 로더 비교',
-    CELESTINE_C_LEAD: 'Celestine Client로 앞의 세 로더를 설치할 수 있습니다.',
     CELESTINE_C_R1: '다운로드 가능',
     CELESTINE_C_R2: '다른 Unity 게임 지원',
     CELESTINE_C_R3: 'UMM 모드 로드',
@@ -497,8 +501,10 @@ const STRINGS = {
     CELESTINE_C_R8: '재시작 없이 모드 다시 불러오기',
     CELESTINE_C_R9: '게임에서 모드 업데이트 표시',
     CELESTINE_C_R10: '게임에서 모드 설치',
-    CELESTINE_C_R11: '시작 중 충돌한 모드 끄기',
-    CELESTINE_C_R12: 'Apple Silicon 네이티브',
+    CELESTINE_C_R11: '오류 추적 및 권장 조치',
+    CELESTINE_C_R12: '메뉴에서 게임 재시작',
+    CELESTINE_C_R13: 'Steam 없이 창작마당 레벨 사용',
+    CELESTINE_C_R14: 'Apple Silicon 네이티브',
     CELESTINE_C_SOON: '예정',
     CELESTINE_C_PLUGIN: '플러그인',
     CELESTINE_C_NEXT: '다음 버전',
@@ -508,6 +514,28 @@ const STRINGS = {
     CELESTINE_GET_NOTE: 'macOS 13 이상, 64비트 Linux용입니다. 지금까지 Mac에서만 테스트했습니다. 지금 받을 수 있는 파일은 Installer라는 이름의 이전 버전이라, 여기 나온 기능 일부가 없습니다.',
   },
 };
+
+// Buttons to the top and bottom of the page, each gone where it has nowhere to go.
+const jump = document.createElement('div');
+jump.className = 'jump';
+jump.innerHTML = [['TO_TOP', 'M4 10l4-4 4 4'], ['TO_BOTTOM', 'M4 6l4 4 4-4']].map(([key, d]) =>
+  `<button type="button" data-i18n-label="${key}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg></button>`).join('');
+document.body?.append(jump);
+const [toTop, toBottom] = jump.children ?? [];
+if (toTop) {
+  const end = () => root.scrollHeight - innerHeight;
+  const go = (top) => scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  const show = () => {
+    toTop.classList.toggle('off', scrollY < innerHeight / 2);
+    toBottom.classList.toggle('off', scrollY > end() - innerHeight / 2);
+  };
+  toTop.onclick = () => go(0);
+  toBottom.onclick = () => go(end());
+  addEventListener('scroll', show, { passive: true });
+  addEventListener('resize', show);
+  addEventListener('load', show);
+  show();
+}
 
 const langBtn = document.getElementById('lang-toggle');
 let lang = STRINGS[root.lang] ? root.lang : 'en-US';
@@ -620,11 +648,12 @@ for (const scene of document.querySelectorAll('.scene, .tour')) {
 }
 
 // Tours: a trackpad flick would coast past several steps, so wheel scrolling
-// holds at each step until the flick has died down. A new push lets go.
+// down holds at each step until the flick has died down. A new push lets go, and
+// scrolling up is never held.
 const stops = [...document.querySelectorAll('.tour-steps .step')];
 if (stops.length) {
   const root = document.documentElement;
-  let y = scrollY, wheelAt = -1e4, push = 0, held = 0;
+  let y = scrollY, wheelAt = -1e4, push = 0, held = 0, last = null;
   const release = () => { held = 0; root.style.overflow = ''; };
   const wait = () => {
     if (!held) return;
@@ -634,17 +663,19 @@ if (stops.length) {
   };
   addEventListener('wheel', (e) => {
     const d = Math.abs(e.deltaY), now = performance.now();
-    if (held && now - held > 600 && d > 30 && d > push * 1.5) release();
+    if (held && (e.deltaY < 0 || (now - held > 600 && d > 30 && d > push * 1.5))) release();
     push = d;
     wheelAt = now;
   }, { passive: true });
   addEventListener('scroll', () => {
     const from = y;
     y = scrollY;
-    if (held || performance.now() - wheelAt > 200) return;
+    if (last !== null && Math.abs(y - last) > innerHeight / 2) last = null;
+    if (held || y <= from || performance.now() - wheelAt > 200) return;
     for (const stop of stops) {
       const at = Math.round(stop.getBoundingClientRect().top + y - (parseFloat(getComputedStyle(stop).scrollMarginTop) || 0));
-      if (!((from < at && y >= at) || (from > at && y <= at))) continue;
+      if (from >= at || y < at || (last !== null && Math.abs(at - last) < 2)) continue;
+      last = at;
       held = performance.now();
       y = at;
       scrollTo({ top: at, behavior: 'instant' });

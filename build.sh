@@ -16,4 +16,8 @@ rsync -a --exclude='.*' --exclude='/docs/' --exclude='/pages/' \
 for mod in sapphire topaz; do
   (cd "docs/$mod" && "$z" build -s)
   mv "docs/$mod/site" "pages/$mod/docs"
+  # A way back to the site's homepage, in every docs page's header. The theme has no slot for one.
+  find "pages/$mod/docs" -name '*.html' -exec perl -0pi -e \
+    's|(?=<form class="md-header__option" data-md-component="palette">)|<a class="prism-home" href="/" title="PrismMods homepage"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5M4 6.5V13h8V6.5"/></svg>Home</a>|' {} +
+  [ -z "$(find "pages/$mod/docs" -name '*.html' -exec grep -L prism-home {} +)" ] || { echo "a $mod docs page has no Home button: the theme's header changed" >&2; exit 1; }
 done
