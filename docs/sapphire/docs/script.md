@@ -1,16 +1,18 @@
 # Script
 
-Runtime logic that plays in the unmodded game. **Script** on the Level settings rail opens a code editor with line numbers, colouring, and errors as you type. **Compile** turns the script into ordinary events.
+A script adds logic to a level: react to keys, count hits, and run events when a condition is true. It compiles into ordinary events, so the level plays without the mod.
 
-## How it works
+Open the editor with **Script** in the [level settings](level-settings.md). It marks errors while you type.
 
-The game's only runtime memory is `SetInputEvent`'s key → events table, which a fired `SetInputEvent` rewrites. The compiler builds a state machine on it: one tagged event group per state and key, on a host tile.
+- **Compile** writes the events into the level and replaces the ones from last time.
+- **Remove** deletes the compiled events and turns the templates back on.
+- **Help** shows the language reference.
 
 ## Example
 
 ```
 flag lights                    # off / on
-counter hits 0..3 wrap         # clamps at the ends unless wrap
+counter hits 0..3 wrap         # stops at the ends without wrap
 on key Up nohit:               # Up Down Left Right Action1 Action2 Confirm Any · release · nohit
     toggle lights
     hits += 1
@@ -18,22 +20,34 @@ on key Up nohit:               # Up Down Left Right Action1 Action2 Confirm Any 
         run flash              # copies every event tagged "flash"
 when lights:                   # runs each time the condition becomes true
     run grey
-on miss at 40:                 # hit judgments fire per tile; they can only run
+on miss at 40:                 # hit judgements work per tile and can only run
     run shake
 ```
 
 ## Language
 
-- **State** — `flag` for on/off, `counter name lo..hi` (add `wrap` to wrap instead of clamping at the ends), and `state mode = calm, wild` for named states.
-- **Conditions** — `== != < > <= >=`, with `and`, `or` and `not`.
-- **Keys** — `on key` takes `Up`, `Down`, `Left`, `Right`, `Action1`, `Action2`, `Confirm` or `Any`, with `release` and `nohit` as modifiers. A key press also counts as a hit unless you add `nohit`.
-- **Other triggers** — `when …` runs each time its condition becomes true. Hit judgements such as `on miss at 40` fire per tile, and can only `run`.
-- **Templates** — events used by `run` are templates. Tag them, and **Compile** places active copies on the host tile (`host N`, default 0) and switches the originals off.
+| Part | Syntax |
+|------|--------|
+| On/off value | `flag name` |
+| Number | `counter name lo..hi`. Add `wrap` to go back to the start at the end. |
+| Named states | `state mode = calm, wild` |
+| Conditions | `== != < > <= >=` with `and`, `or`, `not` |
+| Key press | `on key Up:`. Keys are `Up`, `Down`, `Left`, `Right`, `Action1`, `Action2`, `Confirm` and `Any`. Add `release` to react when the key is let go. |
+| Condition | `when …:` runs each time the condition becomes true |
+| Hit judgement | `on miss at 40:` works on one tile and can only use `run` |
+
+A key press also counts as a hit. Add `nohit` to stop that.
+
+## Templates
+
+`run flash` plays the events that have the tag `flash`. Those events are templates: **Compile** puts working copies on the host tile and turns the originals off. The host is tile 0. Write `host N` to use another one.
+
+## How it works
+
+The game can change which events a key runs while the level plays. The compiler uses this as memory: it makes one group of events for each state and key.
 
 ## Limits
 
-- Path and timing events (SetSpeed, Twirl, Pause, …) can't be triggered and are skipped.
-- All variables together may reach at most **256** combinations.
+- Events that change the path or timing, such as SetSpeed, Twirl and Pause, can't be used with `run`. They are skipped.
+- All variables together can have at most **256** combinations.
 - Test from the start of the level.
-
-**Remove** deletes the compiled events and switches the templates back on.

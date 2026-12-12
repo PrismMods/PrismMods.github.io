@@ -2,31 +2,35 @@
 
 ## Arithmetic
 
-Every numeric field in Sapphire accepts **arithmetic**, the way the vanilla inspector does: type `180*2`, `100/3`, `(1+2)*45` or `360/8` and the field evaluates on commit. It also supports `^`, `%` and the constants `pi`, `tau` and `e`.
+You can type a calculation in any number field: `180*2`, `100/3`, `(1+2)*45`. It is worked out when you leave the field. `^`, `%`, `pi`, `tau` and `e` also work.
 
-Unlike vanilla, division isn't integer division — `10/4` is `2.5`, not `2`. Text fields, such as tags and image paths, are never evaluated.
+Division keeps the decimals, unlike in the game's own fields: `10/4` is `2.5`.
 
-Fields also take [level variables](variables.md): `$beat*2`.
+Fields also accept [level variables](variables.md), such as `$beat*2`. Text fields, such as image paths, are never calculated.
 
 ## Moving between fields
 
-**Tab** / **Shift+Tab** commits the field and moves to the next or previous one in the same window. While a field has the keyboard, digits and Enter never reach palette or toolbar shortcuts.
+`Tab` goes to the next field in the window and `Shift+Tab` to the previous one. Both save the value.
 
-## Scrubbing
+## Dragging a label
 
-**Drag a number's label to scrub it** — in the event, level and decoration inspectors and the palettes' number rows.
+Drag the label of a number left or right to change the value. This works in the event, level and decoration settings and in the tool windows.
 
-- Hold **Shift** for fine steps, **Ctrl/Cmd** for coarse ones.
-- The cursor wraps at the window edge, so a drag never runs out of room.
-- The value commits once on release, as one undo step.
-- **Middle-click** an inspector label to restore the game's default.
+- Hold `Shift` for small steps, or `Ctrl`/`Cmd` for large ones.
+- The cursor wraps around at the edge of the window, so you can keep dragging.
+- One drag is one undo step.
+- Middle-click a label in the event, level or decoration settings to go back to the game's default.
 
-Fields driven by a formula don't scrub.
+Fields with a formula can't be dragged.
 
-## Undo from a field
+## Undo
 
-The game refuses every editor hotkey while a text field has focus, which used to silently swallow undo after any edit made in a Sapphire panel. `Ctrl+Z` and `Ctrl+Shift+Z` now drop the caret and reach the editor's own undo stack.
+`Ctrl+Z` and `Ctrl+Shift+Z` also work while you are typing in a Sapphire field. They leave the field and undo or redo in the editor.
+
+## Tag suggestions
+
+Tag fields, the bulk edit filter and the decoration search suggest tags as you type. `Tab` takes the first one, and `Tab` again goes to the next.
 
 ## Search
 
-Search boxes rank their results — the event picker, the filter browser, settings search and the manual's index. Letters in order are enough (`mvcam` finds *Move Camera*), and exact and prefix matches come first.
+Search fields sort the best matches first. You don't have to type the whole name, only letters in the right order: `mvcam` finds *Move Camera*. This works for events, filters, settings and the manual.

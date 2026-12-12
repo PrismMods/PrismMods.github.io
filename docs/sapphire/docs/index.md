@@ -1,50 +1,56 @@
 # Sapphire
 
-Sapphire is an editor suite for **A Dance of Fire and Ice**. It adds a toolbar, an event timeline with camera keyframes, keyboard charting, audio analysis and other tools to the game's level editor.
+Sapphire is a mod for the level editor of **A Dance of Fire and Ice**. It adds a toolbar, an event timeline, camera keyframes, charting from the keyboard, audio analysis and second tracks.
 
 [Install Sapphire](install.md){ .md-button .md-button--primary }
 [First steps](first-steps.md){ .md-button }
 
 !!! note "Alpha"
-    Sapphire is in alpha. These pages are updated as features change.
+    Sapphire is in alpha. These pages describe version 1.0.0-a11.
 
 ## Compatibility
 
-Sapphire writes ordinary level data. Level variables are saved as plain numbers, scripts compile into regular events, and multitracks are stored in an editor comment, so levels made with Sapphire play in the unmodded game.
+One download works on game versions 2.9.8, 3.3.x and 3.4. If a game version lacks something a feature needs, only that feature turns off.
 
-## What's in it
+Levels made with Sapphire play in the game without the mod. Level variables are saved as plain numbers, scripts become ordinary events, and multitracks, folders and tempo maps are kept in editor comments.
+
+## Pages
 
 ### Charting
 
-| Feature | What it does |
-|---------|--------------|
-| [Toolbar](toolbar.md) | An Adobe-style toolbar in place of the event palette: circular paths, free angles, pseudos, zips, VFX preview and more. |
-| [Quick chart and angle pad](quick-chart.md) | Chart from the keyboard, and type whole runs of tiles as relative angles with math, twirls and repeats. |
-| [Hz tool](hz-tool.md) | Chart by frequency: pick a pitch and get the angle, the BPM and the SetSpeed it needs. |
-| [Shape library](shape-library.md) | A dockable palette of reusable shapes with live previews. |
+| Page | What it covers |
+|------|----------------|
+| [Toolbar](toolbar.md) | Circular paths, free angles, pseudos, zips, magic shapes, track and decoration tools, camera path. |
+| [Quick chart and angle pad](quick-chart.md) | One key per common event, and whole runs of tiles typed as angles. |
+| [Hz tool](hz-tool.md) | Charting by frequency: pick a pitch and get the angle, BPM and SetSpeed. |
+| [Shape library](shape-library.md) | Built-in shapes and your own, with previews. |
+| [Tile menu and picks](tiles.md) | Right-click actions, picking separate tiles, hidden midspins, beat drops. |
+| [Multitrack](multitrack.md) | A second track with its own planets and BPM. |
 
 ### Timeline and audio
 
-| Feature | What it does |
-|---------|--------------|
-| [Event timeline](timeline.md) | Events on a song-time axis, a camera keyframe workspace with eases, bezier curves and a graph editor, and the song's waveform. |
-| [Audio window](audio.md) | Tempo curve, offset suggestions, a metronome on your level's grid, and a reading of every speed change in the chart. |
+| Page | What it covers |
+|------|----------------|
+| [Event timeline](timeline.md) | Events on a time axis, camera keyframes, the graph editor, the song's waveform. |
+| [Audio window](audio.md) | Tempo, offset, metronome, chart helper, tempo map, chart analysis. |
 
 ### Level editing
 
-| Feature | What it does |
-|---------|--------------|
-| [Level settings and sidebars](level-settings.md) | A native level-settings panel, dockable sidebars, and a colour wheel for every colour value. |
-| [Events](events.md) | Event tree selection, copy and paste, and the event tray. |
-| [Decorations](decorations.md) | A decoration browser, and full editing for particle and object decorations. |
-| [Level variables](variables.md) | Named values you can use in any number field. |
-| [Script](script.md) | Runtime logic that compiles into ordinary events. |
-| [Number fields](fields.md) | Arithmetic in every field, label scrubbing, and ranked search. |
+| Page | What it covers |
+|------|----------------|
+| [Level settings and sidebars](level-settings.md) | The level settings panel, sidebar tabs, the colour wheel. |
+| [Events](events.md) | The event palette and event panel, folders, bulk edit, copy and paste, the Inspector window. |
+| [VFX and filters](vfx.md) | Ready-made effects and the filter manager. |
+| [Decorations](decorations.md) | The decoration browser, folders, and the decoration inspector. |
+| [Level variables](variables.md) | Named values for any number field. |
+| [Script](script.md) | Key and condition logic that compiles into ordinary events. |
+| [Number fields](fields.md) | Arithmetic, label dragging, tag suggestions and search. |
 
 ### Interface
 
-| Feature | What it does |
-|---------|--------------|
-| [Skin and panels](interface.md) | The dark reskin, floating windows, panel layout memory and on-screen key hints. |
-| [Edit and Play mode](playback.md) | A clean charting screen and a playtest mirror, one chip apart. |
-| [Experimental tools](experimental.md) | Patterns, retiming and multitracks, off by default. |
+| Page | What it covers |
+|------|----------------|
+| [Skin and panels](interface.md) | Windows, settings, backups, undo and key hints. |
+| [Edit and Play mode](playback.md) | The two editor modes, hitsounds, pitch and the angle readout. |
+| [Keybindings](keybindings.md) | Default keys. |
+| [Experimental tools](experimental.md) | Patterns, retiming and track segments. Off by default. |

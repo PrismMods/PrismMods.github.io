@@ -1,31 +1,48 @@
 # Event timeline
 
-The bottom-docked **event timeline** puts events on a song-time axis, with a playhead, scrubbing, zoom, transport controls and a mode cluster.
+The timeline is docked at the bottom of the editor. It shows the level's events at their time in the song.
 
-## Transport and modes
+- Click a marker to select its tile. Click or drag on an empty part to move the playhead.
+- Zoom with the `−` / `+` buttons or the `-` and `=` keys.
+- Drag the top edge to make the lanes taller. The audio track has its own edge to drag.
 
-Play and scrub from the transport, and pick a mode from the dropdown: **Normal**, **Cam**, **Deco** or **Filter**.
+The game's round play and rewind buttons are hidden while Sapphire is on. The timeline has a play button, and `Space` still works.
 
-- **Deco** and **Filter** modes show a lane per decoration tag or per active filter, for quick navigation.
+In quick chart mode the timeline slides off the screen. The tabs and the play controls stay.
 
-## Camera keyframes (Cam)
+## Tabs
 
-Cam mode is a proper workspace for `MoveCamera`.
+The tabs at the bottom left, beside the pitch bar, change what the timeline shows.
 
-- **Property lanes** — Position, Rotation and Zoom, with tween bars drawn from each event's start and duration in beats.
-- **Ease picker** — right-click a keyframe for a grid of eases with live-plotted curves.
-- **Custom bezier** — two draggable control points, decomposed into Linear segments when applied.
-- **Graph editor** — an After Effects-style value-over-time graph with tabs for X, Y, Rotation and Zoom. Select diamonds, drag their values, retime them, or right-click for eases. The X axis is in musical beats, with its own zoom and pan.
-- **Editing** — drag a keyframe to retime it, edit it in the inline inspector row, link X and Y, and split on retime.
+| Tab | Shows |
+|-----|-------|
+| **EVENTS** | All events, one lane per category |
+| **CAM** | Camera keyframes |
+| **DECO** | Decoration events, one lane per tag |
+| **FILTER** | Filter events, one lane per filter, with the [filter manager](vfx.md#filters) |
+
+## Chips
+
+The chips above the right end of the timeline switch settings you change often: [Edit or Play mode](playback.md), hitsounds, difficulty, **NO FAIL** and **AUTO** (autoplay).
+
+## Camera keyframes
+
+The **CAM** tab shows MoveCamera events in three lanes: **Position**, **Rotation** and **Zoom**. A bar shows how long each move lasts.
+
+- Click a keyframe to select it. A row of fields for its beats, position, rotation and zoom appears.
+- Drag its diamond to move it to another tile.
+- Right-click an empty part of a lane to add a keyframe there.
+- Right-click a keyframe to choose an ease from a grid of curves. This works in the **DECO** and **FILTER** tabs too.
+- **Custom** in that grid opens an editor where you drag two control points. **Apply** turns the curve into short Linear moves. **Segments** sets how many.
+
+### Graph view
+
+**Graph** opens a graph of the values over time, with tabs for **Position**, **X**, **Y**, **Rotation** and **Zoom**. Drag a diamond to change its value or its time, and right-click it to choose an ease. **X·Y** keeps X and Y together when you move a keyframe.
 
 ## The song's waveform
 
-The timeline gives the song its own **AUDIO** track along the foot of the strip, on the same time axis as the event lanes. It's built once per song and panned by UV, so zooming and scrubbing cost nothing. The level offset shifts it, so it lines up with what you actually hear.
+The **AUDIO** track at the foot of the timeline shows the song's waveform, lined up with the events and the level offset.
 
-The **♪ AUDIO** button in the strip's right-hand column toggles the track (the **Features** tab in `Ctrl+E` holds the same switch). It dims while the song is still being read, and the track takes no height at all when the song can't be read.
+**♪ AUDIO** shows or hides it. If the song isn't loaded yet, clicking it loads the song. The button lights up while the track is shown or loading. **Song waveform** in `Ctrl+E` is the same switch.
 
-For analysis — tempo, offset, a metronome — open the [Audio window](audio.md).
-
-## Heights
-
-Drag the strip's top edge to scale the event lanes (up to 400 units), and drag the audio track's own top edge to size just that track. They're separate grips because they hold different kinds of content, and one control for both would mean neither could be set.
+To find the tempo or the offset, open the [Audio window](audio.md).

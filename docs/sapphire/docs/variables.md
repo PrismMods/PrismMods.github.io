@@ -1,25 +1,25 @@
 # Level variables
 
-**Variables** on the Level settings rail opens the level's table of named values:
+Level variables are named values you can use in number fields. Open the table with **Variables** in the [level settings](level-settings.md).
 
 ```
 bpm = 180
 beat = 60/$bpm
 ```
 
-A variable can use the ones above it.
+**+ Variable** adds a row. Names use letters, digits and `_`. A variable can use the ones above it.
 
 ## Using them
 
-Type a formula such as `$beat*2` into **any** number field — event properties, X/Y components, level settings. The field keeps the formula (tinted; hover it to see the current value) while the event stores the result.
+Type a formula such as `$beat*2` in **any** number field: event settings, X and Y, or level settings. The field keeps the formula and is tinted. Hover it to see the value. The event itself stores the result.
 
-- **Editing a variable** re-evaluates every formula in the level as one undo step.
-- **Renaming a variable** rewrites the formulas that use it.
-- Fields driven by a formula don't [scrub](fields.md#scrubbing).
+- When you change a variable, every formula in the level is worked out again, as one undo step.
+- When you rename a variable, the formulas that use it are updated.
+- You can't [drag the label](fields.md#dragging-a-label) of a field that has a formula.
 
 ## Saving
 
-The saved `.adofai` holds plain numbers, so the level plays in the unmodded game. The formulas ride along in a `sapphire` section the game ignores.
+The level file holds plain numbers, so the level plays without the mod. The formulas are saved in a separate `sapphire` section that the game ignores.
 
 !!! warning
-    Re-saving the level in the unmodded editor keeps the numbers but drops the formulas.
+    If you save the level in the editor without Sapphire, the numbers stay but the formulas are lost.

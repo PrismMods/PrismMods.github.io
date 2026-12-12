@@ -1,32 +1,37 @@
 # Shape library
 
-A dockable, resizable palette of reusable **shapes**. Each shape is a base angle subdivided into key-count variants, inserted as a repeating pseudo.
+The shape library holds runs of tiles you can place again and again. Open it from the toolbar. It can float or sit in a sidebar, and you can resize it from any edge.
 
-## Categories
+## Placing a shape
 
-A collapsible rail holds **Built-in** (90°, 120°, 240° and 270°) and your own categories. Use `+ Category` and `+ Shape` to add, rename inline, and `×` to delete (with a confirmation popup).
+1. Select a tile.
+2. Pick a category and a shape. The preview draws the path.
+3. Pick a variant if the shape has more than one key count.
+4. Set the repeat count and press **Insert**.
 
-## Variants
+The run is added after the selected tile as one undo step.
 
-Each shape offers key-count variants — 2-key, 3-key and so on. For each variant:
+- Each tile's angle is a field. When you change one, the others adjust so that the total stays the same. `t` marks tiles with a Twirl.
+- **Rotate** mirrors the shape.
+- On a tile that already spins the other way, the shape is mirrored for you, so its angles and beats stay the same.
 
-- **Editable angles** — each tile's charter angle is a field. Editing one rebalances the others so the run still sums to the base angle. `t` marks twirled tiles.
-- **Repeats (n)** — how many units to append. Built-ins keep their curated default (the count that closes the star); **anything you make defaults to 1**, placed exactly as written.
-- **Preview** — a live path render: rounded ADOFAI-style tiles, red and blue swirl markers (blue when a tile's resulting angle is 180° or more), and the planet at the start.
-- **Insert** — appends the run onto the selected tile as one undo. With no tile selected it does nothing and says so, since there's no anchor to build from.
-- **Rotate** — mirrors the shape along its x-axis, the other of the two valid twirl parities.
+## Built-in categories
 
-## Twirls and mirroring
+They start folded. Click one to open it. Most of the shapes come from 이하늘's charting guide.
 
-- **Twirls are never stacked.** The game toggles a spin flag per event, so two Twirls on one floor cancel each other while still drawing a swirl marker — and a run's first twirl lands on the anchor tile, exactly where you're most likely to have put one. Every Sapphire build *toggles* rather than appends: it removes the existing event instead of adding a second, which gives the same spin and leaves valid data.
-- **Twirled anchors mirror automatically.** Insert onto a tile whose spin is counter-clockwise (it, or an earlier tile, carries a twirl) and the shape lands **vertically mirrored**, with the same charter angles and the same twirls as on a fresh track. Keeping the original orientation there would read every angle back as `360 − angle`, so a 30° grace note would become a 330° beat.
+| Category | Shapes |
+|----------|--------|
+| **Curves** | Curves of 8, 12, 16 or 32 tiles per half turn |
+| **Pseudo curves** | Curves where every tile is a pseudo |
+| **Pseudo polygons** | A triangle, a square and circles of 24 or 32 pseudo pairs |
+| **Triplet chords** | **Triplet ring**, **Triplet line** and **Triplet curve 15+45** |
+
+The default repeat count makes half a turn or closes the figure.
 
 ## Your own shapes
 
-`+ Shape` opens a form: name, category, and an **angle expression** in the [angle pad's](quick-chart.md#syntax) `30t 30t 180` notation — or **From selection**, to capture the selected tiles' angles and twirls. The angle pad's **Add to Shape Library** button saves into a **From Angle Pad** category.
+Press **+ Shape** and fill in the name, the category and the angles. The angles use the same notation as the [angle pad](quick-chart.md#syntax), for example `30t 30t 180`. **From selection** takes the angles and Twirls of the tiles you have selected. Your shapes start with a repeat count of 1.
 
-Custom shapes and categories **persist** across restarts.
+**+ Category** adds a category. Deleting a category with `×` also deletes its shapes, after a confirmation. Shapes and categories stay after a restart.
 
-## Layout
-
-Drag any edge or corner to resize. The rail and preview columns reflow to the new size, and to docking.
+The angle pad's **Add to Shape Library** button saves runs here too, in the **From Angle Pad** category.

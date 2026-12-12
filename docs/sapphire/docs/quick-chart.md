@@ -1,55 +1,54 @@
 # Quick chart and angle pad
 
-Quick chart mode is fast, tool-less charting. Toggle it with `Shift+K` or the toolbar's **Q** cell. While it's on, the timeline hides and the keys below are live — in the editor only, and never while you're typing in a field.
+Quick chart mode gives the most used events one key each. Turn it on with `Shift+K` or the last tool on the toolbar. The timeline slides away while it is on.
 
-Every key here is rebindable in `Ctrl+E` → **Keybinds**.
+The keys work in the editor, and not while you type in a field. You can change them in `Ctrl+E` → **Keybinds**. Hover the toolbar button to see the current ones.
 
 | Key | Action |
 |-----|--------|
-| `I` | Toggle a **twirl** on the selected tile(s). |
-| `O` | **Set speed** — prompts for BPM or a multiplier, then writes a SetSpeed event. |
-| `[` / `]` | **Halve / double** the selected tile's SetSpeed value. |
-| `Shift+P` | **Pause** — prompts for beats, then writes a Pause event. |
-| `Shift+L` | **Tile location** — prompts for X/Y, then writes a PositionTrack event. |
-| `Shift+R` | **Move tile** — prompts for beats and X/Y, then writes a MoveTrack event on the selected tile. |
-| `Shift+O` | **Hold** — prompts for a duration, then writes a Hold event. |
-| `U` | **Edit** the selected tile's event. One event opens its parameters; several open a numbered list previewing every parameter (pick with `1`–`9` or a click). `Enter` applies and closes, `Esc` closes, `Tab` moves between fields. |
-| `Shift+G` | **Angle pad** — a floating field that appends a whole run of tiles. |
-| `Shift+K` | Toggle quick chart mode itself. Works while the mode is off. |
-| `Shift+F` | The [Hz tool](hz-tool.md). Works with the mode off too. |
+| `I` | Add or remove a **Twirl** on the selected tiles. |
+| `O` | **Set speed**: asks for a BPM or a multiplier. |
+| `[` / `]` | **Halve / double** the tile's SetSpeed. On a tile without one, they change the event category. |
+| `Shift+P` | **Pause**: asks for beats. |
+| `Shift+L` | **Tile location**: asks for X and Y, and adds a PositionTrack event. |
+| `Shift+R` | **Move tile**: asks for beats, X and Y, and adds a MoveTrack event for this tile. |
+| `Shift+O` | **Hold**: asks for a duration. If the tile has a Hold, it is replaced. |
+| `Shift+I` | **Hold + extra hits**: see below. |
+| `U` | **Edit** an event on the tile. With several events, pick one with `1`–`9` or a click. `Enter` applies, `Esc` closes, `Tab` moves between fields. |
+| `Shift+G` | Open another **angle pad**. |
+
+## Hold with extra hits
+
+`Shift+I` places a hold that is cut into a chain of Hold tiles, where each extra hit is a new press. **Hold** is the length, **First hit** is where the extra hits start and **Every** is the gap between them. Set **Lane** to 1 to also draw the hits as a [multitrack](multitrack.md) beside the hold.
 
 ## Angle pad
 
-Turning quick chart mode on opens an angle pad in the top-right corner, clear of the toolbar's drop-down submenus and of the key hints. `Shift+G` opens another. Pads are duplicable — each keeps its own value as a scratch preset — and draggable, and every one can be closed, the last included.
+The angle pad places a run of tiles from a line of angles. One opens at the bottom centre when you turn the mode on. Type the angles and press `Enter` or **Place** to add the run after the selected tile. With several pads open, `Enter` waits for a digit that picks one.
 
 ### Syntax
 
-Space-separated **relative** angles, in the charter convention: `180` is straight on, `90` is a quarter turn.
+Angles are relative and separated by spaces: `180` goes straight on and `90` is a quarter turn.
 
-- **Math** in any token — `180-30`, `360/8`, `2*45`.
-- **Twirl** — a trailing `t` twirls that tile: `30t 30t 180`.
-- **Group repeat** — parenthesise and multiply: `(30t 150 180 180 180)*4`. Groups can nest.
+| You type | You get |
+|----------|---------|
+| `180-30`, `360/8`, `2*45` | The result of the calculation |
+| `30t 30t 180` | A Twirl on each tile marked `t` |
+| `90m 180` | A midspin after the tile marked `m` |
+| `(30t 150 180)*4` | The group four times. Groups can be nested. |
 
-### Ghost preview
+### Preview
 
-The run the pad would place is drawn ahead of the selected tile at half alpha, updating as you type. It walks the same spin rules the builder does, so it can't disagree with what **Place** produces. Ghosts are chained only to each other, not to the real tiles around them, so the seam at the anchor is a hair off. The preview is capped at 200 tiles.
+The run is drawn half transparent after the selected tile while you type, up to 200 tiles. While the [Hz tool](hz-tool.md) is open, its preview is shown instead.
 
-The [Hz tool](hz-tool.md) shows the same preview for its own run. While its panel is open it takes over the ghosts, since two panels competing for them every frame would just thrash.
+### Buttons
 
-### Repeat count
+- **Repeat** places the whole line that many times.
+- The **swirl** button flips the Twirl of the first tile, in the first repeat only. Use it when the path already turns the right way. Your text doesn't change.
+- **Add to Shape Library** saves the run in the **From Angle Pad** category of the [shape library](shape-library.md). Runs with midspins can't be saved.
+- The bin clears the text, `+` duplicates the pad, `−` folds it, `?` opens its help and `×` closes it.
 
-**`× n`** lays the expression down *n* times. Hover it for ▲▼ nudge arrows.
+## Angle pad as angle input
 
-This is deliberately separate from the `(…)*n` group syntax. Baked into the text, the repetition would make the twirl button flip the first tile of *every* copy. As a count, the expression stays one unit, so flipping its leading twirl costs only the first pass. The spin carries across repetitions, so the rest continue correctly from there.
+The game's own angle field also becomes a one-line angle pad, outside quick chart mode too. It previews the run, and `Enter` places it after the selected tile.
 
-### Swirl button
-
-The swirl button inverts the first tile's twirl, **on the first repetition only**. It does not edit what you typed.
-
-A twirl in the expression is part of the shape: `30t 30t 120t` is a unit whose three twirls make it close, so rewriting it to `30 30t 120t` would change every repetition and the run would stop being that shape. What the toggle says is narrower — the path already enters turning the right way, so the leading twirl is redundant *this once*. That's a property of the entry, not of the pattern, so it only applies to the first pass. The button lights up while it's on.
-
-### The rest of the header
-
-- A **clear** button (bin icon — `×` already means close on that row).
-- **`?`** opens the pad's help page.
-- **Add to Shape Library**, the grey button beside **Place**, saves the expression (repeats included) into the [shape library](shape-library.md)'s **From Angle Pad** category with a repeat of 1, since a pad expression already spells out the whole run. `(…)*n` groups are flattened before saving.
+It is on by default. Turn off **Angle pad as angle input** in `Ctrl+E` → **Features** to get the game's field back. **Fixed-size angle input** keeps it the same size when you zoom the level.

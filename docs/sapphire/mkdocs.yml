@@ -72,12 +72,15 @@ nav:
       - Quick chart and angle pad: quick-chart.md
       - Hz tool: hz-tool.md
       - Shape library: shape-library.md
+      - Tile menu and picks: tiles.md
+      - Multitrack: multitrack.md
   - Timeline and audio:
       - Event timeline: timeline.md
       - Audio window: audio.md
   - Level editing:
       - Level settings and sidebars: level-settings.md
       - Events: events.md
+      - VFX and filters: vfx.md
       - Decorations: decorations.md
       - Level variables: variables.md
       - Script: script.md

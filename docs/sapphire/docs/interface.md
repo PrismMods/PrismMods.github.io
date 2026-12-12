@@ -1,23 +1,39 @@
 # Skin and panels
 
-## Skin
-
-- **Dark reskin** of the game's editor UI, with a Sapphire-blue accent you can change in `Ctrl+E`. It's reversible and guard-based.
-- **Modern chrome** — a file chip and menu, a panel rail and an event dock that proxy the game's own buttons. They never reimplement game logic.
+Sapphire gives the editor a dark look with a blue accent. You can change the accent colour in `Ctrl+E`. The power button in the top-right corner brings the game's own look back.
 
 ## Windows
 
-- **Floating windows** — the level-settings popup and dialogs are blocker-less, draggable, and remember their position. Some also resize.
-- **Docking** — windows dock into the sidebars; see [Level settings and sidebars](level-settings.md#sidebars-and-docking).
-- **Panel layout memory** — open/closed state and position stick for the whole session. A relaunch starts clean by default; `Ctrl+E` → **Misc** → **Keep panel layout after restart** keeps it. This covers the shape library, level settings, Magic Shape, Track tools, Deco tools and the Hz tool.
+Drag a window by its title to move it, and by its edge to resize it. Most windows can also go into a [sidebar](level-settings.md#sidebars).
 
-## Animation
+Windows keep their place until you close the game. To keep them after a restart too, turn on **Keep panel layout after restart** in `Ctrl+E` → **Misc**.
 
-Windows, dropdowns, both context menus and the timeline strip fade and ease open over 0.11 s by default instead of snapping in, eased out on arrival and in on exit. Set the length with **Animation duration (s)** (0–0.6 s) in `Ctrl+E` → **Misc**, or turn it off there to restore instant show and hide exactly.
+Windows fade in and out. **Animation duration (s)** in **Misc** sets the time (0.11 by default, up to 0.6), and **Panel animations** turns the effect off.
 
-A panel on its way out takes no part in the dock layout, so switching sidebar tabs never splits the sidebar between the outgoing and incoming panel, and a closing dropdown stops catching clicks the moment it starts leaving.
+## File menu and backups
 
-## Hints
+The file button opens a menu with the game's file actions and Sapphire's backups:
 
-- **Hover tips** — icon-only buttons name themselves after a short hover: the angle pad's buttons and repeat stepper, the event panel's expand and delete buttons, the event dock's icons, the palette's category rail, and every window's close button.
-- **On-screen key hints** — a card in the bottom-right lists the keys live in the current context. It rides above the event timeline, sizes itself to its content, collapses to a header, and can be turned off in `Ctrl+E` → **Features**.
+- **Back up .adofai only** copies the level file.
+- **Back up all files** copies the whole level folder. Save the level at least once first.
+- **Backup location…** chooses where copies go. The default is `Backups` in Sapphire's mod folder.
+
+Backups include changes you haven't saved yet, and have the date and time in their name.
+
+## Undo
+
+The game adds an undo step each time you select a tile. Sapphire leaves those out, so `Ctrl+Z` goes straight to your last edit, and selecting a tile doesn't clear redo. To get the game's behaviour back, turn off **Exclude tile selection from undo history** in `Ctrl+E` → **Misc**.
+
+## Key hints
+
+Text in the bottom-right corner lists the keys you can use right now. Keys that belong to a button show when you hover the button.
+
+A key leaves the list once you have used it three times in a session. **Show learned key hints again** in `Ctrl+E` → **Keybinds** brings them back. The **Key hints** switch in the settings turns the list off.
+
+## Prism windows
+
+Sapphire shares two windows with the other Prism mods. `Alt+P` opens the settings of every installed Prism mod in one place, and `Alt+D` opens the debug window. `Esc` closes them.
+
+## Language
+
+Sapphire is in English and Korean, and follows the game's language by default. You can choose one in `Ctrl+E`.
