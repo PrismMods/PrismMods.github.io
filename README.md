@@ -30,15 +30,15 @@ Topaz. Quartz's docs live at [quartzz.xyz](https://quartzz.xyz/docs/).
 - The mark is a prism whose one lit edge carries the five mods' colours:
   `#e8a3b4` `#f0703c` `#78aeda` `#3a6ff0` `#8b5cf6`. It lives in each page's
   header and in `favicon.svg`. The rule under the hero runs the same colours,
-  so a new mod changes all three. Quartz's own pages and logo use its palette's
-  accent, `#ff8a8f`; the mark keeps the softer pink.
+  so a new mod changes all three. Quartz's own page uses the red of its
+  logo, `#e5484d`; the mark keeps the softer pink.
 - A mod is shown by its crystal: turning on its own page, as its tile anywhere
   smaller. Its colour is for fills; small text in it uses `--gem-ink`.
 - A tile's background is near black with a hint of the mod's colour, so the
-  crystal is the brightest thing on it: Quartz `#281c1e` (its palette's surface),
-  Topaz `#2a1e18`, Sapphire `#1b2130`, Amethyst `#221d30`, Celestine Client
+  crystal is the brightest thing on it: Topaz `#2a1e18`, Sapphire `#1b2130`, Amethyst `#221d30`, Celestine Client
   `#1a252d`. The light logos turn that round: a deeper crystal on a pale tint,
-  `#ffeceb` `#f6e3dd` `#e0e8f7` `#e8e5f6` `#dceaf6`.
+  `#f6e3dd` `#e0e8f7` `#e8e5f6` `#dceaf6`. Quartz is the exception: in both it is
+  a pale crystal on its logo's red, `#e5484d` with `#c93b41`.
 - A mod's kind is a small crystal bead and a plain word, never a filled badge.
 - Mono type is for chemical formulae, and for code in the mock screens.
 

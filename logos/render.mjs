@@ -10,10 +10,10 @@ import { fileURLToPath } from 'node:url';
 const here = fileURLToPath(new URL('.', import.meta.url)), root = join(here, '..');
 const [browser, ...only] = process.argv.slice(2);
 
-// The crystal's colour, the tile and its rim and shadow: dark, then light. Quartz's are its own palette's accent,
-// surface and bg, then quartz-red on quartz-tint.
+// The crystal's colour, the tile, its rim and shadow, and what shows through the glass (else the crystal's colour): dark,
+// then light. Quartz is its own logo's red in both.
 const MODS = {
-  quartz: [['#ff8a8f', '#281c1e', '#181112'], ['#e5484d', '#ffeceb', '#ffd3d1']],
+  quartz: [['#ffb3b2', '#e5484d', '#c93b41', '#ffd3d1cc'], ['#ffb3b2', '#e5484d', '#c93b41', '#ffd3d1cc']],
   topaz: [['#f0703c', '#2a1e18', '#19110d'], ['#e3622a', '#f6e3dd', '#e8cbc1']],
   sapphire: [['#3a6ff0', '#1b2130', '#10141d'], ['#2f64ea', '#e0e8f7', '#c7d3eb']],
   amethyst: [['#8b5cf6', '#221d30', '#14111d'], ['#7b4cde', '#e8e5f6', '#d3cfe9']],
@@ -22,7 +22,7 @@ const MODS = {
 const TURN = { celestine: -0.6 }; // radians, where the page's own first angle hides a crystal
 
 // Runs in the page. The site draws the crystal; this cuts it out and sets it in the tile with a 45° long shadow.
-const page = (mod, [gem, face, rim], backing) => {
+const page = (mod, [gem, face, rim, behind], backing) => {
   const layer = (w, h = w) => Object.assign(document.createElement('canvas'), { width: w, height: h }).getContext('2d', { willReadFrequently: true });
   const spec = CRYSTALS[mod], c = Math.cos(TURN[mod] ?? 0), s = Math.sin(TURN[mod] ?? 0), turn = ([x, y, z]) => [x * c + z * s, y, z * c - x * s];
   const parts = spec.parts.map((p) => ({
@@ -42,7 +42,7 @@ const page = (mod, [gem, face, rim], backing) => {
   const w = x1 - x0 + 1, h = y1 - y0 + 1;
   // Its own colour behind the glass, so the tile doesn't dull it.
   const back = layer(w, h); back.drawImage(shot.canvas, -x0, -y0);
-  back.globalCompositeOperation = 'source-in'; back.fillStyle = gem + backing; back.fillRect(0, 0, w, h);
+  back.globalCompositeOperation = 'source-in'; back.fillStyle = behind ?? gem + backing; back.fillRect(0, 0, w, h);
   const art = layer(w, h); art.drawImage(back.canvas, 0, 0); art.drawImage(back.canvas, 0, 0); art.drawImage(shot.canvas, -x0, -y0);
 
   const k = Math.min(700 / w, 780 / h), at = [505 - w * k / 2, 500 - h * k / 2, w * k, h * k];
