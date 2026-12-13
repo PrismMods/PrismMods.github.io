@@ -20,7 +20,8 @@ Topaz. Quartz's docs live at [quartzz.xyz](https://quartzz.xyz/docs/).
 - `logos/` — one 1000 px tile per mod, cut from its WebGL crystal by
   `logos/render.mjs`, and `prismmods.png` for the organisation. `-light.png` is the same logo for light
   backgrounds. The pages show the `-tile.webp` copies: light over dark in one
-  160×336 file with a 16 px gap, and the theme picks the half. `cards/` holds the
+  160×336 file with a 16 px gap, and the theme picks the half. `render.mjs --crystals <folder>`
+  draws the crystals alone, without a tile. `cards/` holds the
   1200×630 pictures links unfurl to.
 
 ## Brand

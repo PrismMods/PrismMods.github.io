@@ -1,14 +1,17 @@
 // Draws every mod's logo from its crystal in site.js: the dark and light 1000 px tiles, the -tile.webp the pages show
 // and the docs' logo.png. Needs cwebp and a Chromium browser:
 //   node logos/render.mjs "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" [mod …]
+// With --crystals <folder> it draws only the crystals instead, without a tile, as <folder>/<mod>/<mod>-crystal.png and
+// -crystal-light.png.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = fileURLToPath(new URL('.', import.meta.url)), root = join(here, '..');
 const [browser, ...only] = process.argv.slice(2);
+const at = only.indexOf('--crystals'), crystals = at < 0 ? null : resolve(only.splice(at, 2)[1]);
 
 // The crystal's colour, the tile, its rim and shadow, and what shows through the glass (else the crystal's colour): dark,
 // then light. Quartz has a main logo besides, on its own red: that is quartz.png, and its dark one quartz-dark.png.
@@ -22,7 +25,7 @@ const MODS = {
 const TURN = { celestine: -0.6 }; // radians, where the page's own first angle hides a crystal
 
 // Runs in the page. The site draws the crystal; this cuts it out and sets it in the tile with a 45° long shadow.
-const page = (mod, [gem, face, rim, behind], backing) => {
+const page = (mod, [gem, face, rim, behind], backing, bare) => {
   const layer = (w, h = w) => Object.assign(document.createElement('canvas'), { width: w, height: h }).getContext('2d', { willReadFrequently: true });
   const spec = CRYSTALS[mod], c = Math.cos(TURN[mod] ?? 0), s = Math.sin(TURN[mod] ?? 0), turn = ([x, y, z]) => [x * c + z * s, y, z * c - x * s];
   const parts = spec.parts.map((p) => ({
@@ -45,8 +48,15 @@ const page = (mod, [gem, face, rim, behind], backing) => {
   back.globalCompositeOperation = 'source-in'; back.fillStyle = behind ?? gem + backing; back.fillRect(0, 0, w, h);
   const art = layer(w, h); art.drawImage(back.canvas, 0, 0); art.drawImage(back.canvas, 0, 0); art.drawImage(shot.canvas, -x0, -y0);
 
+  const show = (canvas) => { document.body.replaceChildren(canvas); canvas.style.cssText = 'position:fixed;left:0;top:0'; };
+  const out = layer(1000);
+  if (bare) {
+    const k = 1000 / Math.max(w, h);
+    out.drawImage(art.canvas, 500 - w * k / 2, 500 - h * k / 2, w * k, h * k);
+    return show(out.canvas);
+  }
   const k = Math.min(700 / w, 780 / h), at = [505 - w * k / 2, 500 - h * k / 2, w * k, h * k];
-  const out = layer(1000), box = (inset, r) => { out.beginPath(); out.roundRect(inset, inset, 1000 - 2 * inset, 1000 - 2 * inset, r); };
+  const box = (inset, r) => { out.beginPath(); out.roundRect(inset, inset, 1000 - 2 * inset, 1000 - 2 * inset, r); };
   box(0, 220); out.fillStyle = rim; out.fill();
   box(20, 200); out.fillStyle = face; out.fill();
   const sil = layer(1000); sil.drawImage(art.canvas, ...at);
@@ -59,8 +69,7 @@ const page = (mod, [gem, face, rim, behind], backing) => {
   shadow.globalCompositeOperation = 'source-in'; shadow.fillStyle = rim; shadow.fillRect(0, 0, 1000, 1000);
   out.save(); box(0, 220); out.clip(); out.drawImage(shadow.canvas, 0, 0); out.restore();
   out.drawImage(art.canvas, ...at);
-  document.body.replaceChildren(out.canvas);
-  out.canvas.style.cssText = 'position:fixed;left:0;top:0';
+  show(out.canvas);
 };
 
 const tmp = mkdtempSync(join(tmpdir(), 'logos-'));
@@ -73,9 +82,17 @@ const shoot = (html, png, w, h) => {
 };
 for (const [mod, [dark, light, main]] of Object.entries(MODS)) {
   if (only.length && !only.includes(mod)) continue;
+  const draw = (file, colours, backing, bare) => shoot(`<body><button id="lang-toggle"></button><button id="theme-toggle"></button><script src="file://${root}/site.js"></script>
+<script>const TURN = ${JSON.stringify(TURN)}; (${page})(${JSON.stringify(mod)}, ${JSON.stringify(colours)}, '${backing}', ${bare});</script>`, file, 1000, 1000);
+  if (crystals) {
+    mkdirSync(join(crystals, mod), { recursive: true });
+    draw(join(crystals, mod, `${mod}-crystal.png`), dark, '99', true);
+    draw(join(crystals, mod, `${mod}-crystal-light.png`), light, '66', true);
+    console.log(mod);
+    continue;
+  }
   for (const [file, colours, backing] of [[`${mod}${main ? '-dark' : ''}.png`, dark, '99'], [`${mod}-light.png`, light, '66'], ...(main ? [[`${mod}.png`, main]] : [])]) {
-    shoot(`<body><button id="lang-toggle"></button><button id="theme-toggle"></button><script src="file://${root}/site.js"></script>
-<script>const TURN = ${JSON.stringify(TURN)}; (${page})(${JSON.stringify(mod)}, ${JSON.stringify(colours)}, '${backing}');</script>`, join(here, file), 1000, 1000);
+    draw(join(here, file), colours, backing, false);
   }
   const img = (file, top) => `<img src="file://${join(here, file)}" width="160" height="160" style="position:absolute;left:0;top:${top}px">`;
   const tile = join(tmp, `${mod}-tile.png`);
