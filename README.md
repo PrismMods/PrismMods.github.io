@@ -39,8 +39,8 @@ Topaz. Quartz's docs live at [quartzz.xyz](https://quartzz.xyz/docs/).
   `#1a252d`. The light logos turn that round: a deeper crystal on a pale tint,
   `#f6e3dd` `#e0e8f7` `#e8e5f6` `#dceaf6`. Quartz has a third,
   its main one, `quartz.png`: a pale crystal on red, `#e5484d` with `#c93b41`.
-  The pages show that in both themes; its dark logo is `quartz-dark.png`, on
-  `#2b191b`, and its light one is on `#f9e1e1`.
+  The pages show the other two: `quartz-dark.png`, on `#2b191b`, and
+  `quartz-light.png`, on `#f9e1e1`.
 - A mod's kind is a small crystal bead and a plain word, never a filled badge.
 - Mono type is for chemical formulae, and for code in the mock screens.
 

@@ -11,7 +11,7 @@ const here = fileURLToPath(new URL('.', import.meta.url)), root = join(here, '..
 const [browser, ...only] = process.argv.slice(2);
 
 // The crystal's colour, the tile, its rim and shadow, and what shows through the glass (else the crystal's colour): dark,
-// then light. Quartz has a main logo besides, on its own red: that is quartz.png and what the pages show in both themes.
+// then light. Quartz has a main logo besides, on its own red: that is quartz.png, and its dark one quartz-dark.png.
 const MODS = {
   quartz: [['#e5484d', '#2b191b', '#1a0f10'], ['#d42a31', '#f9e1e1', '#eec6c7', '#d42a3199'], ['#ffb3b2', '#e5484d', '#c93b41', '#ffd3d1cc']],
   topaz: [['#f0703c', '#2a1e18', '#19110d'], ['#e3622a', '#f6e3dd', '#e8cbc1']],
@@ -79,7 +79,7 @@ for (const [mod, [dark, light, main]] of Object.entries(MODS)) {
   }
   const img = (file, top) => `<img src="file://${join(here, file)}" width="160" height="160" style="position:absolute;left:0;top:${top}px">`;
   const tile = join(tmp, `${mod}-tile.png`);
-  shoot(`<body style="margin:0">${img(`${mod}${main ? '' : '-light'}.png`, 0)}${img(`${mod}.png`, 176)}`, tile, 500, 336);
+  shoot(`<body style="margin:0">${img(`${mod}-light.png`, 0)}${img(`${mod}${main ? '-dark' : ''}.png`, 176)}`, tile, 500, 336);
   execFileSync('cwebp', ['-quiet', '-q', '90', '-crop', '0', '0', '160', '336', tile, '-o', join(here, `${mod}-tile.webp`)]);
   const docs = join(root, 'docs', mod, 'docs/assets/logo.png');
   if (existsSync(docs)) execFileSync('sips', ['-z', '160', '160', join(here, `${mod}.png`), '--out', docs], { stdio: 'ignore' });
