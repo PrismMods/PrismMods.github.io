@@ -11,9 +11,9 @@ const here = fileURLToPath(new URL('.', import.meta.url)), root = join(here, '..
 const [browser, ...only] = process.argv.slice(2);
 
 // The crystal's colour, the tile, its rim and shadow, and what shows through the glass (else the crystal's colour): dark,
-// then light. Quartz is its own logo's red in both.
+// then light. Quartz has a main logo besides, on its own red: that is quartz.png and what the pages show in both themes.
 const MODS = {
-  quartz: [['#ffb3b2', '#e5484d', '#c93b41', '#ffd3d1cc'], ['#ffb3b2', '#e5484d', '#c93b41', '#ffd3d1cc']],
+  quartz: [['#e5484d', '#2b191b', '#1a0f10'], ['#d42a31', '#f9e1e1', '#eec6c7', '#d42a3199'], ['#ffb3b2', '#e5484d', '#c93b41', '#ffd3d1cc']],
   topaz: [['#f0703c', '#2a1e18', '#19110d'], ['#e3622a', '#f6e3dd', '#e8cbc1']],
   sapphire: [['#3a6ff0', '#1b2130', '#10141d'], ['#2f64ea', '#e0e8f7', '#c7d3eb']],
   amethyst: [['#8b5cf6', '#221d30', '#14111d'], ['#7b4cde', '#e8e5f6', '#d3cfe9']],
@@ -71,15 +71,15 @@ const shoot = (html, png, w, h) => {
     `--window-size=${w},${h}`, '--virtual-time-budget=4000', `--screenshot=${png}`, `file://${join(tmp, 'page.html')}`], { stdio: 'ignore', timeout: 60000 });
   if (!existsSync(png)) throw new Error(`no picture: ${png}`);
 };
-for (const [mod, [dark, light]] of Object.entries(MODS)) {
+for (const [mod, [dark, light, main]] of Object.entries(MODS)) {
   if (only.length && !only.includes(mod)) continue;
-  for (const [file, colours, backing] of [[`${mod}.png`, dark, '99'], [`${mod}-light.png`, light, '66']]) {
+  for (const [file, colours, backing] of [[`${mod}${main ? '-dark' : ''}.png`, dark, '99'], [`${mod}-light.png`, light, '66'], ...(main ? [[`${mod}.png`, main]] : [])]) {
     shoot(`<body><button id="lang-toggle"></button><button id="theme-toggle"></button><script src="file://${root}/site.js"></script>
 <script>const TURN = ${JSON.stringify(TURN)}; (${page})(${JSON.stringify(mod)}, ${JSON.stringify(colours)}, '${backing}');</script>`, join(here, file), 1000, 1000);
   }
   const img = (file, top) => `<img src="file://${join(here, file)}" width="160" height="160" style="position:absolute;left:0;top:${top}px">`;
   const tile = join(tmp, `${mod}-tile.png`);
-  shoot(`<body style="margin:0">${img(`${mod}-light.png`, 0)}${img(`${mod}.png`, 176)}`, tile, 500, 336);
+  shoot(`<body style="margin:0">${img(`${mod}${main ? '' : '-light'}.png`, 0)}${img(`${mod}.png`, 176)}`, tile, 500, 336);
   execFileSync('cwebp', ['-quiet', '-q', '90', '-crop', '0', '0', '160', '336', tile, '-o', join(here, `${mod}-tile.webp`)]);
   const docs = join(root, 'docs', mod, 'docs/assets/logo.png');
   if (existsSync(docs)) execFileSync('sips', ['-z', '160', '160', join(here, `${mod}.png`), '--out', docs], { stdio: 'ignore' });

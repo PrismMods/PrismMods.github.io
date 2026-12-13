@@ -37,8 +37,10 @@ Topaz. Quartz's docs live at [quartzz.xyz](https://quartzz.xyz/docs/).
 - A tile's background is near black with a hint of the mod's colour, so the
   crystal is the brightest thing on it: Topaz `#2a1e18`, Sapphire `#1b2130`, Amethyst `#221d30`, Celestine Client
   `#1a252d`. The light logos turn that round: a deeper crystal on a pale tint,
-  `#f6e3dd` `#e0e8f7` `#e8e5f6` `#dceaf6`. Quartz is the exception: in both it is
-  a pale crystal on its logo's red, `#e5484d` with `#c93b41`.
+  `#f6e3dd` `#e0e8f7` `#e8e5f6` `#dceaf6`. Quartz has a third,
+  its main one, `quartz.png`: a pale crystal on red, `#e5484d` with `#c93b41`.
+  The pages show that in both themes; its dark logo is `quartz-dark.png`, on
+  `#2b191b`, and its light one is on `#f9e1e1`.
 - A mod's kind is a small crystal bead and a plain word, never a filled badge.
 - Mono type is for chemical formulae, and for code in the mock screens.
 
