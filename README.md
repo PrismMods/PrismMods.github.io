@@ -80,7 +80,7 @@ cd docs/sapphire && ../../.venv/bin/zensical serve -a localhost:8001
 The scroll animations are off when the system asks for reduced motion
 (macOS: System Settings → Accessibility → Display → Reduce motion).
 
-## Good to know
+## Notes
 
 - **Unofficial.** PrismMods isn't made by or affiliated with 7th Beat Games.
 - **Major AI use.** AI tools wrote much of this project's code, text and graphics. People direct, review and test the work.
