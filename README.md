@@ -14,6 +14,8 @@ Topaz. Quartz's docs live at [quartzz.xyz](https://quartzz.xyz/docs/).
 - `site.js` — theme and language toggles, every page's English and Korean
   strings, the step switch for the pinned scenes, and the WebGL crystals in
   each mod page's hero.
+- `footer.js` — the footer every page shows: its markup and its English and
+  Korean strings. Edit it here once; each page loads it before `site.js`.
 - `docs/sapphire/`, `docs/topaz/` — Zensical docs, the same setup as
   Quartz's. They build into `/sapphire/docs/` and `/topaz/docs/`.
 

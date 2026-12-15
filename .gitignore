@@ -3,3 +3,5 @@
 docs/*/site/
 /pages/
 .claude/launch.json
+AGENTS.md
+.claude

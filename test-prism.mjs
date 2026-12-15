@@ -211,9 +211,11 @@ import vm from 'node:vm';
 
 const script = [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)][1][1];
 // Theme, language and every page's strings live in site.js, which the page
-// loads first; the mod pages share it but carry no script of their own.
+// loads first, after footer.js (the shared footer and its strings); the mod
+// pages share both but carry no script of their own.
+const footerScript = readFileSync(new URL('./footer.js', import.meta.url), 'utf8');
 const siteScript = readFileSync(new URL('./site.js', import.meta.url), 'utf8');
-const pages = ['index.html', 'quartz/index.html', 'sapphire/index.html', 'topaz/index.html', 'amethyst/index.html', 'celestine/index.html']
+const pages = ['index.html', 'quartz/index.html', 'sapphire/index.html', 'topaz/index.html', 'amethyst/index.html', 'celestine/index.html', 'footer.js']
   .map((f) => readFileSync(new URL(`./${f}`, import.meta.url), 'utf8'));
 
 class El {
@@ -271,6 +273,7 @@ const sandbox = {
 
 vm.createContext(sandbox);
 // Throws on any runtime error in the page script, which is the whole point.
+new vm.Script(footerScript).runInContext(sandbox);
 new vm.Script(siteScript).runInContext(sandbox);
 new vm.Script(script).runInContext(sandbox);
 
@@ -343,6 +346,7 @@ console.log(`i18n ok (${locales.join(', ')}, ${base.length} keys)`);
 {
   const box = { ...sandbox, document: { ...sandbox.document, querySelectorAll: () => [] } };
   vm.createContext(box);
+  new vm.Script(footerScript).runInContext(box);
   new vm.Script(siteScript).runInContext(box);
   const { CRYSTALS, fit, rotation, FOCAL } = new vm.Script('({ CRYSTALS, fit, rotation, FOCAL })').runInContext(box);
 

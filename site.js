@@ -26,11 +26,6 @@ const STRINGS = {
     LANG_SWITCH: 'Switch to Korean',
     SKIP_TO_MODS: 'Skip to the mods',
     SKIP_TO_CONTENT: 'Skip to content',
-    FOOTER_NOTE: 'Unofficial community mods and mod manager. Not affiliated with 7th Beat Games.',
-    FOOTER_SAFETY_TITLE: 'Crashes',
-    FOOTER_SAFETY: 'Mods and mod loaders can crash the game. If you run into problems, try playing without mods, reinstall your mod loader, or contact the mod\'s developers.',
-    FOOTER_AI_TITLE: 'Major AI use',
-    FOOTER_AI: 'AI tools wrote much of the code, text and graphics of these projects and this site. People direct, review and test the work.',
     THEME_TO_DARK: 'Switch to dark theme',
     THEME_TO_LIGHT: 'Switch to light theme',
     TO_TOP: 'Go to top',
@@ -272,11 +267,6 @@ const STRINGS = {
     LANG_SWITCH: '영어로 전환',
     SKIP_TO_MODS: '모드 목록으로 건너뛰기',
     SKIP_TO_CONTENT: '본문으로 건너뛰기',
-    FOOTER_NOTE: '비공식 커뮤니티 모드와 모드 매니저입니다. 7th Beat Games와 관련이 없습니다.',
-    FOOTER_SAFETY_TITLE: '충돌',
-    FOOTER_SAFETY: '모드와 모드 로더 때문에 게임이 튕길 수 있습니다. 문제가 생기면 모드 없이 실행해 보거나, 모드 로더를 다시 설치하거나, 모드 개발자에게 문의하십시오.',
-    FOOTER_AI_TITLE: 'AI 사용 비중 높음 (Major AI use)',
-    FOOTER_AI: '이 프로젝트들과 사이트의 코드, 문구, 그래픽 상당 부분을 AI 도구로 작성했습니다. 방향 결정, 검토, 테스트는 사람이 합니다.',
     THEME_TO_DARK: '다크 테마로 전환',
     THEME_TO_LIGHT: '라이트 테마로 전환',
     TO_TOP: '맨 위로',
@@ -514,6 +504,9 @@ const STRINGS = {
     CELESTINE_GET_NOTE: 'macOS 13 이상, 64비트 Linux용입니다. 지금까지 Mac에서만 테스트했습니다. 지금 받을 수 있는 파일은 Installer라는 이름의 이전 버전이라, 여기 나온 기능 일부가 없습니다.',
   },
 };
+
+// The footer's own strings live in footer.js, loaded just before this file.
+for (const l in FOOTER) Object.assign(STRINGS[l], FOOTER[l]);
 
 // Buttons to the top and bottom of the page, each gone where it has nowhere to go.
 const jump = document.createElement('div');
