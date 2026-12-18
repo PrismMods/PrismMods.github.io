@@ -1,0 +1,83 @@
+site_name: Facet Docs
+site_url: https://prismmods.github.io/docs/facet/
+site_description: Documentation for Facet, a UI Toolkit engine for Unity mods.
+
+repo_url: https://github.com/PrismMods/Facet
+repo_name: PrismMods/Facet
+edit_uri: https://github.com/PrismMods/PrismMods.github.io/edit/main/docs/facet/docs/
+
+theme:
+  name: material
+  font:
+    text: Geist
+    code: Geist Mono
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+
+extra_css:
+  - stylesheets/prism.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+
+extra:
+  generator: false
+  homepage: https://prismmods.github.io/docs/
+
+nav:
+  - Overview: index.md
+  - Getting started:
+      - Install and reference: install.md
+      - Use it from a mod: quickstart.md
+  - Basics:
+      - Hosts and languages: hosts.md
+      - Theming: theming.md
+      - Rows and regions: rows.md
+      - Settings window: settings-window.md
+      - Undo history: undo.md
+  - Editors:
+      - Canvas: canvas.md
+      - Menus, toolbar and dialogs: menus.md
+      - Inspector: inspector.md
+      - Lists: lists.md
+  - Reference:
+      - API in 0.2: api.md
+      - Versions and coexistence: compatibility.md
+      - Gotchas: gotchas.md

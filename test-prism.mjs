@@ -215,7 +215,7 @@ const script = [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)][1][1];
 // pages share both but carry no script of their own.
 const footerScript = readFileSync(new URL('./footer.js', import.meta.url), 'utf8');
 const siteScript = readFileSync(new URL('./site.js', import.meta.url), 'utf8');
-const pages = ['index.html', 'quartz/index.html', 'sapphire/index.html', 'topaz/index.html', 'amethyst/index.html', 'celestine/index.html', 'footer.js']
+const pages = ['index.html', 'docs/index.html', 'quartz/index.html', 'sapphire/index.html', 'topaz/index.html', 'amethyst/index.html', 'celestine/index.html', 'footer.js']
   .map((f) => readFileSync(new URL(`./${f}`, import.meta.url), 'utf8'));
 
 class El {

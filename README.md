@@ -1,8 +1,9 @@
 # PrismMods.github.io
 
 Home page for [PrismMods](https://github.com/PrismMods) — mods for
-*A Dance of Fire and Ice* — with a page per mod and docs for Sapphire and
-Topaz. Quartz's docs live at [quartzz.xyz](https://quartzz.xyz/docs/).
+*A Dance of Fire and Ice* — with a page per mod, docs for Sapphire and
+Topaz, and a docs home for the libraries (PrismLib, Facet). Quartz's docs
+live at [quartzz.xyz](https://quartzz.xyz/docs/).
 
 ## Layout
 
@@ -18,6 +19,10 @@ Topaz. Quartz's docs live at [quartzz.xyz](https://quartzz.xyz/docs/).
   Korean strings. Edit it here once; each page loads it before `site.js`.
 - `docs/sapphire/`, `docs/topaz/` — Zensical docs, the same setup as
   Quartz's. They build into `/sapphire/docs/` and `/topaz/docs/`.
+- `docs/index.html` — the docs home at `/docs/`: one row per project. A new
+  set of docs is one more `<li>` there and one more name in `build.sh`.
+- `docs/prismlib/`, `docs/facet/` — the libraries' Zensical docs, built into
+  `/docs/prismlib/` and `/docs/facet/`. Facet's README links here for detail.
 
 - `logos/` — one 1000 px tile per mod, cut from its WebGL crystal by
   `logos/render.mjs`, and `prismmods.png` for the organisation. `-light.png` is the same logo for light

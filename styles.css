@@ -783,6 +783,39 @@ h3.reveal {
   --cat: #f08c00;
 }
 
+.badge.library {
+  --cat: #8a8f98;
+}
+
+/* ---------- docs home ---------- */
+
+.bar-nav a[aria-current] {
+  color: var(--ink);
+}
+
+.docs h1 {
+  margin: 0;
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.docs-lede {
+  max-width: 40ch;
+  margin: 1rem 0 clamp(2.5rem, 7vh, 4rem);
+  color: var(--muted);
+  font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.3rem);
+  text-wrap: pretty;
+}
+
+/* A group of docs, a step under the page title. */
+.docs h2 {
+  margin-bottom: 1.25rem;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+}
+
 /* ---------- credits ---------- */
 
 .credits {

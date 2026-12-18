@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="DOCS_TITLE">Docs — PrismMods</title>
+  <meta name="description" data-i18n="DOCS_DESC"
+    content="Documentation for the PrismMods projects: PrismLib and Facet, the libraries the Prism mods are built on.">
+  <meta name="color-scheme" content="light dark">
+
+  <meta property="og:title" content="Docs — PrismMods">
+  <meta property="og:description" content="Documentation for the PrismMods projects.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://prismmods.github.io/docs/">
+  <meta property="og:image" content="https://prismmods.github.io/cards/prismmods.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="apple-touch-icon" href="../logos/prismmods-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+
+  <script>
+    // Same pre-paint step as the home page: theme and language before first paint.
+    document.documentElement.classList.add('js');
+    try {
+      var t = localStorage.getItem('theme');
+      if (t) document.documentElement.dataset.theme = t;
+      var l = localStorage.getItem('lang');
+      document.documentElement.lang =
+        l || ((navigator.language || '').toLowerCase().startsWith('ko') ? 'ko-KR' : 'en-US');
+    } catch (e) { }
+  </script>
+</head>
+
+<body>
+  <a class="skip" href="#main" data-i18n="SKIP_TO_CONTENT">Skip to content</a>
+
+  <header class="bar">
+    <a class="mark" href="../">
+      <svg class="mark-glyph" viewBox="0 0 32 32" aria-hidden="true">
+        <linearGradient id="mark" x1="16" y1="2" x2="31" y2="28" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#e8a3b4" />
+          <stop offset=".25" stop-color="#f0703c" />
+          <stop offset=".5" stop-color="#78aeda" />
+          <stop offset=".75" stop-color="#3a6ff0" />
+          <stop offset="1" stop-color="#8b5cf6" />
+        </linearGradient>
+        <path d="M31 28 1 28 16 2 16 7 5.33 25.5 26.67 25.5Z" />
+        <path d="M16 2 31 28 26.67 25.5 16 7Z" fill="url(#mark)" />
+      </svg>
+      <b>Prism<span>Mods</span></b>
+    </a>
+    <nav class="bar-nav">
+      <a href="./" aria-current="page" data-i18n="BTN_DOCS">Docs</a>
+      <a href="https://github.com/PrismMods">GitHub</a>
+      <button id="lang-toggle" type="button" lang="ko">한국어</button>
+      <button id="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2" />
+          <path
+            d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2" />
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="mods docs" aria-labelledby="docs-heading">
+      <h1 id="docs-heading" data-i18n="DOCS_HEADING">Docs</h1>
+      <p class="docs-lede" data-i18n="DOCS_LEDE">Pick a project to read its documentation.</p>
+
+      <!-- One group per kind of project, one row per project: a new set of docs is one more <li>. -->
+      <h2 data-i18n="DOCS_LIBS">Libraries for mod developers</h2>
+      <ul class="modlist">
+
+        <li style="--gem:#14a38b">
+          <a class="row" href="prismlib/">
+            <svg class="tile tile-mark" viewBox="0 0 52 52" width="52" height="52" aria-hidden="true">
+              <rect width="52" height="52" rx="11.5" />
+              <path d="M41 38 11 38 26 12 26 17 15.33 35.5 36.67 35.5Z" />
+              <path d="M26 12 41 38 36.67 35.5 26 17Z" fill="url(#lit-prismlib)" />
+              <linearGradient id="lit-prismlib" x1="26" y1="12" x2="41" y2="38" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#e8a3b4" />
+                <stop offset=".25" stop-color="#f0703c" />
+                <stop offset=".5" stop-color="#78aeda" />
+                <stop offset=".75" stop-color="#3a6ff0" />
+                <stop offset="1" stop-color="#8b5cf6" />
+              </linearGradient>
+            </svg>
+            <span class="row-id">
+              <span class="row-name">PrismLib</span>
+            </span>
+            <span class="row-blurb" data-i18n="PRISMLIB_BLURB">Shared state, keys, settings and the suite menu for mods that run side by side.</span>
+            <span class="row-stage">
+              <span class="badge library" data-i18n="CAT_LIBRARY">Library</span>
+              <span class="releases" data-repo="PrismMods/PrismLib"></span>
+            </span>
+          </a>
+        </li>
+
+        <li style="--gem:#b8860b">
+          <a class="row" href="facet/">
+            <svg class="tile tile-mark" viewBox="0 0 52 52" width="52" height="52" aria-hidden="true">
+              <rect width="52" height="52" rx="11.5" />
+              <path d="M11 21 18 13H34L41 21 26 40ZM14.6 22 26 36.4 37.4 22 32.9 16H19.1ZM12 20H40V22H12Z" />
+              <path d="M41 21 26 40 26 36.4 37.4 22Z" fill="url(#lit-facet)" />
+              <linearGradient id="lit-facet" x1="41" y1="21" x2="26" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#e8a3b4" />
+                <stop offset=".25" stop-color="#f0703c" />
+                <stop offset=".5" stop-color="#78aeda" />
+                <stop offset=".75" stop-color="#3a6ff0" />
+                <stop offset="1" stop-color="#8b5cf6" />
+              </linearGradient>
+            </svg>
+            <span class="row-id">
+              <span class="row-name">Facet</span>
+            </span>
+            <span class="row-blurb" data-i18n="FACET_BLURB">A UI Toolkit engine for Unity mods: windows, controls, theming, search and undo.</span>
+            <span class="row-stage">
+              <span class="badge library" data-i18n="CAT_LIBRARY">Library</span>
+              <span class="releases" data-repo="PrismMods/Facet"></span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot"></footer>
+
+  <script src="../footer.js"></script>
+  <script src="../site.js"></script>
+</body>
+
+</html>

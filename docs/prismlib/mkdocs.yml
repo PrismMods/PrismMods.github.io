@@ -1,0 +1,78 @@
+site_name: PrismLib Docs
+site_url: https://prismmods.github.io/docs/prismlib/
+site_description: Documentation for PrismLib, the shared library under the Prism mods for A Dance of Fire and Ice.
+
+repo_url: https://github.com/PrismMods/PrismLib
+repo_name: PrismMods/PrismLib
+edit_uri: https://github.com/PrismMods/PrismMods.github.io/edit/main/docs/prismlib/docs/
+
+theme:
+  name: material
+  font:
+    text: Geist
+    code: Geist Mono
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+
+extra_css:
+  - stylesheets/prism.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+
+extra:
+  generator: false
+  homepage: https://prismmods.github.io/docs/
+
+nav:
+  - Overview: index.md
+  - Getting started:
+      - Install and reference: install.md
+      - The bridge class: bridge.md
+  - PrismLib.dll:
+      - Claims: claims.md
+      - Keys: keys.md
+      - Settings: settings.md
+      - Debug window and layout editor: diagnostics.md
+  - PrismLib.UI.dll:
+      - Overview: ui.md
+      - Suite menu: suite-shell.md
+      - Update toast: toast.md
+  - Gotchas: gotchas.md
