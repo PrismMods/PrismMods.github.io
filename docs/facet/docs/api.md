@@ -1,56 +1,106 @@
-# API in 0.2
+# API reference
 
-| Area | API |
-|---|---|
-| Animation | `Anim.Speed` (shared); `Anim.Hover`; `Anim.SmoothScroll` (shared, default off): a wheel step glides there (OutCirc, 200 ms at speed 1) instead of jumping |
-| Wheel | `Input.TickWheel`, once per frame; `HostOptions.WheelSpeed`, panel px per wheel unit, linear on the polled and the panel's own wheel path (default: 60) |
-| Fonts | `Fonts.Has`; zh and ja |
-| Theme | `Role.Rail/Line/Off/Guide`; `Theme.Sizes`, `Theme.Looks`, `Theme.Notify()`; `Sizes` (with `ControlPad`, `FieldPad`, `ItemHeight`, `RowPadY` above and below a row's text, `TabGap` under a tab row); `Looks` (with `Group`, `Stage`); `Look.SelectedBorder`, `Look.Copy()` |
-| Primitives | `Ui.Caps`; `Ui.Text`, `Muted`, `Caps`, `Btn` and `List` take the parent first; `Window.TitleBarLeft`; `Facet.Tokens` removed |
-| Hook events | `Window.Raised`, `Nav.InsetChanged` (each handler is told the current `Nav.Inset` as it is added, then each change), `Nav.CompactChanged` |
-| Cards | `ControlOptions.Help`; `Controls.Card`/`CardOptions` (`Actions`; `Note`, an English key, or `NoteText`, re-read and untranslated); `Controls.Advanced`; `Form.Build(…, FormOptions)`; `Field.Help`/`Advanced`; `Field.Id` (the control's `Id`; null: `Label`, which still translates through the owner host), `Field.Committed` (once per slider drag, typed commit, toggle or choice change, undo and redo; `Set` still runs on every write) and `Field.UndoDocument` (the control's `UndoDocument`: a step recorded on one document does nothing once it returns another) |
-| Page layout | `Controls.PageHeader`/`PageHeaderOptions`; `Controls.Columns(parent, configure)` returns a `Columns` (`Root`, `Left`, `Right`); `ColumnsOptions` (with `StackBelow`) |
-| Preview | `Controls.Preview`/`PreviewOptions`: `Show`, `Tick`, `Hide` run only while its page, its window and its own `VisibleWhen` show it; `Id` names the stage, `Id-pane` the pane, which takes `VisibleWhen`, `EnabledWhen`, the tooltips and `ContextMenu` (not `Help`); `NoteText`, a live note (already translated, re-read on every refresh pass, named `Id-note`) that wins over `Note` |
-| Tiles | `Controls.Tiles`/`TilesOptions` (`Id`, `VisibleWhen`, `EnabledWhen`, the tooltips and `ContextMenu` act on the grid; in a `Card` it is a padded card row); `Controls.Tile`/`TileOptions` (no `Help`: use `Tooltip`) |
-| Mask tiles | `Controls.MaskTiles(parent, Bind<int>, IList<MaskTile>, MaskTilesOptions)` binds a tile grid to the bits of an `int`: each `MaskTile` (label, bit, `TileOptions`) is a switch tile over its one bit, and bits no tile names never change. `MaskTiles.SetAll(on)` writes every listed bit at once as one undo step, and records nothing when the mask is already there |
-| Dual range | `Controls.Range(parent, lowLabel, highLabel, Bind<Vector2>, RangeOptions)` edits a pair (x the low end, y the high one) in one row: the low label, a number named `<Id>-input`, a track with two thumbs and an `Accent` span between them, a number named `<HighId>-input` and the high label. `RangeOptions` has `Min`, `Max`, `Step` (counted from `Min`), `Format` and `HighId` (default: the high label; `Id` defaults to the low label). An end moved past the other pushes it to the same value; a stored x > y shows swapped and writes nothing until an end changes. One undo step per drag and per typed number; both labels are found by search. With `Names` the ends step through the names (0 to `Count − 1`, whole steps; `Min`, `Max` and `Step` are ignored) and one read-only text named `<Id>-value` shows `names[low] + "  —  " + names[high]` in place of the two number fields; `Committed` still fires once per drag. `Track` runs once after the track is built and draws into its bar, under the span and the thumbs; what it draws takes no pointer |
-| Switches | every switch (`Toggle`, `PageHeader`, `Tile`) flips on Submit (Enter/Space) as on a click |
-| Tabs | `Tabs.Pages`, `Tabs.Content`; `SearchIndex.Hit.Tab` |
-| Search | `Nav.AddSearchSource` with `SearchIndex.Entry` (`Label`, `Where`, `Open`, `Tip`; `Label` and `Where` are English keys, translated) for pages Facet did not build; `NavItem.OnHit` |
-| Sidebar | Nav draws a rule between groups; a skin gives `Looks.Rule` a colour (on Theme.Dark it is invisible); `Nav.Compact`, an icon strip that widens over the page after a 0.1 s hover; `Nav.CompactButton`, a `sidebar-toggle` button (a sidebar-panel glyph) in the owning Window's title bar, just after the title, that flips it and raises `Nav.CompactChanged` — for the window's first Nav, or the Nav built after it once the body was cleared (the window keeps one toggle); a Nav outside a Window, or a second one, keeps a `rail-button` at the top of its rail; `Nav.Collapsible` (default true), false for a host whose setting decides whether the rail shows: the handle stops at `MinRail`, `ToggleRail` never shuts the rail, and a shut rail opens |
-| Rail icons | `NavItem.Icon`, a `Background` drawn left of the entry's title and tinted as the title, hover included (default: none); `Sizes.Icon`, its square size (16) |
-| Cursors | `HostOptions.Cursor`, a host hook asked first to set the OS cursor for a kind (and again every frame while held); false falls back to Facet's drawn cursor, so a hook returns false for a kind it does not know; `Cursors.Kind.Move`, `ResizeVertical`, `ResizeCornerNESW` (appended) |
-| Canvas | `Controls.Canvas<T>`; `CanvasOptions<T>`: `Items`, `Key`, `Find`, `GetRect`, `SetRect`, `Size`, `Selectable`, `Movable`, `Resizable`, `Ghosts`, `Grid`, `SnapDistance`, `SizeSnap`, `MinSize`, `Limit`, `Snap`, `ShowGrid`, `ShowGuides`, `Pane`, `Menu`, `Delete`, `ZOrder`, and from `ControlOptions` `Id`, `VisibleWhen`, `EnabledWhen`, `Tooltip`/`TooltipText`, `ContextMenu` and `ContextMenuItems` (on the pane), `Undoable`, `UndoDocument` (no `Help`); `Canvas<T>`: `Root`, `Stage`, `Content`, `Selection`, `Primary`, `SelectionVersion`, `Select`, `SelectAll`, `Clear`, `Refresh`, `Snap`, `ShowGrid`, `ShowGuides`, `SelectionChanged` (also on a `Refresh` remap), `Changed`, `Committed`, `Zoom`, `Pan`, `ZoomBy`, `Fit`, `Centre`, `ResetView`, `StageToCanvas`, `CanvasToStage`, `ViewCentre`, `HitTest`, `Nudge`, `DeleteSelection`, `StepZ`, `Focused`, `Hovered`, `PollKeys`, `ViewChanged`, `Activated`; `PreviewOptions.MinHeight`, `MaxHeight` (0: none); `Sizes.CanvasHandle`, `CanvasEdgeLong`, `CanvasEdgeShort`, `CanvasHit`, `CanvasOutline`; `Role.Guide` |
-| Menus | `MenuItem`; `Controls.MenuBar`/`MenuBar` (`Root`, `Left`, `Tools`, `IsOpen`, `Open`, `Close`); `Popup.Menu(anchor, IList<MenuItem>)`; `Popup.Context`; `ControlOptions.ContextMenuItems` (at the pointer, read at the right-click; also on a canvas's pane, around its stage); `Menus.HandleKeys` |
-| Toolbar | `Controls.Toolbar`/`Toolbar` (`Search`, `Chips`, `Icon`, `Glyph`, `Button`, `Toggle`, `Label`, `UndoRedo`, `Spacer`); `Controls.Chips<T>`; `Ui.IconButton`; `Paint.Tint` (public) |
-| Inspector | `Bind.Many` (by key), `Bind<T>.Mixed`, `Control<T>.Mixed`, `ColumnsOptions.RightFill`, `Ui.Scroll`, `Controls.Live` |
-| Lists | `Controls.Reorder<T>`/`Reorder<T>` (`Root`, `Refresh`, `BeginRename`), `ReorderOptions<T>` (`Items`, `Key`, `Text`, `Selected`, `Active`, `Select`, `Move`, `Rename`, `Menu`, `Add`, `Title`, `TitleMenu`, `Vertical`, `Scroll`, `Build`, `DragFromText`) |
-| Switcher and rows | `Controls.CardGrid<T>`/`CardGrid<T>` (`Root`, `Refresh`, `Redraw`, `BeginRename`), `CardGridOptions<T>` (`Items`, `Key`, `Title`, `Note`, `Active`, `Thumb`, `ThumbAspect`, `Click`, `DoubleClick`, `Menu`, `AddLabel`, `Add`, `Rename`); `Sizes.CardWidth` (168); `Controls.Repeat<T>`; `SliderOptions.Scrub`; `KeyOptions.Chord`, `Prompt`, `Mouse`; `Controls.BeginCapture`; `Input.ReadChord`, `Input.ChordCancel` |
-| Image cards | `Controls.ImageCards<T>`/`ImageCards<T>` (`Root`, `Columns`, `Refresh`, `Redraw`, `ImagesChanged`), `ImageCardsOptions<T>` (`Items`, `Key`, `Image`, `Body`, `Click`, `Below`, `Grid`, `MinWidth`, `MaxColumns`, `Gap`, `Scrim`, `ImageMargin`; not a `ControlOptions`) |
-| Search list | `Controls.SearchList`/`SearchList` (`Root`, `Body`, `Refresh`), `SearchListOptions` (`Search`, `Query`, `Placeholder`, `MaxLength`, `Tools`, `State`, `Message`, `RetryLabel`, `Retry`, `ErrorExtra`, `More`, `EndText`, `LoadMore`, `EndMargin`; not a `ControlOptions`), `ListState`, `MoreState`; `Ui.ScrollEnd` |
-| Dialogs | `Popup.Confirm`, `ConfirmOptions` (`Ok`, `Cancel`, null for a notice, `Danger`); `Sizes.DialogMinWidth`, `DialogMaxWidth` (280, 420) |
-| Status | `Controls.Status`/`StatusLine` (`Root`, `Show(key, role, seconds)`, `Show(func, role, seconds)`, `Clear`); `InfoOptions.Tone` (`Controls.Info` takes `Action<InfoOptions>`; its `Action<ControlOptions>` overload stays, so a mod built against it still loads) |
-| Window | `Window.Scale` is clamped to 0.6-2.5; `Window.HasStoredGeometry` |
-| Settings window | `SettingsWindow.Open` (`Surface`, `Window`, `Nav`, `Tick`, `Dispose`), `SettingsWindowOptions` (`Initial`, `InitialFraction`, `Search`, `CompactRail`, `Icon`, `RailWidth`); `Nav.Inset` (public) |
-| Regions | `Controls.When`, `Controls.Hook`, `Controls.ToggleGroup(…, out toggle, …)`, `Controls.Section(…, Action<SectionOptions>)`/`SectionOptions.Open`; `HostOptions.LabelIds` |
-| Composition | `Bind<T>.Then`; `Controls.AfterChange`; a row's write or an `Action` click refreshes its surface in the same frame |
-| Hooks | `Ui.Pointer`, `Ui.Every`, `Ui.WhileAttached` (delegates only); `Ui.Search`; `TextOptions.Live`, `TextOptions.Placeholder`, `TextOptions.MaxLength` |
-| Conveniences | `Theme.SetAccent`; `Host.RelabelSurfaces`, `Host.DisposeSurfaces`; BCP-47 language tags; a host answering Facet's own words under `Facet:` keys (`Words.Own(english, host)`, `Words.OwnF(format, host, args)`) |
-| Typed rows | `Controls.Dropdown<T>`/`DropdownOptions<T>` (`ItemFace`), `Controls.Choice<T>`/`ChoiceOptions<T>`, `Controls.Enum<TEnum>` |
-| Undo | `History.Step`, `History.BoundTo`, `History.Snapshot<T>`, `History.Invalidate`, `History.AfterApply`; stale steps are skipped; a null key never coalesces; `ControlOptions.Undoable`, `ControlOptions.UndoDocument`; an undo or redo of a row's or canvas's step raises its `Committed` inside the apply (`History.Applying` true) while it is on a panel, and otherwise only writes the bind or `SetRect` |
+This page lists Facet 0.2's public API by area, with a short note on each part and a link to the page
+that explains it with examples. Use it to find the name of a part; read the linked page before you use
+the part for the first time.
 
 ## Conventions
 
-- **Parent first everywhere.** Every part takes the element it is added to as its first argument, `Ui`'s text and
-  list helpers included (`Ui.Text(parent, "Speed")`, `Ui.Btn(parent, "Reset", click)`).
-- **Notifications are events; Escape is a `Func`.** Add a handler with `+=`, so one subscriber never drops another:
-  `Window.Raised`, `Nav.InsetChanged`, `Nav.CompactChanged`, `History.Changed`, `History.AfterApply` (after each undo
-  or redo, once Facet's own refresh has run; each handler under its own guard). `Surface.EscapeHandler` stays a
-  `Func<bool>`, because it answers whether it took the key.
-- **`Input` is the one home of the input queries** (`AnyWindowOpen`, `BlocksGameInput`, `BlocksGameKeys`,
-  `PointerOverWindow`, `TextFocused`, `TickWheel`, `HandleEscape`, `ConsumeEscape`, `HandleUndo`).
-- **One form of each.** These changed in place before 0.2.0 shipped, with no older form left beside them: the
-  text-first `Ui.Text(text, parent)` family, `Controls.Columns(parent, out right, …)`, the fields `Window.OnRaise`,
-  `Nav.OnInsetChanged`, `Nav.OnCompactChanged` and `History.AfterApply` (now an event; `History.Applied` folded
-  into it) and `Ui`'s copies of the `Input` queries are gone. `Ui.OpenWindows` is read-only: Facet keeps it.
-  A mod built against an earlier 0.2 build is rebuilt against this one.
+Four conventions hold across the whole API.
+
+**The parent comes first.** Every part takes the element it is added to as its first argument, `Ui`'s
+text and list helpers included:
+
+```csharp
+Ui.Text(card, "Speed");
+Ui.Btn(card, "Reset", ResetSpeed);   // ResetSpeed stands for your own code
+Controls.Toggle(card, "Enabled", Bind.To(() => Cfg.Enabled, v => Cfg.Enabled = v));
+```
+
+**Notifications are events.** Add a handler with `+=`, so that one subscriber never removes another.
+`Window.Raised`, `Nav.InsetChanged`, `Nav.CompactChanged`, `History.Changed` and `History.AfterApply` are
+events, and each handler runs under its own guard:
+
+```csharp
+window.Raised += () => surface.BringToFront();
+History.AfterApply += SaveSettings;
+```
+
+**Escape is answered by a function.** `Surface.EscapeHandler` is a `Func<bool>`, not an event, because it
+answers whether it took the key. When Escape reaches a surface that has a handler, the handler runs in
+place of hiding the surface, so the surface hides only if the handler hides it. The following handler
+clears an open search on the first Escape and closes the window on the next (`SearchText` stands for
+your own code):
+
+```csharp
+surface.EscapeHandler = () =>
+{
+    if (!string.IsNullOrEmpty(SearchText)) { SearchText = ""; return true; }   // first Escape
+    surface.Visible = false;                                                    // next Escape
+    return true;
+};
+```
+
+**`Input` holds every input query.** `AnyWindowOpen`, `BlocksGameInput`, `BlocksGameKeys`,
+`PointerOverWindow`, `TextFocused`, `WantsInput`, `TickWheel`, `HandleEscape`, `ConsumeEscape` and
+`HandleUndo` are all members of `Facet.Input`. `Ui.OpenWindows` is read-only, and Facet keeps it.
+
+## Hosts, surfaces and windows
+
+| Area | API | Page |
+|---|---|---|
+| Host | `Host.Create(name, configure)`; `HostOptions` (`Log`, `Translate`, `Language` as a BCP-47 tag, `Read`, `Write`, `Theme`, `Cursor`, `WheelSpeed`, `RefreshMs`, `SansFonts`, `MonoFonts`, `LabelIds`); `Host.RelabelSurfaces`, `Host.DisposeSurfaces` | [Hosts](hosts.md) |
+| Facet's own words | A host answers Facet's own words under `Facet:` keys; `Words.Own(english, host)`, `Words.OwnF(format, host, args)` | [Hosts](hosts.md#facets-own-words) |
+| Surface | `Surface(host, name, layer)`; `Layer` (`Hud`, `Window`, `Popup`, `Modal`, `Tooltip`); `Visible`, `BlocksGameInput`, `EscapeHandler`, `Refresh`, `BringToFront`, `Dispose` | [Use it from a mod](quickstart.md) |
+| Window | `Window(parent, id, title, rect)`; `Body`, `Raised`, `CloseRequested`, `Rect`, `Scale` (0.6 to 2.5), `HasStoredGeometry`, `SetFooter`, `TitleBarLeft`, `TitleBarRight` | [Use it from a mod](quickstart.md) |
+| Settings window | `SettingsWindow.Open` (`Surface`, `Window`, `Nav`, `Tick`, `Dispose`); `SettingsWindowOptions` (`Initial`, `InitialFraction`, `Search`, `CompactRail`, `Icon`, `RailWidth`) | [Settings window](settings-window.md) |
+| Sidebar | `NavItem` (`Title`, `Tooltip`, `Icon`, `Build`, `Children`, `Revision`, `Owner`, `VisibleWhen`, `Group`, `OnHit`), `NavItem.Heading`; `Nav.Go`, `Push`, `Pop`, `Refresh`, `Rebuild`, `RemoveOwner`, `Compact`, `CompactButton`, `CompactChanged`, `Collapsible`, `ToggleRail`, `Inset`, `InsetChanged`; `Sizes.Icon` (16) | [Settings window](settings-window.md) |
+| Search | `Nav.AddSearchSource` with `SearchIndex.Entry` (`Label`, `Where`, `Open`, `Tip`; `Label` and `Where` are English keys); `SearchIndex.Hit.Tab`; `NavItem.OnHit` | [Settings window](settings-window.md) |
+| Input | `Input.HandleEscape`, `HandleUndo`, `TickWheel`, `ReadChord`, `ChordCancel`, and the queries listed under [Conventions](#conventions) | [Use it from a mod](quickstart.md) |
+| Cursors | `HostOptions.Cursor`, asked first to set the OS cursor for a `Cursors.Kind` (and every frame while it is held); a hook returns false for a kind it does not know, and Facet then draws that cursor itself | [Canvas](canvas.md#cursors) |
+
+## Theme and motion
+
+| Area | API | Page |
+|---|---|---|
+| Theme | `Theme.Dark`, `new Theme()`, `Theme.FromAccent`, `Recolour`, `SetAccent`, `theme[role]`, `Notify`; `Theme.Use`, `Surface.Theme` | [Theming](theming.md) |
+| Roles | `Role` (`Panel`, `PanelBorder`, `TitleBar`, `Row`, `RowAlt`, `RowHover`, `Text`, `TextMuted`, `Accent`, `Danger`, `AccentText`, `Focus`, `Rail`, `Line`, `Off`, `Guide`) | [Theming](theming.md#roles) |
+| Sizes and looks | `Theme.Sizes` (`Sizes`, including `ControlPad`, `FieldPad`, `ItemHeight`, `RowPadY`, `TabGap`, `CardWidth`, `DialogMinWidth`, `DialogMaxWidth` and the `Canvas…` sizes); `Theme.Looks` (`Looks`, including `Group`, `Stage` and `Rule`); `Look` (including `SelectedBorder`) and `Look.Copy()`; `Paint.Forget`, `Paint.Tint` | [Theming](theming.md) |
+| Fonts | Facet's own fonts, with Chinese and Japanese support; `Fonts.Has(font, text)` tells whether every character of a text draws through a font and its fallbacks | [Hosts](hosts.md#languages) |
+| Motion | `Anim.Speed` (shared by every loaded copy); `Anim.SmoothScroll` (shared, off by default), which makes a wheel step glide over 200 ms at speed 1; `Anim.Hover` (60 ms) | [Versions and coexistence](compatibility.md) |
+| Wheel | `Input.TickWheel`, once per frame; `HostOptions.WheelSpeed`, the panel pixels per wheel notch (60 when unset) | [Hosts](hosts.md) |
+
+## Rows and page structure
+
+| Area | API | Page |
+|---|---|---|
+| Binds | `Bind.To`, `Bind.Value`, `Bind.Many` (by key); `Bind<T>.Then`, `Bind<T>.Mixed` | [Rows](rows.md#binding-your-data) |
+| Value rows | `Controls.Toggle`, `Slider`, `Number`, `IntSlider`, `Range`, `Choice`, `Dropdown`, `Text`, `Colour`, `Key`, `Info`; their options (`SliderOptions` with `Scale` and `Scrub`, `RangeOptions`, `TextOptions` with `Live`, `Placeholder` and `MaxLength`, `KeyOptions` with `Chord`, `Prompt` and `Mouse`, `InfoOptions.Tone`); `Controls.BeginCapture` | [Rows](rows.md#value-rows) |
+| Typed rows | `Controls.Dropdown<T>`/`DropdownOptions<T>` (with `ItemFace`), `Controls.Choice<T>`/`ChoiceOptions<T>`, `Controls.Enum<TEnum>` | [Rows](rows.md#choices) |
+| Buttons | `Controls.Action`, `Controls.Danger`, `Controls.DangerButton` | [Rows](rows.md#buttons) |
+| Row options | `ControlOptions` (`Id`, `Tooltip`, `TooltipText`, `EnabledWhen`, `VisibleWhen`, `ContextMenu`, `ContextMenuItems`, `Help`, `Undoable`, `UndoDocument`); `Options<T>.Default`; `Control<T>` (`Value`, `Mixed`, `Changed`, `Committed`, `Set`, `Refresh`) | [Rows](rows.md#row-options) |
+| Cards | `Controls.Card`/`CardOptions` (`Actions`, `Note`, `NoteText`); `Controls.Advanced`; `Controls.PageHeader`/`PageHeaderOptions` | [Rows](rows.md#cards-and-page-layout) |
+| Forms | `Form.Build(parent, fields, FormOptions)`; `Field` (including `Help`, `Advanced`, `Id`, `Committed`, `UndoDocument`) | [Rows](rows.md) |
+| Columns and previews | `Controls.Columns` returns a `Columns` (`Root`, `Left`, `Right`); `ColumnsOptions` (`Left`, `Right`, `Sticky`, `RightFill`, `StackBelow`); `Controls.Preview`/`PreviewOptions` (`Show`, `Tick`, `Hide`, `MinHeight`, `MaxHeight`, `Note`, `NoteText`) | [Rows](rows.md#columns-previews-and-tabs) |
+| Tiles | `Controls.Tiles`/`TilesOptions`, `Controls.Tile`/`TileOptions`; `Controls.MaskTiles` with `MaskTile`, and `MaskTiles.SetAll` | [Rows](rows.md#tiles) |
+| Tabs | `Tabs.Pages`; a `Tabs` object's `Selected`, `SelectedName`, `Content`, `Select` | [Rows](rows.md#columns-previews-and-tabs) |
+| Regions | `Controls.When`, `Controls.Hook`, `Controls.Live`, `Controls.ToggleGroup` (with an `out` toggle), `Controls.Section` (with `SectionOptions.Open`), `Controls.SubPage`, `Controls.ToggleSubPage`; `HostOptions.LabelIds` | [Rows](rows.md#regions) |
+| Status | `Controls.Status`/`StatusLine` (`Root`, `Show(key, role, seconds)`, `Show(func, role, seconds)`, `Clear`) | [Rows](rows.md#status-line) |
+| Composition | `Controls.AfterChange`; a row's write or an `Action` click refreshes its surface in the same frame | [Rows](rows.md#hooks-and-composition) |
+| Primitives and hooks | `Ui.Box`, `Row`, `Text`, `Muted`, `Caps`, `Btn`, `IconButton`, `List`, `Scroll`, `Search`; `Ui.Pointer`, `Ui.Every`, `Ui.WhileAttached`, `Ui.ScrollEnd` | [Rows](rows.md#hooks-and-composition) |
+
+`Controls.Info` takes an `Action<InfoOptions>`. Its overload that takes an `Action<ControlOptions>`
+remains, so a mod built against it still loads. Every switch (`Toggle`, `PageHeader`, `Tile`) flips on
+Enter or Space as it does on a click.
+
+## Editors
+
+| Area | API | Page |
+|---|---|---|
+| Undo | `History.Record`, `Step`, `Snapshot<T>`, `BoundTo`, `Invalidate`, `Undo`, `Redo`, `Clear`; `Changed`, `AfterApply`, `Applying`; `CanUndo`, `CanRedo`, `NextUndo`, `NextRedo` | [Undo history](undo.md) |
+| Canvas | `Controls.Canvas<T>`; `CanvasOptions<T>` and `Canvas<T>` | [Canvas](canvas.md) |
+| Menus | `MenuItem`, `MenuItem.Separator`; `Controls.MenuBar`/`MenuBar` (`Root`, `Left`, `Tools`, `IsOpen`, `Open`, `Close`); `Menus.HandleKeys`; `Popup.Menu`, `Popup.Context` | [Menus](menus.md) |
+| Toolbar | `Controls.Toolbar`/`Toolbar` (`Search`, `Chips`, `Icon`, `Glyph`, `Button`, `Toggle`, `Label`, `UndoRedo`, `Spacer`); `Controls.Chips<T>` | [Menus](menus.md#toolbar) |
+| Popups and dialogs | `Popup.Open` and a popup's `Close`, `Popup.CloseAll`; `Popup.Confirm` with `ConfirmOptions` (`Ok`, `Cancel`, `Danger`) | [Menus](menus.md#confirmation-dialogs) |
+| Inspector | `Bind.Many`, `Control<T>.Mixed`, `ColumnsOptions.RightFill`, `Controls.Live` | [Inspector](inspector.md) |
+| Lists | `Controls.Reorder<T>`, `Controls.Repeat<T>`, `Controls.CardGrid<T>`, `Controls.ImageCards<T>`, `Controls.SearchList` with `ListState` and `MoreState` | [Lists](lists.md) |
