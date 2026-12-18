@@ -30,11 +30,19 @@ version 2.40 or later.
 
 Celestine Client says **ADOFAI was not found** and **Searched in …** with a folder.
 
-- On macOS, Celestine Client looks only in Steam's default folder,
-  `~/Library/Application Support/Steam/steamapps/common/A Dance of Fire and Ice`. Install the game into
-  Steam's default library, then click **Check again**.
-- On Linux, Celestine Client looks in every Steam library folder. Check that the game is installed in Steam,
-  then click **Check again**.
+Celestine Client looks in every Steam library folder. Check that the game is installed in Steam, then click
+**Check again**.
+
+If the game is in another folder or on another drive, choose its folder:
+
+1. Click **Choose game folder…**.
+2. Click the folder named `A Dance of Fire and Ice` once.
+3. Click **Choose**.
+
+Celestine Client then shows your game. If the folder does not hold the game, Celestine Client says
+**ADOFAI is not in …**; choose the folder again. To find the folder, open Steam, right-click
+**A Dance of Fire and Ice**, then click **Manage** > **Browse local files**. The folder that opens is the one to
+choose.
 
 ## Mods do not load
 

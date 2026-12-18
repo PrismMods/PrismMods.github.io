@@ -76,7 +76,7 @@ The **Instances** button with an arrow, at the top left, returns to the main tab
 
 | Platform | Requirements |
 |---|---|
-| macOS | macOS 12 or later, on Apple Silicon or Intel. ADOFAI installed through Steam in Steam's default library folder. |
+| macOS | macOS 12 or later, on Apple Silicon or Intel. ADOFAI installed through Steam. |
 | Linux | A 64-bit (x64) PC with GTK 3 and WebKitGTK 4.1, version 2.40 or later. ADOFAI installed through Steam. |
 | Windows | No build is available yet. Windows support is in progress. |
 

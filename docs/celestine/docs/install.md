@@ -18,8 +18,8 @@ You need one file:
 | macOS | `Installer-macos.zip` |
 | Linux | `Installer-linux.tar.gz` |
 
-Install the game through Steam before you install Celestine Client. On macOS, Celestine Client looks for
-the game in Steam's default library folder only.
+Install the game through Steam before you install Celestine Client. Celestine Client looks for the game in
+every Steam library folder. If it does not find the game, it asks you to choose the game folder.
 
 ## Install on macOS
 
