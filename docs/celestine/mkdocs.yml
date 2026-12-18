@@ -1,0 +1,79 @@
+site_name: Celestine Docs
+site_url: https://prismmods.github.io/celestine/docs/
+site_description: Documentation for Celestine Client, a mod manager for A Dance of Fire and Ice, and Celestine, its mod loader.
+
+repo_url: https://github.com/PrismMods/CelestineClient
+repo_name: PrismMods/CelestineClient
+edit_uri: https://github.com/PrismMods/PrismMods.github.io/edit/main/docs/celestine/docs/
+
+theme:
+  name: material
+  font:
+    text: Geist
+    code: Geist Mono
+  logo: assets/logo.png
+  favicon: assets/logo.png
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+
+extra_css:
+  - stylesheets/prism.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+
+extra:
+  generator: false
+  homepage: https://prismmods.github.io/celestine/
+
+nav:
+  - Overview: index.md
+  - Getting started:
+      - Install: install.md
+      - Play the game: playing.md
+      - Troubleshooting: troubleshooting.md
+  - Mods:
+      - Find and install mods: browse.md
+      - Manage installed mods: installed.md
+      - Mod loaders: loaders.md
+      - Instances and profiles: instances.md
+  - Reference:
+      - Settings: settings.md
+      - Command line: cli.md
+      - Celestine loader: celestine.md
+      - Release notes: whats-new.md

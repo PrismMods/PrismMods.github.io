@@ -183,11 +183,11 @@ const STRINGS = {
     TOPAZ_GET_NOTE: 'For game version 3.3 and later. Runs on UnityModManager, or on MelonLoader with UMMBridge.',
 
     DOCS_TITLE: 'Docs — PrismMods',
-    DOCS_DESC: 'Documentation for the PrismMods projects: the Sapphire and Topaz mods, and PrismLib and Facet, the libraries the Prism mods are built on.',
+    DOCS_DESC: 'Documentation for the PrismMods projects: Celestine Client, the Sapphire and Topaz mods, and PrismLib and Facet, the libraries the Prism mods are built on.',
     DOCS_HEADING: 'Docs',
     DOCS_LEDE: 'Pick a project to read its documentation.',
-    DOCS_MODS: 'Mods for players',
-    DOCS_LIBS: 'Libraries for mod developers',
+    DOCS_MODS: 'For players',
+    DOCS_LIBS: 'For mod developers',
     PRISMLIB_BLURB: 'Shared state, keys, settings and the suite menu for mods that run side by side.',
     FACET_BLURB: 'A UI Toolkit engine for Unity mods: windows, controls, theming, search and undo.',
 
@@ -434,11 +434,11 @@ const STRINGS = {
     TOPAZ_GET_NOTE: '게임 버전 3.3 이상을 지원합니다. UnityModManager 또는 UMMBridge를 설치한 MelonLoader에서 실행됩니다.',
 
     DOCS_TITLE: '문서 — PrismMods',
-    DOCS_DESC: 'PrismMods 프로젝트의 문서: Sapphire와 Topaz 모드, 그리고 Prism 모드들이 바탕으로 삼는 라이브러리인 PrismLib과 Facet.',
+    DOCS_DESC: 'PrismMods 프로젝트의 문서: Celestine Client, Sapphire와 Topaz 모드, 그리고 Prism 모드들이 바탕으로 삼는 라이브러리인 PrismLib과 Facet.',
     DOCS_HEADING: '문서',
     DOCS_LEDE: '문서를 읽을 프로젝트를 고르세요.',
-    DOCS_MODS: '플레이어를 위한 모드',
-    DOCS_LIBS: '모드 개발자를 위한 라이브러리',
+    DOCS_MODS: '플레이어용',
+    DOCS_LIBS: '모드 개발자용',
     PRISMLIB_BLURB: '함께 실행되는 모드들을 위한 공유 상태, 키, 설정, 스위트 메뉴.',
     FACET_BLURB: 'Unity 모드를 위한 UI Toolkit 엔진: 창, 컨트롤, 테마, 검색, 실행 취소.',
 

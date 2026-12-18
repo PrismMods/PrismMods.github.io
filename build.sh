@@ -27,7 +27,7 @@ docs() {
 }
 
 # A mod's docs live under its page; the libraries' under the docs home, which picks between them.
-for mod in sapphire topaz; do docs "$mod" "pages/$mod/docs"; done
+for mod in sapphire topaz celestine; do docs "$mod" "pages/$mod/docs"; done
 mkdir -p pages/docs
 cp docs/index.html pages/docs/
 for lib in prismlib facet; do docs "$lib" "pages/docs/$lib"; done
