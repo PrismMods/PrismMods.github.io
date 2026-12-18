@@ -15,7 +15,8 @@ You need one file:
 
 | Operating system | File |
 |---|---|
-| macOS | `Installer-macos.zip` |
+| macOS with Apple silicon (M1 or later) | `Installer-macos-apple-silicon.zip` |
+| macOS with an Intel processor | `Installer-macos-intel.zip` |
 | Linux | `Installer-linux.tar.gz` |
 
 Install the game through Steam before you install Celestine Client. Celestine Client looks for the game in
@@ -23,15 +24,19 @@ every Steam library folder. If it does not find the game, it asks you to choose 
 
 ## Install on macOS
 
-1. On the [releases page](https://github.com/PrismMods/CelestineClient/releases/latest), click
-   `Installer-macos.zip`.
+1. Open the Apple menu in the top-left corner of the screen, and choose **About This Mac**.
+   If the window shows **Chip**, the Mac has Apple silicon. If it shows **Processor**, the Mac has an
+   Intel processor.
+2. On the [releases page](https://github.com/PrismMods/CelestineClient/releases/latest), click
+   `Installer-macos-apple-silicon.zip` for a Mac with Apple silicon, or `Installer-macos-intel.zip` for
+   a Mac with an Intel processor.
    Your browser saves the file in your **Downloads** folder.
-2. Open Finder, open the **Go** menu, and choose **Downloads**.
-3. Double-click `Installer-macos.zip`.
+3. Open Finder, open the **Go** menu, and choose **Downloads**.
+4. Double-click the file you downloaded.
    A new item named **Celestine Client** appears next to the zip file.
-4. Open a second Finder window (`Command+N`), and click **Applications** in its sidebar.
-5. Drag **Celestine Client** from the **Downloads** window into the **Applications** window.
-6. In **Applications**, double-click **Celestine Client**.
+5. Open a second Finder window (`Command+N`), and click **Applications** in its sidebar.
+6. Drag **Celestine Client** from the **Downloads** window into the **Applications** window.
+7. In **Applications**, double-click **Celestine Client**.
    The Celestine Client window opens on the **Home** tab, which shows *A Dance of Fire and Ice* and a
    **Play** button. If macOS shows a warning instead, follow the next section.
 
