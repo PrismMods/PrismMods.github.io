@@ -74,12 +74,12 @@ called **Installer**, and its command was `amm`.
 
 ### Game versions
 
-- On macOS, the **Instances** tab adds older public game versions as instances, downloaded by Steam with
+- On macOS and Linux, the **Instances** tab adds older public game versions as instances, downloaded by Steam with
   your own account.
-- Each instance has its own mod loader and mods, and on macOS its own profiles; game saves are shared.
+- Each instance has its own mod loader and mods, and on macOS and Linux its own profiles; game saves are shared.
 - The **Instances** tab explains how to switch Steam branches, and can keep a copy of a private branch's
   build.
-- On macOS, mods can be moved from one instance to another.
+- On macOS and Linux, mods can be moved from one instance to another.
 - The app helps turn on the game's asynchronous input, and on macOS to allow it under Input Monitoring.
 
 ### Problems and reports

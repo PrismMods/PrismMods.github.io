@@ -116,7 +116,7 @@ could not be checked.**
 | **Not compatible with your game version, …. Update the game to … in Steam.** | Update the game in Steam. |
 | **Not compatible with your game version, …. Switch the game to the … branch.** | The mod fits a Steam branch of the game. See [Steam branches](instances.md#steam-branches). |
 | **Made for …. Wait for an update to this mod.** | The mod fits an older game build only. Wait for a new version of the mod. |
-| **Made for …. You can switch the game to … in the Instances tab, or wait for an update to this mod.** | On macOS, the button **Switch the game to …** adds that older game version as an instance. See [Instances and profiles](instances.md). |
+| **Made for …. You can switch the game to … in the Instances tab, or wait for an update to this mod.** | On macOS and Linux, the button **Switch the game to …** adds that older game version as an instance. See [Instances and profiles](instances.md). |
 | **Made for a newer game version, ….** | Update the game in Steam. |
 | **Made for another game version. It may not work in yours.** | The mod may fail to load. Try it, or choose another version of the mod. |
 | **Game version not checked** | Celestine Client has no result for this version of the mod. |

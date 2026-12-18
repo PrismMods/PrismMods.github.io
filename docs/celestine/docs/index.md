@@ -40,7 +40,7 @@ Celestine Client has three tabs at the top of its window, and a **Report** butto
 | **Settings** | Changes the language and the look of Celestine Client. |
 
 An **instance** is one copy of the game with its own mod loader and mods. Every player has at least one:
-the game that Steam installed. On macOS, you can add older game versions as further instances.
+the game that Steam installed. On macOS and Linux, you can add older game versions as further instances.
 
 To manage the mods of an instance, open **Instances** and click **Edit** on that instance. The top of the
 window then shows the tabs of that instance:
@@ -50,7 +50,7 @@ window then shows the tabs of that instance:
 | **Loader** | Installs, checks, switches and removes the mod loader. |
 | **Installed** | Turns mods on and off, updates them, removes them, and undoes recent changes. |
 | **Browse** | Finds and installs new mods. |
-| **Profiles** | (macOS) Saves and switches sets of mods for the same instance. |
+| **Profiles** | (macOS and Linux) Saves and switches sets of mods for the same instance. |
 
 The **Instances** button with an arrow, at the top left, returns to the main tabs.
 

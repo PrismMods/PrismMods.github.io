@@ -1,7 +1,7 @@
 # Instances and profiles
 
 An **instance** is one copy of *A Dance of Fire and Ice* (ADOFAI) with its own mod loader and mods. The
-**Instances** tab lists your instances, opens one to manage its mods, and, on macOS, adds older game
+**Instances** tab lists your instances, opens one to manage its mods, and, on macOS and Linux, adds older game
 versions as further instances. A **profile** is a saved set of a mod loader, mods and their settings for
 one instance; you switch profiles to change your whole setup at once.
 
@@ -28,10 +28,13 @@ instance you are editing. Pick another instance there to edit that one instead.
 
 ## Older game versions
 
-On macOS, Celestine Client can add an older public version of the game as an instance. This is useful
-when a mod you want does not support the newest version yet. Steam downloads the older version with your
-own Steam account, so you do not sign in to anything in Celestine Client. This feature is not available on
-Linux yet.
+On macOS and Linux, Celestine Client can add an older public version of the game as an instance. This is
+useful when a mod you want does not support the newest version yet. Steam downloads the older version with
+your own Steam account, so you do not sign in to anything in Celestine Client.
+
+On Linux, Celestine Client offers fewer versions than on macOS: 3.1.0 to 3.3.1, and 2.9.8. An older version
+also starts in X11 mode, even when the launch options contain `-force-wayland`, because version 3.1.0
+receives no keyboard input under Wayland.
 
 The older version replaces the game files in Steam's game folder while it is active. Your mods, saves,
 mod loader files and launch options stay where they are. Celestine Client keeps each downloaded version, so
@@ -39,7 +42,7 @@ switching back to it later needs no new download.
 
 You need:
 
-- Steam open on your Mac, and signed in to the Steam account that owns ADOFAI.
+- Steam open on your computer, and signed in to the Steam account that owns ADOFAI.
 - About 3 GB of free disk space.
 
 ### Example: Add game version 2.9.8
@@ -102,12 +105,12 @@ AWC branch, appear only when your Steam account already has them.
 8. In Celestine Client, click **Done**.
    The Steam instance shows the new version and branch.
 
-A build of a private branch cannot be downloaded again once Steam moves on. On macOS, the Steam instance
+A build of a private branch cannot be downloaded again once Steam moves on. On macOS and Linux, the Steam instance
 then offers **Keep a copy**, which keeps that build as its own instance before you change branch.
 
 ## Profiles
 
-On macOS, each instance has at least one profile, and the **Profiles** tab of the instance manages them.
+On macOS and Linux, each instance has at least one profile, and the **Profiles** tab of the instance manages them.
 Each profile keeps its own mod loader, mods, turned-off mods and settings. Switching profiles swaps all of
 them at once.
 

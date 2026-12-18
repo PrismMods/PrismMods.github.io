@@ -92,7 +92,7 @@ and buttons that act on all selected mods at once:
 | **Enable** | Turns on the selected mods that are off. |
 | **Disable** | Turns off the selected mods that are on. |
 | **Update** | Updates the selected mods that have a newer version. |
-| **Move** | (macOS) Moves the selected mods to another instance. See [Move mods to another instance](#move-mods-to-another-instance). |
+| **Move** | (macOS and Linux) Moves the selected mods to another instance. See [Move mods to another instance](#move-mods-to-another-instance). |
 | **Remove** | Deletes the selected mods, after a confirmation. |
 | **Done** | Leaves the selection. |
 
@@ -145,7 +145,7 @@ Deleting a mod that was already off cannot.
 
 ## Move mods to another instance
 
-On macOS, you can move mods from one instance to another, for example to an older game version that you
+On macOS and Linux, you can move mods from one instance to another, for example to an older game version that you
 added on the **Instances** tab. Both instances need a profile; see [Instances and profiles](instances.md).
 
 1. In the **Installed** tab, click **Select**, and select the mods to move.

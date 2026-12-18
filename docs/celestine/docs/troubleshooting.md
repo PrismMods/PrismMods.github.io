@@ -148,7 +148,7 @@ game version.
 2. Uninstall the mod loader on the **Loader** tab.
 3. When your mods support the new game version, install the mod loader again, and update your mods.
 
-On macOS, you can also add the previous game version as an instance and play it until your mods are
+On macOS and Linux, you can also add the previous game version as an instance and play it until your mods are
 updated; see [Instances and profiles](instances.md).
 
 ## Log files
