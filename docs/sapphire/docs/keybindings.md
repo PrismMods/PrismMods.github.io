@@ -1,28 +1,50 @@
 # Keybindings
 
-These are the defaults. Change them in `Alt+E` → **Keybinds**: click a key, then press the new one. `Shift` and `Alt` are saved with it. **Reset all keybinds** brings the defaults back.
+This page lists Sapphire's default keys and explains how to change them. Every key on this page can be
+changed in the settings: open them with `Alt+E` and choose the **Keybinds** tab.
+
+## Changing a key
+
+The following steps give **Multitrack: edit as track / back**, which has no key by default, the key `F8`:
+
+1. Press `Alt+E` to open the settings, and click the **Keybinds** tab.
+2. Find the row **Multitrack: edit as track / back** in the **Tools** group, and click the key field on it.
+   The row waits for a new key.
+3. Press `F8`. The row now shows `F8`. If you hold `Shift` or `Alt` while you press the key, the modifier is
+   saved together with it.
+4. Close the settings. From now on, `F8` opens the multitrack you last selected in the
+   [track editor](multitrack.md#the-track-editor), and pressing it again returns to the main track.
+
+The same steps change any other key. To return every key to its default, press **Reset all keybinds** on the
+same tab.
+
+!!! note "Choosing your own keys"
+    The game uses 17 letters to place tiles, both with and without `Shift`: `a b c d e h j m n q s t v w x y z`.
+    If you bind one of these letters, that key no longer places a tile. Choose a key that nothing else uses.
 
 ## Editor
 
 | Key | When | Action |
 |-----|------|--------|
-| `Alt+E` | anywhere | Open or close the settings. On a Mac this is `Option+E`. Versions up to 1.0.0-a11 use `Ctrl+E`. |
-| `W` `A` `S` `D` | no tile selected | Pan the camera |
-| `1`–`9` | tile selected | Switch to that event in the palette. Press again to add it. |
+| `Alt+E` | anywhere | Open or close the settings. On a Mac, this is `Option+E`. In 1.0.0-a11, the version for game version 2.9.8, it is `Ctrl+E`. |
+| `W` `A` `S` `D` | no tile selected | Move the camera |
+| `1`–`9` | tile selected | Switch to that event in the palette. Press the digit again to add the event. |
 | `Enter` | tile selected | Add the current event |
-| `[` / `]` | editor | Previous / next event category. With `Shift`: first / last. |
+| `[` / `]` | editor | Previous / next event category. With `Shift`: the first / last category. |
 | `Alt+Backspace` | tile selected | Delete every event on the selected tiles |
 | `,` | editor | Switch back to the tool you used before |
 | `.` / `Shift+.` | editor | Use the saved tool / save the current tool |
 | `Alt+M` | editor | Switch between Edit and Play mode |
-| `Alt+H` | editor | Hitsounds on or off |
-| `-` / `=` | editor | Zoom the timeline |
+| `Alt+H` | editor | Turn hitsounds on or off |
+| `-` / `=` | editor | Zoom the timeline out / in |
 | `Shift+K` | editor | Quick chart mode |
 | `Shift+F` | editor | [Hz tool](hz-tool.md) |
 | `Shift+U` | editor | [Chart helper](audio.md#chart-helper) |
 | `Esc` | window open | Close the focused Sapphire window |
 
 ## Quick chart
+
+These keys work while quick chart mode is on.
 
 | Key | Action |
 |-----|--------|
@@ -41,16 +63,17 @@ These are the defaults. Change them in `Alt+E` → **Keybinds**: click a key, th
 
 ## Toolbar digits
 
-The digits can also pick toolbar tools while no tile is selected. This is off by default, so a stray key can't change your tool. To use it, turn off **Remove toolbar shortcuts** in `Alt+E`.
+The digit keys can also choose toolbar tools while no tile is selected. This is off by default, so that a
+stray key cannot change your tool. To use it, turn off **Remove toolbar shortcuts** in the settings.
 
 ## Prism windows
 
 | Key | Action |
 |-----|--------|
-| `Alt+P` | Settings of every installed Prism mod |
-| `Alt+D` | Debug window |
+| `Alt+P` | The settings of every installed Prism mod |
+| `Alt+D` | The debug window |
 
-!!! note "Choosing your own keys"
-    The game uses 17 letters to place tiles, with **and** without `Shift`: `a b c d e h j m n q s t v w x y z`. If you bind one of them, that key no longer places a tile.
+## Keys without a default
 
-The keys for the [experimental tools](experimental.md) and for **Multitrack: edit as track / back** have no default. Set them on the same tab.
+The [experimental tools](experimental.md) and **Multitrack: edit as track / back** have no key by default. Set
+them on the **Keybinds** tab in the same way as any other key.
