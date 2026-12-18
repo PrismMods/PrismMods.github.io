@@ -1,9 +1,9 @@
 # PrismMods.github.io
 
 Home page for [PrismMods](https://github.com/PrismMods) — mods for
-*A Dance of Fire and Ice* — with a page per mod, docs for Sapphire and
-Topaz, and a docs home for the libraries (PrismLib, Facet). Quartz's docs
-live at [quartzz.xyz](https://quartzz.xyz/docs/).
+*A Dance of Fire and Ice* — with a page per mod, docs for Sapphire, Topaz
+and the libraries (PrismLib, Facet), and a docs home that lists them.
+Quartz's docs live at [quartzz.xyz](https://quartzz.xyz/docs/).
 
 ## Layout
 

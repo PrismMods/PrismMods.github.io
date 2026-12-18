@@ -815,6 +815,7 @@ h3.reveal {
   font-size: 1.2rem;
   letter-spacing: -0.02em;
 }
+.docs .modlist + h2 { margin-top: 3.5rem; }
 
 /* ---------- credits ---------- */
 
