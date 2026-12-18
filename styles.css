@@ -815,7 +815,8 @@ h3.reveal {
   font-size: 1.2rem;
   letter-spacing: -0.02em;
 }
-.docs .modlist + h2 { margin-top: 3.5rem; }
+/* Each group after the first sits as far below the list above it as the home page's own groups. */
+.docs .modlist + h2 { margin-top: clamp(3rem, 8vh, 4.5rem); }
 
 /* ---------- credits ---------- */
 
