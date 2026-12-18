@@ -16,7 +16,7 @@ A *template* is an ordinary event that a script runs. `run flash` plays the even
 **Compile** puts working copies of those events on the *host tile* and turns the originals off. The host tile
 is tile 0. Write `host N` to use tile N instead.
 
-## Example: flash the screen on the third press
+## Example: Flash the screen on the third press
 
 This example counts presses of the `Up` key, and plays a flash on every third press.
 
@@ -39,7 +39,7 @@ This example counts presses of the `Up` key, and plays a flash on every third pr
 
 To change the script, edit it and press **Compile** again. The events from the previous compile are replaced.
 
-## A longer example
+## Example: Combine flags, counters and conditions
 
 ```text
 flag lights                    # off / on
@@ -55,7 +55,7 @@ on miss at 40:                 # hit judgements work per tile and can only run
     run shake
 ```
 
-## Language
+## Script language
 
 | Part | Syntax |
 |------|--------|
@@ -69,12 +69,12 @@ on miss at 40:                 # hit judgements work per tile and can only run
 
 A key press also counts as a hit. Add `nohit` to stop that.
 
-## How it works
+## Script state and compilation
 
 While the level plays, the game can change which events a key runs. The compiler uses this as memory: it
 makes one group of events for each combination of state and key.
 
-## Limits
+## Script limits
 
 - Events that change the path or the timing, such as SetSpeed, Twirl and Pause, cannot be used with `run`.
   They are skipped.

@@ -35,7 +35,7 @@ The path at the top, such as `#12 / Move Camera / 2`, shows where you are. `←`
 
 The search field lists the tile's events, in every folder, that contain all the words you type.
 
-### Folders
+### Event folders
 
 **+ Folder** puts the selected events in a new folder. Drag events or folders to reorder them; drop them on a
 folder to move them into it, or on `↑` to move them out of it. **Delete folder** keeps the events and moves
@@ -43,7 +43,7 @@ them up one level.
 
 Folders are saved with the level, and are copied together with their events.
 
-### Editing several events
+### Edit several events
 
 1. Select the events, and press **Edit**. The page shows the settings that all of them have. A setting whose
    values differ is marked `· mixed`.
@@ -54,7 +54,7 @@ Folders are saved with the level, and are copied together with their events.
 A mixed number has a chip beside it that switches between two modes. **Override** gives every event the same
 value. **Operation** calculates from each event's own value, for example `+5`, `-5`, `*2` or `/2`.
 
-### Example: make three camera moves twice as long
+### Example: Make three camera moves twice as long
 
 1. Select a tile that has three MoveCamera events with different durations, and open the **Event settings**
    tab.
@@ -64,13 +64,13 @@ value. **Operation** calculates from each event's own value, for example `+5`, `
 4. Click the chip beside the duration until it shows **Operation**, then type `*2` in the field.
 5. Press **Apply edits**. Each event's duration is now twice its old value, and the change is one undo step.
 
-### JSON in comments
+### JSON in editor comments
 
 If the text of an editor comment is JSON, **Open in JSON editor** opens it with line numbers and colours. The
 line that has an error is marked. **Indent** and **Minify** change the layout, and **Apply** writes the text
 back.
 
-## Copy and paste
+## Copy and paste events
 
 Select events, and press **Copy** in the event panel. Then select tiles:
 
@@ -79,7 +79,7 @@ Select events, and press **Copy** in the event panel. Then select tiles:
 
 When you next copy tiles, both keys work on tiles again.
 
-### Example: give two tiles the same effects
+### Example: Give two tiles the same effects
 
 1. Select the tile whose events you want to reuse, and open the **Event settings** tab.
 2. Select the events to copy, and press **Copy**.

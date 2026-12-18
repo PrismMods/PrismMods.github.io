@@ -38,7 +38,7 @@ and choose a **Shape**. **Generate** builds the run as one undo step.
 
 **Keep BPM** adds the SetSpeed event that the shape needs to keep the song's tempo.
 
-### Example: a full circle of 16 tiles
+### Example: Build a full circle of 16 tiles
 
 1. Click the tile after which the circle should start.
 2. Click **Circular path** on the toolbar. Its dialog opens.
@@ -71,7 +71,7 @@ Turn the tool on and click the selected tile. A row under the toolbar sets what 
 To change several tiles at once, select them first. A dialog opens that changes them all, with its own
 **Angle** field.
 
-### Example: a three-hit stack
+### Example: Build a three-hit stack
 
 1. Select the tile that should become a stack.
 2. Click **Pseudo** on the toolbar. The row of options appears under the toolbar.

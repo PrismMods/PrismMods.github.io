@@ -16,7 +16,7 @@ tile angle       A = 3 × B / F
 
 For example, a 20 Hz buzz at 175 BPM needs `3 × 175 / 20` = **26.25°** per tile.
 
-## Frequency, angle and BPM
+## Linked rows and padlock
 
 **Frequency (Hz)**, **Tile angle** and **Shape BPM** depend on each other: when you change one, another must
 change with it. The padlock on a row holds that row's value. Only one row can be locked at a time. With no row
@@ -31,7 +31,7 @@ locked, **Shape BPM** is the value that changes.
 **Write SetSpeed for this BPM** is on by default. It puts the speed change on the selected tile and restores
 the previous speed on the last tile of the run. If the two tempos are already equal, no event is added.
 
-## Length
+## Duration and pitch accuracy
 
 **Duration (beats)** is always exact. The number of tiles must be a whole number, so the pitch can be
 slightly off. **Actual Hz** shows the pitch you get, with the error in cents. A semitone is 100 cents, and an
@@ -40,7 +40,7 @@ error over 5 cents is highlighted.
 **Exact pitch (pad with a pause)** makes both the length and the pitch exact: the run stops slightly early,
 and a Pause event fills the rest.
 
-## Example: a 20 Hz buzz for 4 beats
+## Example: Add a 20 Hz buzz for 4 beats
 
 This example reproduces the calculation above in a level whose tempo is 175 BPM.
 
@@ -56,7 +56,7 @@ This example reproduces the calculation above in a level whose tempo is 175 BPM.
 If the error in **Actual Hz** is highlighted and the pitch matters, turn on **Exact pitch (pad with a pause)**
 before you press **Place**.
 
-## Circles
+## Circle options
 
 Turn on **Full circle** to close the run into a loop.
 
@@ -68,7 +68,7 @@ Turn on **Full circle** to close the run into a loop.
 - **Suggest sides & laps** finds the most accurate pair for your duration. Longer durations give better
   matches.
 
-## Notes and tuning
+## Note keyboard and tuning
 
 Click a key on the note keyboard to set the frequency to that note. `−` and `+` change the octave, and a wider
 window shows more octaves.
@@ -77,7 +77,7 @@ window shows more octaves.
 440 Hz. **EDO (steps / octave)** accepts 1 to 72. With a value other than 12, the keyboard becomes a row of
 equal steps, labelled like `7\19`.
 
-## Placing the run
+## Place the run
 
 **Place** adds the run after the selected tile as one undo step. A preview of the tiles is drawn while the
 window is open.

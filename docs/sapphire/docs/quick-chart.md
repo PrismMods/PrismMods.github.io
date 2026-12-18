@@ -24,7 +24,7 @@ The keys work in the editor, but not while you type in a field. You can change t
 | `U` | **Edit** an event on the tile. With several events, choose one with `1`–`9` or a click. `Enter` applies, `Esc` closes, and `Tab` moves between fields. |
 | `Shift+G` | Open another **angle pad**. |
 
-### Example: double the speed from one tile on
+### Example: Double the speed from one tile on
 
 1. With quick chart mode on, click the tile where the faster section begins.
 2. Press `O`. The **Set speed** prompt opens.
@@ -47,7 +47,7 @@ The angle pad places a run of tiles from a line of angles. One pad opens at the 
 when you turn quick chart mode on. Type the angles, and press `Enter` or **Place** to add the run after the
 selected tile. When several pads are open, `Enter` waits for a digit that chooses the pad.
 
-### Syntax
+### Angle syntax
 
 Angles are relative and separated by spaces: `180` continues straight on, and `90` makes a quarter turn.
 
@@ -58,7 +58,7 @@ Angles are relative and separated by spaces: `180` continues straight on, and `9
 | `90m 180` | A midspin after the tile marked `m` |
 | `(30t 150 180)*4` | The group four times. Groups can be nested. |
 
-### Example: a zigzag with Twirls
+### Example: Place a zigzag with Twirls
 
 1. Turn on quick chart mode with `Shift+K`, and select the tile after which the run should start.
 2. Click in the angle pad and type `(90t 90)*4`. While you type, the run is drawn half transparent after the
@@ -68,12 +68,12 @@ Angles are relative and separated by spaces: `180` continues straight on, and `9
 To place the same line again, change **Repeat** before you press `Enter`; the whole line is then placed that
 many times.
 
-### Preview
+### Run preview
 
 The run is drawn half transparent after the selected tile while you type, up to 200 tiles. While the
 [Hz tool](hz-tool.md) is open, its preview is shown instead.
 
-### Buttons
+### Angle pad buttons
 
 - **Repeat** places the whole line that many times.
 - The **swirl** button flips the Twirl of the first tile, in the first repetition only. Use it when the path

@@ -9,11 +9,11 @@ A mod supplies the content by subclassing `SuiteAdapter`. The work is divided as
 
 - **The shell owns the frame:** the window, the rail, the tab rows, the search box, the sidebar modes, the
   stored state, Escape and the layout round trip. When it is constructed, it applies the
-  [suite look](ui.md#the-suite-look) to the theme of the adapter's host once.
+  [suite look](ui.md#suite-look) to the theme of the adapter's host once.
 - **The adapter owns the content:** its Facet host, its categories and pages, how each page is built, extra
   search entries, the logo, the scale, the opacity, input blocking, and the hooks around "Edit layout".
 
-## A minimal adapter
+## Example: Write a minimal adapter
 
 The following adapter produces a menu with one category and one page containing a single switch:
 
@@ -46,7 +46,7 @@ sealed class MyModSuite : SuiteAdapter
 create one. `Facet.Bind.To(get, set)` connects the switch to the mod's setting: the switch reads the value
 with `get` and writes changes with `set`.
 
-## A fuller adapter
+## Example: Write an adapter with tabs
 
 A real menu usually has several categories. In the following example, the "Overlay" category shows its
 pages as a row of tabs, and the "Settings" category sits in the rail's last group:
@@ -90,7 +90,7 @@ public override void BuildPage(VisualElement panel, SuitePage page)
 
 The "Debug" tab is listed only while `Cfg.DebugMode` is true, through its `Visible` condition.
 
-## Creating, opening and updating the shell
+## Create, open and update the shell
 
 Construct the shell with the adapter, open it on a page, and call `Tick()` every frame:
 
@@ -120,7 +120,7 @@ _menu.Tick();
   theme, `HostOptions.Cursor`, `HostOptions.WheelSpeed` and `HostOptions.Log`, or the window falls back to
   Facet's defaults for them.
 
-## What the shell stores
+## Data the shell stores
 
 The shell stores the following keys through the host's `Read` and `Write`:
 
@@ -133,7 +133,7 @@ The shell stores the following keys through the host's `Read` and `Write`:
 
 A shell that was built ahead of time and never shown stores no window rectangle.
 
-## Pages
+## Build pages
 
 Build pages with the shell's frames, so that every mod's menu has the same structure:
 
@@ -155,7 +155,7 @@ Build pages with the shell's frames, so that every mod's menu has the same struc
 - **`ScaleRow`** is the menu's size slider. It only selects a size; an "Apply" button beside it saves the
   size and resizes the window.
 
-## The adapter's switches
+## Adapter switches
 
 - **`Master`** (with `MasterLabel`) places the mod's on/off switch under the rail. With a `MasterIcon`, it is
   shown as a power button instead, red while the mod is off. Toggling it is not recorded as an undo step.
@@ -180,7 +180,7 @@ public override bool CanEditLayout => Cfg.Enabled;
 public override void OpenLayoutEditor() => PrismBridge.EditLayout();   // see the layout editor page
 ```
 
-## The hub
+## Suite hub
 
 `SuiteHub` is a small window over a shell that a mod's hotkey opens. It shows the adapter's `HubButtons()`
 (each while its `Visible` condition holds, with its `Icon` before the label), followed by a Settings button,
@@ -207,7 +207,7 @@ _hub.Tick();   // every frame
 - Escape and the Close button hide the hub. A hub that is centred stays centred when its size changes; a hub
   the player moved keeps its position. `HubCentred` centres it each time it is shown.
 
-## Loading it safely
+## Load the suite menu safely
 
 The suite menu is newer than some PrismLib.UI copies that players still have installed, and only one copy
 loads per session. A mod must therefore cope with an older copy:

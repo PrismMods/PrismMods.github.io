@@ -3,7 +3,7 @@
 Topaz can change the font of the overlay, of the key viewer and of the game's own text. This page explains
 how to add fonts and where to choose them.
 
-## Adding fonts
+## Add fonts
 
 Topaz comes without extra fonts, to keep the download small. There are three ways to add them:
 
@@ -13,7 +13,7 @@ Topaz comes without extra fonts, to keep the download small. There are three way
 - **System fonts**: turn on **Include system fonts** on the **Appearance** page to list the fonts
   installed on your computer. Topaz reloads when you change this setting.
 
-### Example: install a font pack and use it for the stats
+### Example: Install a font pack and use it for the stats
 
 1. Press `Alt+T` (on a Mac, `Option+T`), then click **Settings**.
 2. In the list on the left, click **Appearance**.
@@ -44,7 +44,7 @@ Each part of Topaz has its own font setting:
 Where a font has more than one weight, settings such as **Label weight**, **Value weight** and
 **Count weight** choose how bold each piece of text is.
 
-## Game text
+## Game font
 
 **Game font** changes the game's own text. **Game default** leaves the game's fonts unchanged. When you
 choose any other font, these settings appear:
@@ -54,12 +54,12 @@ choose any other font, these settings appear:
 - **Line spacing**: the space between lines.
 - **Level stats size**: the size of the level statistics.
 
-Each part of the game's UI can also have its own weight. See [Elements](game-ui.md#elements).
+Each part of the game's UI can also have its own weight. See [Game UI elements](game-ui.md#game-ui-elements).
 
 If your font is missing a character, the game's original font is used for that character. Topaz does not
 change the text of other mods.
 
-### Example: use your own font for the game's text
+### Example: Use your own font for the game's text
 
 1. Press `Alt+T` (on a Mac, `Option+T`), then click **Settings**.
 2. In the list on the left, click **Game UI**, then click the **Layout** tab.

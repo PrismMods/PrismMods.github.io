@@ -61,13 +61,13 @@ complete set of working examples:
 [`GalleryParts.cs`](https://github.com/PrismMods/Facet/blob/main/Facet.Mod/GalleryParts.cs) and
 [`GalleryEditor.cs`](https://github.com/PrismMods/Facet/blob/main/Facet.Mod/GalleryEditor.cs).
 
-## Version
+## Documented version
 
 This documentation covers Facet **0.2** (`Facet.0.2.dll`). The minor version is part of the file name, so
 mods built against different minor versions run side by side; see
 [Versions and coexistence](compatibility.md).
 
-## Notes
+## License and disclaimers
 
 - **License.** Facet is released under the MIT license. The source is at
   [PrismMods/Facet](https://github.com/PrismMods/Facet).

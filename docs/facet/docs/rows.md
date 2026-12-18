@@ -4,7 +4,7 @@ A page is a column of rows. A **value row** shows a label and a control, and con
 data through a `Bind<T>`. This page describes every value row, the options they share, how to group rows
 into cards and sections, and the hooks for reacting to changes.
 
-## Binding your data
+## Bind your data
 
 A `Bind<T>` is a getter and a setter. Facet calls the getter on every refresh pass of the window (every
 100 ms by default, see `HostOptions.RefreshMs`) and calls the setter on each change the player makes. The
@@ -226,7 +226,7 @@ Controls.Toggle(page, "Show timings", Bind.To(() => Cfg.Timings, v => Cfg.Timing
 });
 ```
 
-### The returned control
+### Returned control
 
 Each value row returns a `Control<T>`:
 
@@ -269,7 +269,7 @@ if (_keyDone != null)
 }
 ```
 
-### Reading a key
+### Read a key
 
 `Input.ReadChord(down, held, chord, mouse)` is called every frame while a capture runs. `down` and `held`
 are your key reads (`UnityEngine.Input.GetKeyDown` and `GetKey`, or your own).
@@ -297,7 +297,7 @@ are your key reads (`UnityEngine.Input.GetKeyDown` and `GetKey`, or your own).
   Cancel and Escape cancel the capture in this mode. Without `Prompt`, `Mouse` does nothing (Facet logs
   this once).
 
-### Starting a capture from code
+### Start a capture from code
 
 `keyRow.BeginCapture()` does what a click on the row does, for a "Rebind key" command. It returns false
 when the row is not a Key row, has no `Capture`, or is not on a panel. For an editor's "Rebind key",

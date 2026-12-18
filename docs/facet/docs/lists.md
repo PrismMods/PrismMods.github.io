@@ -14,7 +14,7 @@ Each part follows `Items` by key: it rebuilds only the entries whose keys appear
 reads the rest again in place. In the examples on this page, `Doc`, `Profile`, `Layout` and the other
 names stand for your mod's own code.
 
-## Reorder
+## Reorder group
 
 `Controls.Reorder<T>(parent, configure)` shows a group of items as a tab strip, or as a list of rows with
 `Vertical`. One `Reorder` is one group; two groups side by side, such as hands and feet, are two
@@ -64,7 +64,7 @@ name. `Move` receives the old and new index, and `Menu` and `Add` return lists o
 - Of the inherited options, only `Id` and `Tooltip` apply. The parts are named `Id-item`, `Id-head`
   (with `DragFromText`), `Id-text`, `Id-mark`, `Id-title`, `Id-add`, `Id-drop` and `Id-rename`.
 
-## Repeat
+## Repeat boxes
 
 `Controls.Repeat<T>(parent, items, key, build)` builds one box per item, keyed by `key`, and keeps the
 boxes in step with the list. The following code shows one card of rows per key binding:
@@ -202,7 +202,7 @@ Your store reports a `ListState` (`Idle`, `Loading`, `Error`, `Empty` or `Ready`
 - Spinners turn at `Anim.Speed` (and stand still at 0) only while shown. The parts are named
   `search-list`, `-field`, `-status`, `-spinner`, `-extra`, `-body` and `-footer`.
 
-## Scroll end
+## Detect scroll end
 
 `Ui.ScrollEnd(e, margin, reached)` calls `reached` when the end of `e` comes within `margin` pixels of
 the bottom of the nearest scroll view's visible area, or when `e` is no taller than that area. It is the

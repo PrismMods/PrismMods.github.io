@@ -5,7 +5,7 @@ to read and write its value. The mod keeps storing its settings in its own way; 
 description. Because every loaded mod describes its settings in the same form, they can be shown together in
 one window (Prism · Settings, opened with Alt+P) and searched together.
 
-## Describing settings
+## Describe settings
 
 A mod hands its whole list of settings to `ModHandle.DescribeSettings` once, after it has registered:
 
@@ -28,7 +28,7 @@ setting appears only after another feature is enabled.
 
 An entry with no `Id` or no `Get` is skipped.
 
-## A fuller example
+## Example: Describe common setting kinds
 
 The following description covers each common kind of setting. `Get` returns the current value, and `Set`
 receives the new value, writes it, and saves it:
@@ -85,7 +85,7 @@ When Prism · Settings draws these entries, `Set` receives the following types:
 | `Key` | The key's name, such as `"F5"` | The name of the key the player pressed, such as `"F6"` |
 | `Action` | Anything (the value is not shown) | `null`, when the button is pressed |
 
-## The fields of a setting
+## Setting fields
 
 | Field | Meaning |
 |---|---|
@@ -101,7 +101,7 @@ When Prism · Settings draws these entries, `Set` receives the following types:
 | `ActionLabel` | For `Action`: the text of the button. |
 | `Visible`, `Enabled` | Optional conditions for hiding a row or showing it disabled. They are stored in the schema, but Prism · Settings does not read them at present. |
 
-## Reading the schema
+## Read the schema
 
 The registry can be read by any mod, for example to offer a search box of its own:
 
@@ -139,7 +139,7 @@ lines of the form `key=value`, and appear first in Prism · Settings. Read them 
 bool showFps = PrismLib.Config.GetBool(PrismLib.Prism.FpsKey);
 ```
 
-### Applying them every frame
+### Apply settings every frame
 
 `PrismLib.dll` cannot reference Unity or Facet, so it cannot apply these settings itself. Each mod's bridge
 copies them into PrismLib.UI every frame, inside a `NoInlining` method that its caller wraps in a

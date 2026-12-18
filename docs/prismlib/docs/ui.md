@@ -21,9 +21,9 @@ what is specific to the Prism mods. A mod may use either set of types; newer fea
 - PrismLib.UI's default Facet host is named `PrismLib`. It connects Facet's log, language, stored window
   geometry and theme to PrismLib.UI's own. A settings row is built under a host named `PrismLib/<owner>`,
   so that it is translated with the owning mod's words.
-- Facet's [gotchas](/docs/facet/gotchas/) apply to every Prism window as well.
+- Facet's [common pitfalls](/docs/facet/gotchas/) apply to every Prism window as well.
 
-## What it contains
+## Package contents
 
 - **Windows on UI Toolkit:** `Surface`, `Window` (drag, resize and scale), `Nav`, `Tabs`, and a set of rows
   (toggle, slider, choice, text, colour and key binding).
@@ -34,14 +34,14 @@ what is specific to the Prism mods. A mod may use either set of types; newer fea
 - **Escape:** `Ui.HandleEscape` closes the topmost popup or window once per key press, even when several
   mods poll the Escape key.
 - **The input gate:** `InputGate` keeps keys, the scroll wheel and mouse clicks away from the game while a
-  Prism window is open ([described below](#the-input-gate)).
+  Prism window is open ([described below](#input-gate)).
 - **Shared panels:** `DebugPanel` (the logs and fields of every mod), `SettingsPanel` (which draws the
   [settings schema](settings.md)), `LayoutEditor` and `FpsCounter`.
 - **Fonts** loaded from files, and `FontFix`, which allows operating-system fonts whose regular weight is
   not named "Regular" to load on the Steam Linux runtime.
 - **The [suite menu](suite-shell.md)** and the **[update toast](toast.md)**.
 
-## The suite look
+## Suite look
 
 Every Prism window uses the suite skin, `Suite`, while each mod keeps its own accent colour. Every theme
 that PrismLib.UI creates follows the skin: neutral greys, window corners with a radius of 6 and control
@@ -62,7 +62,7 @@ corners with a radius of 3, no lines between rows, and the accent used only to s
 - A mod with a Facet host of its own applies the skin to that host's theme with `Suite.Wear(theme)`, then
   sets `Role.Accent` and `Role.Focus`, and calls `theme.Notify()` after any later change.
 
-## Words
+## Translate text with `Words`
 
 Text is passed through `Words.T`, with the English text as the key. `Ui.Text`, `Ui.Btn`, row labels and
 tooltips are translated automatically, so page code never calls `Words.T` itself. Register your mod's
@@ -80,7 +80,7 @@ Words.Language = () => MySettings.Instance.language;
 mod's "Undo" (removing a patch) was once shown with the level editor's word for undoing an edit. For this
 reason a settings row consults only its own mod's translator, and a mod without a table shows English.
 
-## The input gate
+## Input gate
 
 The game reads the keyboard and the mouse wheel directly from `UnityEngine.Input` and from its own input
 layer. Without a gate, typing into a search box would place tiles, and scrolling a list would zoom the

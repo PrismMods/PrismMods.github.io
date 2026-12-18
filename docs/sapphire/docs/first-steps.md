@@ -3,7 +3,7 @@
 This page introduces the parts of Sapphire you use in every session, and ends with a short exercise that
 builds and tests a few tiles. Install Sapphire first (see [Install](install.md)), then open the level editor.
 
-## Three controls that are always there
+## Power button, settings and manual
 
 - **The power button**, in the top-right corner, turns all of Sapphire off and on. When it is off, you have
   the game's own editor.
@@ -11,23 +11,23 @@ builds and tests a few tiles. Install Sapphire first (see [Install](install.md))
   **Updates** and **Misc**. A row with a `?` badge shows an explanation when you hover over it.
 - **The `?` button**, beside the name of the active tool, opens the manual inside the editor.
 
-## The toolbar
+## Toolbar tools
 
 The [toolbar](toolbar.md) runs along the top of the screen. Hover over a tool to see its name and key, and
 click it to turn the tool on.
 
-## Placing events
+## Place events
 
 The **Events** tab in the left sidebar holds the event palette. Select a tile and press a digit to switch to
 an event; press the same digit again to add that event to the tile. The **Event settings** tab on the right
 lists the events on the selected tile. See [Events](events.md).
 
-## Charting from the keyboard
+## Chart with quick chart mode
 
 Press `Shift+K` to turn on [quick chart mode](quick-chart.md). In this mode, Twirls, speed changes, pauses and
 holds each have one key, and the angle pad places a whole run of tiles from a line of angles.
 
-## Seeing the song
+## View the song on the timeline
 
 The [event timeline](timeline.md) along the bottom of the screen shows every event at its time in the song,
 with the song's waveform below. The **Audio** button beside the song offset in the level settings opens the
@@ -39,12 +39,12 @@ The text in the bottom-right corner lists the keys you can use at the moment. A 
 have used it three times in a session. The **Keybinds** tab of the settings has the full list, and so does
 [Keybindings](keybindings.md).
 
-## Testing your level
+## Test your level
 
 Press `Alt+M`, or click the pencil chip above the right end of the timeline, to switch between charting (Edit
 mode) and playtesting (Play mode). See [Edit and Play mode](playback.md).
 
-## Exercise: chart and test four tiles
+## Example: Chart and test four tiles
 
 This exercise uses the angle pad to place a square of four tiles, adds a Twirl, and plays the result.
 

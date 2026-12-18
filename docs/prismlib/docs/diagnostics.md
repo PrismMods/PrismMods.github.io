@@ -6,13 +6,13 @@ mods. The registry of what each mod contributes lives in `PrismLib.dll`, the win
 PrismLib.UI, and a [claim](claims.md) decides which mod draws it, so that two mods never draw identical
 copies on top of each other.
 
-## The debug window
+## Debug window
 
 Pressing **Alt+D** in any Prism mod opens the same window. It shows the logs and fields of every registered
 mod, not only those of the mod whose key was pressed. In the Prism mods, the hosting mod also adds a
 `Prism` tab that lists the loaded mods, the held claims and the key conflicts.
 
-### Contributing a log and fields
+### Contribute a log and fields
 
 A mod contributes a log tab with `AddLog` and a group of live values with `AddFields`:
 
@@ -37,7 +37,7 @@ time the window refreshes.
 - Adding a source again under the same name replaces it.
 - **`Diagnostics.Unregister(modId)`** removes a mod's sources. Call it when the mod shuts down.
 
-### Hosting the window
+### Host the window
 
 One mod draws the window for all of them: the mod that holds `StateKey.DebugPanel`. It builds PrismLib.UI's
 `DebugPanel` over the registered sources, answers `Diagnostics.ToggleRequested`, and calls the panel's
@@ -91,7 +91,7 @@ source is added or removed.
 `TMP_FontAsset.sourceFontFile`: that is the game's display typeface, which is hard to read as a long log and
 does not align columns.
 
-## Other mods
+## Detect other Prism mods
 
 PrismLib also lets a mod learn about the other Prism mods that are running:
 
@@ -114,14 +114,14 @@ PrismLib also lets a mod learn about the other Prism mods that are running:
     if (PrismLib.Prism.PointerOverModUi()) return false;   // leave the wheel to the panel under the pointer
     ```
 
-## The layout editor
+## Layout editor
 
 The layout editor is one full-screen session in which the player moves the on-screen elements of every
 Prism mod. It supports selection, dragging with edge and centre snapping, resizing from a corner, a rotation
 knob that snaps to quarter turns, a nine-way anchor, numeric fields for X, Y, size and rotation, a crop mode,
 and undo.
 
-### Describing what can move
+### Describe what can move
 
 A mod describes each movable element as a `LayoutTarget`, a set of delegates. The editor reads the element's
 box through them and writes the player's changes back through them; it never needs to know how the element
@@ -160,7 +160,7 @@ change appears as the player drags.
   target's mod has gone away, the target is hidden and the problem is logged once.
 - **`DescribeLayout` replaces** the mod's previous list, in the same way as `DescribeSettings`.
 
-### Opening the editor
+### Open the editor
 
 Any mod opens the editor with **`Layout.RequestOpen(modId)`**, which opens it on that mod's tab, or with
 **`Layout.RequestOpen()`**, which opens it on the tab of every mod's targets. The mod that holds `StateKey.LayoutEditor` hosts

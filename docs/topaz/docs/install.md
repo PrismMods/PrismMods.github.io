@@ -28,7 +28,7 @@ The **game folder** is the folder that holds *A Dance of Fire and Ice*. Every mo
 
 Keep this window open: the steps below move files into it.
 
-## UnityModManager
+## Install with UnityModManager
 
 Follow these steps if you use UnityModManager.
 
@@ -43,13 +43,13 @@ Follow these steps if you use UnityModManager.
 7. Press `Alt+T` (on a Mac, `Option+T`).
    The Topaz hub appears. Topaz is installed.
 
-## MelonLoader
+## Install with MelonLoader
 
 Follow these steps if you use MelonLoader.
 
 1. Install the [UMMBridge](https://github.com/modlist-org/UMMBridge/releases/latest) plugin.
     - On macOS and Linux, Celestine Client installs UMMBridge together with MelonLoader.
-    - On Windows, follow [Installing UMMBridge on Windows](#installing-ummbridge-on-windows) below.
+    - On Windows, follow [Install UMMBridge on Windows](#install-ummbridge-on-windows) below.
 2. Download `Topaz.zip` from the [releases page](https://github.com/PrismMods/Topaz/releases/latest).
 3. Open `Topaz.zip`.
    You see one folder, named `Topaz`.
@@ -59,7 +59,7 @@ Follow these steps if you use MelonLoader.
 6. Start the game and press `Alt+T` (on a Mac, `Option+T`).
    The Topaz hub appears. Topaz is installed.
 
-### Installing UMMBridge on Windows
+### Install UMMBridge on Windows
 
 These steps are for Windows only.
 
@@ -80,13 +80,13 @@ These steps are for Windows only.
     UnityModManager loads Topaz from `Mods/Topaz`, and MelonLoader loads it from `UMMMods/Topaz`. If
     both folders exist, Topaz asks which mod loader you use and offers to delete the other copy. Your
     settings, key counts and attempts are kept. See
-    [Two copies installed](troubleshooting.md#two-copies-installed).
+    [Two copies installed](troubleshooting.md#topaz-is-installed-twice).
 
 !!! warning "Extracting on macOS"
     On macOS, extracting a folder over a folder with the same name **replaces** the whole folder,
     including the files you added to it. Move the new files into the existing folder by hand instead.
 
-## Updating
+## Update Topaz
 
 When a new version is available, Topaz shows a popup titled **Topaz — update available** with three
 buttons:
@@ -98,7 +98,7 @@ buttons:
 
 Updating keeps your settings, key counts and attempts.
 
-### Choosing a build channel
+### Choose a build channel
 
 The **build channel** decides which versions Topaz offers: **Stable**, **Beta** or **Alpha**. Until you
 choose one, Topaz uses the channel of the version you installed.
@@ -111,12 +111,12 @@ choose one, Topaz uses the channel of the version you installed.
 **Alpha** and **Beta** include every version of the channels below them. If you change to a lower
 channel, Topaz offers the newest version on that channel, even if it is older than the version you have.
 
-### Updating by hand
+### Update by hand
 
 Download the latest `Topaz.zip` and move its `Topaz` folder over your copy, the same way you installed
 it. On macOS, read the warning above first.
 
-## Good to know
+## Additional notes
 
 - Mods and mod loaders can crash the game or make it unstable. If you run into problems, try playing
   without mods, reinstall your mod loader, or contact the mod's developers.

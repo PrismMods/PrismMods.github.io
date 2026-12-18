@@ -19,7 +19,7 @@ that a feature needs, only that feature turns off; the rest of Sapphire keeps wo
 Levels made with Sapphire play in the game without the mod. Level variables are saved as plain numbers,
 scripts are saved as ordinary events, and multitracks, folders and tempo maps are kept in editor comments.
 
-## Pages
+## Documentation pages
 
 If you are new to Sapphire, read [Install](install.md) and then [First steps](first-steps.md). The other pages
 each describe one part of the mod and can be read in any order.

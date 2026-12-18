@@ -42,7 +42,7 @@ These rules make the sharing safe:
 
 As a result, a mod built against 0.2.0 runs on any 0.2.x copy.
 
-## What the loaded copies share
+## State shared by loaded copies
 
 Some things must be one per game, whichever version drew the window:
 
@@ -69,7 +69,7 @@ Anim.SmoothScroll = Cfg.SmoothScroll;
 
 Here `Cfg` stands for your mod's settings object.
 
-## What this means for your mod
+## Requirements for your mod
 
 - **Ship the DLL under its own name.** Place `Facet.0.2.dll` beside your mod, or depend on the standalone
   Facet mod. Never rename it, and never merge it into your own assembly; either would break the sharing

@@ -6,7 +6,7 @@ hide parts of the game's own screen.
 
 [Install Topaz](install.md){ .md-button .md-button--primary }
 
-## Opening Topaz
+## Open Topaz
 
 Topaz has two windows: a small **hub** and the full **settings menu**.
 
@@ -29,7 +29,7 @@ nothing in the game, but you can still open the menu.
 !!! note "Topaz 1.3.6"
     Topaz 1.3.6, the version for game version 2.9.8, opens its menu with `Ctrl+T` instead.
 
-## Features
+## Topaz features
 
 | Feature | What it does |
 |---------|--------------|

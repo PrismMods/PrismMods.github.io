@@ -32,7 +32,7 @@ value:
 `Bind<T>.Mixed` and `Control<T>.Mixed` are true while any item's value differs from the first, compared
 with `EqualityComparer<T>.Default`. Both are false for every other kind of bind.
 
-## A complete inspector
+## Example: Build a complete inspector
 
 The following page places a menu bar, a canvas and an inspector in the right column, with other
 content in the left column:
@@ -58,14 +58,14 @@ Controls.Live(scroll, () => canvas.SelectionVersion, box =>
 - **`key` and `all`** let an undo find the items again by key, even after they were replaced by new
   objects (see below).
 - **`UndoDocument`** binds each step to the document it was made on (see
-  [Undo history](undo.md#validity)).
+  [Undo history](undo.md#step-validity)).
 
 `Editor.Doc` is a static field, not a local variable, and this matters. The `all` and `UndoDocument`
 functions are held by every undo step for the rest of the session, so they must not capture the page's
 locals. C# gives the lambdas of one scope one shared closure, and `() => canvas.Selection` puts the
 canvas, and with it the whole page, into that closure.
 
-## How Bind.Many records undo
+## Undo with `Bind.Many`
 
 A write through a row records one step. The step stores the items it wrote (or, with `key`, their keys)
 and each item's own old value. An undo puts each value back, so a mixed selection comes back mixed. A

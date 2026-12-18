@@ -19,7 +19,7 @@ Every installation method below asks you to open the game folder. To open it:
 
 A file window opens. This window shows the game folder, and mods go inside it.
 
-## Windows, with UnityModManager
+## Install with UnityModManager on Windows
 
 1. Install UnityModManager for A Dance of Fire and Ice, if it is not installed yet. Open the UnityModManager
    installer, choose **A Dance of Fire and Ice** in its list of games, and press **Install**.
@@ -33,12 +33,12 @@ A file window opens. This window shows the game folder, and mods go inside it.
 If you prefer to copy the files yourself, open the zip, and drag the `Sapphire` folder into the `Mods` folder
 inside your [game folder](#find-your-game-folder).
 
-## With MelonLoader
+## Install with MelonLoader
 
 Under MelonLoader, Sapphire needs the [UMMBridge](https://github.com/modlist-org/UMMBridge/releases/latest)
 plugin, which lets MelonLoader load UnityModManager mods.
 
-### macOS and Linux
+### Install on macOS and Linux
 
 1. Install MelonLoader and UMMBridge with [Celestine Client](https://prismmods.github.io/celestine/), which
    sets up both for you.
@@ -52,16 +52,16 @@ plugin, which lets MelonLoader load UnityModManager mods.
     merging the two. When you update a folder that already exists, copy the files inside it instead of the
     folder itself.
 
-### Windows
+### Install on Windows
 
 1. Install MelonLoader for A Dance of Fire and Ice.
-2. Install UMMBridge, as described in [Installing UMMBridge on Windows](#installing-ummbridge-on-windows) below.
+2. Install UMMBridge, as described in [Install UMMBridge on Windows](#install-ummbridge-on-windows) below.
 3. Open your [game folder](#find-your-game-folder). If it has no `UMMMods` folder, create a folder with that
    name.
 4. Open the Sapphire zip, and drag the `Sapphire` folder into `UMMMods`.
 5. Start the game and open the level editor. The power button appears in the top-right corner.
 
-### Installing UMMBridge on Windows
+### Install UMMBridge on Windows
 
 1. Close the game, and open your [game folder](#find-your-game-folder).
 2. Open the `Plugins` folder. If it contains a file named `UMMCompat.dll`, delete that file. UMMBridge replaces
@@ -73,7 +73,7 @@ plugin, which lets MelonLoader load UnityModManager mods.
 6. Drag both folders into the game folder. Windows merges them with the folders of the same name that are
    already there.
 
-## Updating
+## Update Sapphire
 
 Sapphire checks its GitHub releases once per session. When a newer build exists, a notification appears in
 the corner of the screen.

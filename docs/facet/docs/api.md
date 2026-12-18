@@ -4,7 +4,7 @@ This page lists Facet 0.2's public API by area, with a short note on each part a
 that explains it with examples. Use it to find the name of a part; read the linked page before you use
 the part for the first time.
 
-## Conventions
+## API conventions
 
 Four conventions hold across the whole API.
 
@@ -56,17 +56,17 @@ surface.EscapeHandler = () =>
 | Settings window | `SettingsWindow.Open` (`Surface`, `Window`, `Nav`, `Tick`, `Dispose`); `SettingsWindowOptions` (`Initial`, `InitialFraction`, `Search`, `CompactRail`, `Icon`, `RailWidth`) | [Settings window](settings-window.md) |
 | Sidebar | `NavItem` (`Title`, `Tooltip`, `Icon`, `Build`, `Children`, `Revision`, `Owner`, `VisibleWhen`, `Group`, `OnHit`), `NavItem.Heading`; `Nav.Go`, `Push`, `Pop`, `Refresh`, `Rebuild`, `RemoveOwner`, `Compact`, `CompactButton`, `CompactChanged`, `Collapsible`, `ToggleRail`, `Inset`, `InsetChanged`; `Sizes.Icon` (16) | [Settings window](settings-window.md) |
 | Search | `Nav.AddSearchSource` with `SearchIndex.Entry` (`Label`, `Where`, `Open`, `Tip`; `Label` and `Where` are English keys); `SearchIndex.Hit.Tab`; `NavItem.OnHit` | [Settings window](settings-window.md) |
-| Input | `Input.HandleEscape`, `HandleUndo`, `TickWheel`, `ReadChord`, `ChordCancel`, and the queries listed under [Conventions](#conventions) | [Use it from a mod](quickstart.md) |
-| Cursors | `HostOptions.Cursor`, asked first to set the OS cursor for a `Cursors.Kind` (and every frame while it is held); a hook returns false for a kind it does not know, and Facet then draws that cursor itself | [Canvas](canvas.md#cursors) |
+| Input | `Input.HandleEscape`, `HandleUndo`, `TickWheel`, `ReadChord`, `ChordCancel`, and the queries listed under [Conventions](#api-conventions) | [Use it from a mod](quickstart.md) |
+| Cursors | `HostOptions.Cursor`, asked first to set the OS cursor for a `Cursors.Kind` (and every frame while it is held); a hook returns false for a kind it does not know, and Facet then draws that cursor itself | [Canvas](canvas.md#cursor-hooks) |
 
 ## Theme and motion
 
 | Area | API | Page |
 |---|---|---|
 | Theme | `Theme.Dark`, `new Theme()`, `Theme.FromAccent`, `Recolour`, `SetAccent`, `theme[role]`, `Notify`; `Theme.Use`, `Surface.Theme` | [Theming](theming.md) |
-| Roles | `Role` (`Panel`, `PanelBorder`, `TitleBar`, `Row`, `RowAlt`, `RowHover`, `Text`, `TextMuted`, `Accent`, `Danger`, `AccentText`, `Focus`, `Rail`, `Line`, `Off`, `Guide`) | [Theming](theming.md#roles) |
+| Roles | `Role` (`Panel`, `PanelBorder`, `TitleBar`, `Row`, `RowAlt`, `RowHover`, `Text`, `TextMuted`, `Accent`, `Danger`, `AccentText`, `Focus`, `Rail`, `Line`, `Off`, `Guide`) | [Theming](theming.md#theme-roles) |
 | Sizes and looks | `Theme.Sizes` (`Sizes`, including `ControlPad`, `FieldPad`, `ItemHeight`, `RowPadY`, `TabGap`, `CardWidth`, `DialogMinWidth`, `DialogMaxWidth` and the `Canvas…` sizes); `Theme.Looks` (`Looks`, including `Group`, `Stage` and `Rule`); `Look` (including `SelectedBorder`) and `Look.Copy()`; `Paint.Forget`, `Paint.Tint` | [Theming](theming.md) |
-| Fonts | Facet's own fonts, with Chinese and Japanese support; `Fonts.Has(font, text)` tells whether every character of a text draws through a font and its fallbacks | [Hosts](hosts.md#languages) |
+| Fonts | Facet's own fonts, with Chinese and Japanese support; `Fonts.Has(font, text)` tells whether every character of a text draws through a font and its fallbacks | [Hosts](hosts.md#language-selection) |
 | Motion | `Anim.Speed` (shared by every loaded copy); `Anim.SmoothScroll` (shared, off by default), which makes a wheel step glide over 200 ms at speed 1; `Anim.Hover` (60 ms) | [Versions and coexistence](compatibility.md) |
 | Wheel | `Input.TickWheel`, once per frame; `HostOptions.WheelSpeed`, the panel pixels per wheel notch (60 when unset) | [Hosts](hosts.md) |
 
@@ -74,7 +74,7 @@ surface.EscapeHandler = () =>
 
 | Area | API | Page |
 |---|---|---|
-| Binds | `Bind.To`, `Bind.Value`, `Bind.Many` (by key); `Bind<T>.Then`, `Bind<T>.Mixed` | [Rows](rows.md#binding-your-data) |
+| Binds | `Bind.To`, `Bind.Value`, `Bind.Many` (by key); `Bind<T>.Then`, `Bind<T>.Mixed` | [Rows](rows.md#bind-your-data) |
 | Value rows | `Controls.Toggle`, `Slider`, `Number`, `IntSlider`, `Range`, `Choice`, `Dropdown`, `Text`, `Colour`, `Key`, `Info`; their options (`SliderOptions` with `Scale` and `Scrub`, `RangeOptions`, `TextOptions` with `Live`, `Placeholder` and `MaxLength`, `KeyOptions` with `Chord`, `Prompt` and `Mouse`, `InfoOptions.Tone`); `Controls.BeginCapture` | [Rows](rows.md#value-rows) |
 | Typed rows | `Controls.Dropdown<T>`/`DropdownOptions<T>` (with `ItemFace`), `Controls.Choice<T>`/`ChoiceOptions<T>`, `Controls.Enum<TEnum>` | [Rows](rows.md#choices) |
 | Buttons | `Controls.Action`, `Controls.Danger`, `Controls.DangerButton` | [Rows](rows.md#buttons) |
@@ -93,7 +93,7 @@ surface.EscapeHandler = () =>
 remains, so a mod built against it still loads. Every switch (`Toggle`, `PageHeader`, `Tile`) flips on
 Enter or Space as it does on a click.
 
-## Editors
+## Editor APIs
 
 | Area | API | Page |
 |---|---|---|

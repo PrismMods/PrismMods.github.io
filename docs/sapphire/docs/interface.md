@@ -4,10 +4,10 @@ Sapphire gives the editor a dark look with a blue accent. This page describes it
 hints and language. You can change the accent colour with **Accent colour** in the settings (`Alt+E`). The
 power button in the top-right corner brings back the game's own look.
 
-## Windows
+## Move, resize and dock windows
 
 Drag a window by its title to move it, and by its edge to resize it. Most windows can also go into a
-[sidebar](level-settings.md#sidebars).
+[sidebar](level-settings.md#sidebar-tabs-and-windows).
 
 Windows keep their place until you close the game. To keep them after a restart as well, turn on
 **Keep panel layout after restart** in the settings (`Alt+E` → **Misc**).
@@ -26,7 +26,7 @@ The file button opens a menu with the game's file actions and Sapphire's backups
 
 Backups include changes you have not saved yet, and have the date and time in their name.
 
-### Example: back up a level before a big change
+### Example: Back up a level before a big change
 
 1. Open the file menu with the file button.
 2. Choose **Back up all files**. A copy of the level folder, including unsaved changes, is written to the
@@ -35,7 +35,7 @@ Backups include changes you have not saved yet, and have the date and time in th
    [Install](install.md#find-your-game-folder)), then `Mods` (or `UMMMods` under MelonLoader), then
    `Sapphire`, then `Backups`. The newest copy has the current date and time in its name.
 
-## Undo
+## Undo steps
 
 The game adds an undo step each time you select a tile. Sapphire leaves those steps out, so `Ctrl+Z` goes
 straight back to your last edit, and selecting a tile does not clear the redo history. To get the game's
@@ -55,7 +55,7 @@ list off.
 Sapphire shares two windows with the other Prism mods. `Alt+P` opens the settings of every installed Prism mod
 in one place, and `Alt+D` opens the debug window. `Esc` closes them.
 
-## Language
+## Interface language
 
 Sapphire is available in English and Korean, and follows the game's language by default. To choose one,
 use **Language** in the settings (`Alt+E`).

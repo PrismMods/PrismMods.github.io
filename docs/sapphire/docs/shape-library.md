@@ -4,7 +4,7 @@ The shape library holds runs of tiles that you can place again and again: built-
 charting patterns, and shapes you save yourself. Open it from the toolbar. It can float as a window or sit in
 a sidebar, and you can resize it from any edge.
 
-## Placing a shape
+## Place a shape
 
 1. Select a tile.
 2. Choose a category and a shape. The preview draws the path.
@@ -32,10 +32,10 @@ The categories start folded; click one to open it. Most of the shapes come from 
 
 The default repeat count makes half a turn, or closes the figure.
 
-## Your own shapes
+## Create your own shapes
 
 Press **+ Shape** to open the **New shape** form, and fill in the **Name**, the **Category** and the
-**Angles**. The angles use the same notation as the [angle pad](quick-chart.md#syntax), for example
+**Angles**. The angles use the same notation as the [angle pad](quick-chart.md#angle-syntax), for example
 `30t 30t 180`. **From selection** fills in the angles and Twirls of the tiles you have selected. Your own
 shapes start with a repeat count of 1.
 
@@ -44,7 +44,7 @@ Shapes and categories are kept after a restart.
 
 The angle pad's **Add to Shape Library** button also saves runs here, in the **From Angle Pad** category.
 
-### Example: save a run you charted
+### Example: Save a run you charted
 
 The following steps save four tiles you have already charted, so that you can place them elsewhere:
 

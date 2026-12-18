@@ -13,14 +13,14 @@ the left. The **Key Viewer** switch at the top of the page shows or hides both k
 | **Hand** | **10k**, **12k**, **16k** | yes, with **12k** |
 | **Foot** | **2k**, **4k**, **8k**, **16k** | no |
 
-## Choosing a preset
+## Choose a preset
 
 The **Hand** and **Foot** sections of the page each have:
 
 - **Enabled**: shows or hides that key viewer.
 - **Preset**: the preset in use.
 - **Edit hand preset** or **Edit foot preset**: opens the preset in use. See
-  [Editing a preset](#editing-a-preset).
+  [Editing a preset](#edit-a-preset).
 - **Add hand preset** or **Add foot preset**: click **Add** to create a new preset, which becomes the
   preset in use.
 
@@ -30,7 +30,7 @@ The **Display** section applies to both key viewers:
 - **Font**, **Label weight** and **Count weight**: the font of the keys and how bold their label and
   count are. See [Fonts](fonts.md).
 
-### Example: use the 16-key hand layout and turn on the foot keys
+### Example: Use the 16-key hand layout and turn on the foot keys
 
 1. Open the **Key Viewer** page.
 2. In the **Hand** section, click the menu next to **Preset** and choose **16k**.
@@ -40,7 +40,7 @@ The **Display** section applies to both key viewers:
 4. Next to **Preset** in the **Foot** section, choose **4k**.
    The foot key viewer shows four keys.
 
-## Editing a preset
+## Edit a preset
 
 A preset is made of **rows**, and each row is made of **cells**. A cell is a key, or a **KPS** or
 **Total** counter. The top row sets the width of the key viewer, and the rows below stretch to match.
@@ -69,7 +69,7 @@ The page of a preset has these sections:
 - **Preset**: **Persist counts**, **Export to DM Note**, **Reset counters** and, when there is more than
   one preset, **Delete this preset**.
 
-### Example: change which key a cell shows
+### Example: Change which key a cell shows
 
 1. Open the **Key Viewer** page and click the arrow next to **Edit hand preset**.
 2. In the **Keys** section, right-click the cell you want to change.
@@ -106,7 +106,7 @@ with the key limiter off, a ghost key sends up rain and also hits tiles.
 Ghost-key rain is yellow unless you turn on **Custom rain color** in the **Color** section and choose
 another **Rain color**.
 
-## Counts
+## Press counts
 
 Each key counts its presses. A **Total** cell adds up the presses of the preset's keys, and a **KPS** cell
 counts the presses in the last second.
@@ -120,7 +120,7 @@ zero, in every preset; it asks **Sure?**, and you click it again to confirm.
 Topaz can read and write the `preset.json` files of [DM Note](https://github.com/DmNote-App/DmNote),
 another key viewer.
 
-### Example: import a DM Note preset
+### Example: Import a DM Note preset
 
 1. Open the **Key Viewer** page and click the arrow next to **DM Note presets**.
 2. Click **Open** next to **Open DM Note folder**.

@@ -3,7 +3,7 @@
 This page describes the actions Sapphire adds to the right-click menu of tiles, *picks* (a way to choose
 tiles that are not next to each other), hidden midspins, and beat drops.
 
-## Right-click menu
+## Tile right-click menu
 
 Right-click a tile to open the single-tile menu. It has the game's own actions, and also
 **Copy (select events)** and **Cut (select events)**, which let you choose which event types to take.
@@ -26,7 +26,7 @@ Sapphire keeps the last 20 safe deletes, also after a restart.
 
 The menu also has the [multitrack](multitrack.md) actions.
 
-### Example: repeat a pattern four times
+### Example: Repeat a pattern four times
 
 1. Select the tiles of the pattern: click the first tile, then hold `Shift` and click the last tile.
 2. Right-click inside the selection, and choose **Repeat…**. A dialog titled **Repeat N tiles** opens, where N
@@ -53,7 +53,7 @@ The following actions apply to every picked tile:
 Right-click a picked tile for **Create multitrack from picked tiles**, **Beat drops…** and **Clear picks**. A
 normal click on the level, or `Esc`, also clears the picks.
 
-### Example: add the same event to three separate tiles
+### Example: Add the same event to three separate tiles
 
 1. Hold `Alt` and click three tiles in different parts of the level. Each one gets a ring.
 2. Open the **Events** tab in the left sidebar, and press the digit of the event you want, for example a
@@ -61,7 +61,7 @@ normal click on the level, or `Esc`, also clears the picks.
 3. Press the same digit again. The event is added to all three picked tiles at once.
 4. Press `Esc` to clear the picks.
 
-## Flip and rotate
+## Flip and rotate tiles
 
 When you flip or rotate several tiles with the game's keys, the positions stored in their events (MoveTrack,
 MoveCamera, MoveDecorations and others) turn with them. To stop this, turn off

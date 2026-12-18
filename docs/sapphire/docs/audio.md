@@ -9,7 +9,7 @@ and you can keep working while it runs.
 
 **Re-analyse** runs the analysis again. **Advanced +** has settings for songs that give a poor result.
 
-## Example: set the BPM and offset of a new level
+## Example: Set the BPM and offset of a new level
 
 1. Open a new level, and choose its song in the level settings.
 2. Press **Audio** beside the song offset. The Audio window opens.
@@ -21,7 +21,7 @@ and you can keep working while it runs.
    right.
 6. If the clicks are steadily early or late, press **Suggest offset** to correct the offset, and listen again.
 
-## Waveform
+## Waveform and playhead
 
 Drag on the waveform to move the playhead, and press ▶ to play from there. This playback is separate from the
 editor's and does not affect it.
@@ -33,7 +33,7 @@ editor's and does not affect it.
   the whole song.
 - **Music** and **Click** set the two volumes.
 
-## Tempo
+## Tempo line
 
 The line below the waveform is the song's tempo over time. It is dim where the tempo is unclear or changing.
 
@@ -72,7 +72,7 @@ selected tile.
 
 The helper cannot give an angle right after a midspin, or with three or more planets.
 
-### Example: place the next tile on the next sound
+### Example: Place the next tile on the next sound
 
 1. Select the last tile you have charted.
 2. Press `Shift+U`. The chart helper opens, and **Next tile** shows an angle.
@@ -84,7 +84,7 @@ The helper cannot give an angle right after a midspin, or with three or more pla
 A tempo map stores the song's tempo as a list of points, saved in the level. Use it for songs that change
 speed. Press **Tempo** to open its window.
 
-### Building it
+### Build a tempo map
 
 - **From audio** uses the tempo line. Analyse the song first.
 - **From chart** uses the tempo changes already in the chart.
@@ -93,12 +93,12 @@ speed. Press **Tempo** to open its window.
 Drag a point on the line to move it. Hold `Shift` to change only the BPM, or `Alt` to change only the time.
 Right-click a point to delete it, or to change its shape: **Jump**, **Linear**, **Ease in** or **Ease out**.
 
-### Applying it
+### Apply a tempo map
 
 **Apply to selection** or **Apply to whole chart** changes the speed of the tiles to fit the map. Each tile
 keeps its length in beats, so the rhythm stays the same. The change is one undo step.
 
-### Gradual changes
+### Add a gradual tempo change
 
 To make a gradual slow-down (*rit.*) or speed-up (*accel.*), select the tiles, set **From → To BPM** and a
 shape, and press **Add ramp**. The chart after the ramp stays at the new tempo. Turn on

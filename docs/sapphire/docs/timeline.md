@@ -12,7 +12,7 @@ button, and `Space` still starts a playtest.
 
 In quick chart mode, the timeline slides off the screen. The tabs and the play controls stay.
 
-## Tabs
+## Timeline tabs
 
 The tabs at the bottom left, beside the pitch bar, change what the timeline shows.
 
@@ -23,7 +23,7 @@ The tabs at the bottom left, beside the pitch bar, change what the timeline show
 | **DECO** | Decoration events, one lane per tag |
 | **FILTER** | Filter events, one lane per filter, with the [filter manager](vfx.md#filters) |
 
-## Chips
+## Timeline chips
 
 The chips above the right end of the timeline switch settings that you change often:
 [Edit or Play mode](playback.md), hitsounds, difficulty, **NO FAIL** and **AUTO** (autoplay).
@@ -41,7 +41,7 @@ three lanes: **Position**, **Rotation** and **Zoom**. A bar after each diamond s
 - **Custom**, in the same grid, opens an editor in which you drag two control points. **Apply** turns the
   curve into a series of short Linear moves, and **Segments** sets how many.
 
-### Example: zoom the camera in at a drop
+### Example: Zoom the camera in at a drop
 
 1. Click the **CAM** tab. The timeline shows the **Position**, **Rotation** and **Zoom** lanes.
 2. Right-click the **Zoom** lane at the time of the drop. A new keyframe appears there.
@@ -57,7 +57,7 @@ three lanes: **Position**, **Rotation** and **Zoom**. A bar after each diamond s
 **Zoom**. Drag a diamond to change its value or its time, and right-click it to choose an ease. **X·Y** keeps X
 and Y together when you move a keyframe.
 
-## The song's waveform
+## Song waveform track
 
 The **AUDIO** track at the bottom of the timeline shows the song's waveform, lined up with the events and the
 level's offset.

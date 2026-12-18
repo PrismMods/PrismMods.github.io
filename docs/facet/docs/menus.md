@@ -126,7 +126,7 @@ Two calls open a menu from your own code:
     });
     ```
 
-## Popups
+## Popup cards
 
 `Popup.Open(anchor, build, onClose)` opens a small card of your own under an element, or above it when
 there is no room below. `build` fills the card. The popup closes on a click outside it, on Escape, when

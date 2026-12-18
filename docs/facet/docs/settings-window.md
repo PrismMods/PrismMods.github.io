@@ -43,7 +43,7 @@ if (_settings != null && _settings.Surface.Visible) _settings.Tick();
 A page's build function is called on every visit to the page. Build the page fresh each time rather than
 caching it, so that a page never shows a value that changed while it was hidden.
 
-## Options
+## Window options
 
 `SettingsWindowOptions` has the following settings:
 
@@ -70,7 +70,7 @@ on the first layout of its surface while the surface is visible:
 Each position is clamped to the panel. Until that first placement the rect is stored nowhere, so a window
 built in advance and never shown leaves no stored rect behind.
 
-## Pages
+## Window pages
 
 ### Icons, visibility and owners
 
@@ -130,7 +130,7 @@ _settings.Nav.AddSearchSource(() => new[]
 `Label` and `Where` are English keys, translated by the host. The source is asked again each time the
 search index is rebuilt. `NavItem.OnHit` runs when a search result lands on that page.
 
-## The parts of the window
+## Window parts
 
 `SettingsWindow` exposes its parts for anything the options do not cover:
 

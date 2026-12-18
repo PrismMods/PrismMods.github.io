@@ -12,7 +12,7 @@ beat = 60/$bpm
 **+ Variable** adds a row. Names use letters, digits and `_`, and each name must be unique. A variable can use
 the variables above it.
 
-## Using them
+## Use variables in number fields
 
 Type a formula such as `$beat*2` in **any** number field: event settings, X and Y, or level settings. The
 field keeps the formula and is tinted. Hover over the field to see its value. The event itself stores the
@@ -20,9 +20,9 @@ result.
 
 - When you change a variable, every formula in the level is worked out again, as one undo step.
 - When you rename a variable, the formulas that use it are updated.
-- You cannot [drag the label](fields.md#dragging-a-label) of a field that has a formula.
+- You cannot [drag the label](fields.md#drag-a-label-to-change-a-value) of a field that has a formula.
 
-## Example: one value for every camera move
+## Example: Drive every camera move from one value
 
 This example makes every camera move last one bar of four beats, and then changes them all at once.
 
@@ -35,7 +35,7 @@ This example makes every camera move last one bar of four beats, and then change
 7. Go back to the variable table, and change `bar` to `2`. Every duration that uses `$bar` changes to `2` at
    once, as one undo step.
 
-## Saving
+## Save variables with the level
 
 The level file holds plain numbers, so the level plays without the mod. The formulas are saved in a separate
 `sapphire` section that the game ignores.

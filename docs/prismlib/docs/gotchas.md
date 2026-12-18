@@ -1,10 +1,10 @@
-# Gotchas
+# Common pitfalls
 
 This page lists the mistakes that have broken real Prism mods, and the practices that prevent them. Most of
 these problems appear only on a player's machine and never on the developer's, where every file is already
 installed.
 
-## Loading
+## Loading pitfalls
 
 - **A PrismLib type in a field of the bridge class** prevents the class from loading before `Ensure` can
   install the library, and the loader disables the mod with a `TypeLoadException`. Hold handles as `object`.
@@ -25,7 +25,7 @@ installed.
   newer than the oldest copy you support through a `NoInlining` method inside a `try`/`catch`, and call
   `PrismBootstrap.SyncUi()` before any code that names a PrismLib.UI type.
 
-## Shipping
+## Shipping pitfalls
 
 - **Ship `PrismLib.dll` as `PrismLib.bundle`.** As a `.dll` in the mod folder or in `UserLibs`, it would be
   loaded by the mod loader as a second PrismLib beside the shared one.
@@ -35,7 +35,7 @@ installed.
   published feed, and GitHub caches the feed for a few minutes after a release.
 - **Under MelonLoader, place `PrismLib.UI.dll` in `UserLibs`**, not in `Mods`.
 
-## Behaviour
+## Runtime pitfalls
 
 - **`DescribeSettings` and `DescribeLayout` replace** everything the mod described before. Build the
   complete list each time.
@@ -47,7 +47,7 @@ installed.
     ```
 
 - **An action setting still needs a `Get`.** The registry skips any entry without one, so give an `Action`
-  entry `Get = () => null`. See [Settings](settings.md#a-fuller-example).
+  entry `Get = () => null`. See [Settings](settings.md#example-describe-common-setting-kinds).
 - **Claims are advisory.** A refused claim returns `null`, and nothing prevents a mod from writing the state
   anyway. Check for `null` before every write.
 - **Shut down cleanly.** When the mod unloads or its master switch turns off, release its claims and remove
@@ -63,9 +63,9 @@ installed.
   the FPS readout), because `PrismLib.dll` cannot reach Unity. See
   [Settings](settings.md#prismlibs-own-settings).
 
-## Windows
+## Window pitfalls
 
-PrismLib.UI's windows are Facet windows, so [Facet's gotchas](/docs/facet/gotchas/) apply as well: there are
+PrismLib.UI's windows are Facet windows, so [Facet's common pitfalls](/docs/facet/gotchas/) apply as well: there are
 no style sheets at run time, scroll containers must be allowed to shrink, a literal colour needs
 `Paint.Forget`, and the first window of a session takes about 85 ms longer to open than the windows after
 it.

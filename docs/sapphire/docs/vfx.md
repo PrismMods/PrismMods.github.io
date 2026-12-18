@@ -11,7 +11,7 @@ and **Tile loops**. Examples are **Zoom kick**, **Impact**, **Rainbow pseudo** a
 The values of an effect are relative to what the chart already has at that tile. For example, a zoom effect
 zooms in from the camera's current zoom, not from a fixed value.
 
-### Example: add a zoom kick on the beat
+### Example: Add a zoom kick on the beat
 
 1. Select a tile, and open the **VFX** tab in the right sidebar.
 2. Hover over **Zoom kick** in the **Camera** group. The selected tile previews the effect.
@@ -19,12 +19,12 @@ zooms in from the camera's current zoom, not from a fixed value.
 4. Right-click each tile that should have the kick. The effect's events are added to each tile.
 5. Press `Space` to playtest. The camera kicks on each of those tiles.
 
-### Changing an effect
+### Change an effect
 
 A clicked effect lists its events. Click an event to change its settings. Your changes are used every time
 you place that effect. **Reset to stock** brings back the original effect.
 
-### Brighter track
+### Brighten the track
 
 **Whole chart at 200% opacity**, a single switch at the top of the window, draws every tile brighter than its
 colour alone would.
@@ -45,7 +45,7 @@ The timeline shows one lane for each active filter.
 
 **Filter manager ›**, in the event palette, opens the same view.
 
-### Example: add a filter to a tile
+### Example: Add a filter to a tile
 
 1. Select a tile, and click the **FILTER** tab. The **Filter manager** and **Filter settings** open.
 2. Type part of a filter's name in **Search filters**. The list shows the matching filters.

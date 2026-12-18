@@ -3,7 +3,7 @@
 Sapphire changes how number fields work in the editor: they accept calculations, their labels can be dragged
 to change the value, and search fields find names from a few letters. This page describes each of these.
 
-## Arithmetic
+## Arithmetic in number fields
 
 You can type a calculation in any number field, for example `180*2`, `100/3` or `(1+2)*45`. It is worked out
 when you leave the field. `^`, `%`, `pi`, `tau` and `e` also work.
@@ -13,17 +13,17 @@ Division keeps the decimals, unlike in the game's own fields: `10/4` is `2.5`.
 Fields also accept [level variables](variables.md), such as `$beat*2`. Text fields, such as image paths, are
 never calculated.
 
-### Example: an angle of one third of a circle
+### Example: Enter an angle of one third of a circle
 
 1. Select a tile, and open a number field in its event settings, such as the rotation of a MoveCamera event.
 2. Type `360/3`.
 3. Press `Tab` to leave the field. The field shows `120`, and the next field is selected.
 
-## Moving between fields
+## Move between fields
 
 `Tab` goes to the next field in the window, and `Shift+Tab` to the previous one. Both save the value.
 
-## Dragging a label
+## Drag a label to change a value
 
 Drag the label of a number left or right to change its value. This works in the event, level and decoration
 settings, and in the tool windows.
@@ -35,7 +35,7 @@ settings, and in the tool windows.
 
 Fields with a formula cannot be dragged.
 
-## Undo
+## Undo while typing
 
 `Ctrl+Z` and `Ctrl+Shift+Z` also work while you are typing in a Sapphire field. They leave the field, and undo
 or redo in the editor.
@@ -45,7 +45,7 @@ or redo in the editor.
 Tag fields, the bulk edit filter and the decoration search suggest tags as you type. `Tab` takes the first
 suggestion, and `Tab` again goes to the next one.
 
-## Search
+## Search fields
 
 Search fields sort the best matches first. You do not have to type the whole name, only some of its letters in
 the right order: `mvcam` finds *Move Camera*. This works for events, filters, settings and the manual.

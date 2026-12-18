@@ -26,7 +26,7 @@ press **Capture selected tile**. Then select the tiles to write to.
 
 **Retime…**, in the same menu, opens the **Retime** tab directly.
 
-### Example: repeat a flash every two beats
+### Example: Repeat a flash every two beats
 
 1. Add the events of the flash to one tile.
 2. Select two or more tiles, right-click, and choose **Patterns…**. The **Patterns** window opens.
@@ -37,7 +37,7 @@ press **Capture selected tile**. Then select the tiles to write to.
 6. Set **Every (beats)** to `2`.
 7. Press **Write train**. The flash is written every two beats across the selected tiles, as one undo step.
 
-## Tile menu
+## Experimental tile menu actions
 
 Right-click a tile for these actions:
 

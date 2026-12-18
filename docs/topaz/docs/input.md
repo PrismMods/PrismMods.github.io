@@ -17,7 +17,7 @@ ignored. The **Enable** switch in the **Key Limiter** section turns it on or off
 The key limiter also keeps [ghost keys](key-viewer.md#ghost-keys) from hitting tiles. If the game's own
 key limiter is also on, the Topaz key limiter is used.
 
-### Example: allow only your own keys
+### Example: Allow only your own keys
 
 1. Open the **Input** page.
 2. In the **Key Limiter** section, click the switch next to **Use Key Viewer keys (active preset)**.
@@ -38,7 +38,7 @@ ignores a press that comes too soon after the last press of the same key. It is 
 
 **Threshold (ms)** sets how soon is too soon, from 1 to 200 milliseconds. The default is **50 ms**.
 
-### Example: ignore double presses from a worn key
+### Example: Ignore double presses from a worn key
 
 1. Open the **Input** page.
 2. In the **Chatter Blocker** section, click the switch next to **Enable**.
@@ -47,7 +47,7 @@ ignores a press that comes too soon after the last press of the same key. It is 
    for example to `30`.
    If the key still sends double presses, raise it.
 
-## Input while the menu is open
+## Block input while the menu is open
 
 **Block game inputs while menu is open**, in the **Menu** section, stops the game from reading the keyboard
 while the Topaz menu is open, so that typing in the menu does not also play the level. It is on by

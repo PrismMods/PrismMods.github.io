@@ -3,13 +3,13 @@
 This page explains how players receive Facet, how you obtain the DLL to build against, how to reference it
 from your project, and what to ship with your mod.
 
-## Players
+## Player installation
 
 Players do not install Facet by hand for a mod that uses it. The mod ships `Facet.0.2.dll` beside its own
 DLL. The Prism mods do this, and
 [PrismLib](/docs/prismlib/install/) keeps each mod folder's copy up to date.
 
-## The standalone mod
+## Standalone mod
 
 Facet can also run as a mod of its own, the **Facet Gallery**, which shows one of every control and part.
 There is no published release of it yet. To build it, run `./release.sh` in the
@@ -36,7 +36,7 @@ Either of the following gives you `Facet.0.2.dll`:
   command writes `Facet/bin/Release/netstandard2.1/Facet.0.2.dll`. It compiles against Unity 2022.3's
   modules from NuGet, so no game installation is required.
 
-## Reference it
+## Reference the DLL
 
 Facet targets `netstandard2.1`, which a .NET Framework 4.8 mod project can reference directly. Add a
 reference to the DLL and set `Private` to `False`, so that the build does not copy it into your output
@@ -67,7 +67,7 @@ stands for the game's `Managed` folder, which holds the game's assemblies:
 At run time Facet needs the game's runtime UI Toolkit (`UnityEngine.UIElementsModule`). Facet is built
 against Unity 2022.3 and is tested in game on Unity 6000.3.
 
-## Ship it
+## Ship the DLL
 
 Place `Facet.0.2.dll` beside your mod's DLL. Under UnityModManager that is your mod's own folder; under
 MelonLoader it is the game's `UserLibs/` folder. The two layouts look like this:

@@ -30,7 +30,7 @@ public static readonly Host Host = Host.Create("MyMod", o =>
 `FromAccent` takes an optional second argument, `tint` (default 1). At 0 the panel greys are neutral; at
 1 they lean toward the accent.
 
-## Roles
+## Theme roles
 
 `Role` lists every colour a theme holds. Read or write one through the theme's indexer, for example
 `theme[Role.Accent]`.
@@ -122,7 +122,7 @@ using (Theme.Use(alert))
 A surface's theme can also be replaced later through `Surface.Theme`; everything already built on it
 redraws in the new colours.
 
-## Rules to remember
+## Theme rules
 
 - **`Theme.Dark` is shared by every mod and cannot be changed.** Writing a role on it throws an
   exception, and its `Sizes` and `Looks` return a fresh copy on each read, so writing to them changes

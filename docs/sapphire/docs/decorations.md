@@ -6,7 +6,7 @@ folders, and opens their settings in the decoration inspector.
 The browser has two views. The icon view, with folders and thumbnails, comes first. Press **View: Icons** to
 change to the list view.
 
-## Adding and finding
+## Add and find decorations
 
 - **+ Decoration** adds an image, text, object, particle or component decoration to the folder you are in.
 - **Duplicate** copies the selection, and **Delete** removes it.
@@ -17,7 +17,7 @@ change to the list view.
 In the icon view, the path at the top shows the folder you are in. You can type a path and press `Enter`. `←`
 and `→` go back and forward, and `↑` goes up one level.
 
-## Selecting
+## Select decorations
 
 | Action | Result |
 |--------|--------|
@@ -28,7 +28,7 @@ and `→` go back and forward, and `↑` goes up one level.
 | Arrow keys | Move the selection, when no tile is selected |
 | Double-click or `Enter` | Opens a folder, or the settings of a decoration |
 
-## Folders
+## Decoration folders
 
 - **New folder** makes a folder in the folder you are in. Folders can contain other folders.
 - Drag decorations onto a folder, or use **Move to ▾**. Drop them on `↑` to move them out of a folder.
@@ -38,7 +38,7 @@ and `→` go back and forward, and `↑` goes up one level.
 Folders are saved with the level. Objects made by a [multitrack](multitrack.md), by
 [beat drops](tiles.md#beat-drops) and by [hidden midspins](tiles.md#hidden-midspins) have folders of their own.
 
-### Example: put the background decorations in a folder
+### Example: Put the background decorations in a folder
 
 1. Open the **Decorations** tab in the left sidebar.
 2. Press **New folder**. A folder named `untitled folder` appears, with its name ready to edit.
@@ -49,7 +49,7 @@ Folders are saved with the level. Objects made by a [multitrack](multitrack.md),
 6. Double-click the folder to open it. The path at the top shows `Background`, and the decorations are
    listed inside.
 
-## Lock and hide
+## Lock and hide decorations
 
 Right-click a decoration for **Lock** and **Hide**, or press `L` and `H` while no tile is selected. Locked and
 hidden decorations have a badge. Locking and hiding cannot be undone with `Ctrl+Z`; press the same key again
@@ -63,7 +63,7 @@ follows your selection.
 With several decorations selected, it edits all of them. Settings with different values are marked `· mixed`.
 Only what you change is written, as one undo step. For example, changing X leaves every Y as it was.
 
-### Particles and objects
+### Particle and object settings
 
 - Particle colours can be a single colour, two colours, a gradient, two gradients or random, with editors for
   the colour and alpha stops.

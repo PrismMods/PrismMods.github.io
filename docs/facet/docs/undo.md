@@ -28,7 +28,7 @@ These rows record their changes: `Toggle`, `Slider`, `IntSlider`, `Number`, `Cho
 
 - **`Undoable = false`** makes a row record nothing, for a mod that records the change itself.
 - **`UndoDocument`** binds each of the row's steps to the document on which it was made (see
-  [Validity](#validity)).
+  [Step validity](#step-validity)).
 
 An undo or redo of a row's step writes the bind once, shows the value, and raises the row's `Committed`
 event; `History.Applying` is true inside that handler. The row shows the value and raises `Committed`
@@ -111,7 +111,7 @@ History.Snapshot("Import", "import", () => Doc, d => Doc = d, () => Doc = loaded
   snapshot, as the example does, and only swap inside `change`.
 - Snapshots with the same key coalesce: the first capture before and the last capture after.
 
-## Validity
+## Step validity
 
 A step can be bound to the document it was made on, so that undoing it after the player opened another
 document does nothing harmful. A step is **live** while its `valid` function returns true; otherwise it
@@ -144,7 +144,7 @@ and the exception is logged at most once every 10 seconds.
 To make the undo chord skip a window's steps while that window is hidden, bind them with
 `valid: () => surface.Visible`, where `surface` is the window's `Surface`.
 
-## Reacting to undo and redo
+## React to undo and redo
 
 - **`History.Changed`** is raised whenever what the undo and redo buttons show may have changed, for
   example to enable or disable a toolbar button. A change that only coalesces into the top step, and

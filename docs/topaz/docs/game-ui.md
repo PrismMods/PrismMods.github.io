@@ -7,7 +7,7 @@ tabs: **Hide UI** and **Layout**.
 To open the **Game UI** page, press `Alt+T` (on a Mac, `Option+T`), click **Settings**, then click
 **Game UI** in the list on the left.
 
-## Editing on screen
+## Edit on screen
 
 The **position editor** places elements by dragging them on the screen. It has three **layers**, each a
 group of elements:
@@ -46,7 +46,7 @@ On the screen:
 Elements that the game shows only at certain moments, such as the death percentage, keep a dimmed handle,
 so that you can place them without playing.
 
-### Example: move the combo counter higher
+### Example: Move the combo counter higher
 
 1. Press `Alt+T` (on a Mac, `Option+T`).
    The hub appears.
@@ -62,7 +62,7 @@ so that you can place them without playing.
 6. Click **Done**.
    The editor closes, and the combo counter keeps its new place.
 
-### Resetting the layout
+### Reset the layout
 
 **Game UI → Layout** has two buttons that reset every element at once:
 
@@ -71,7 +71,7 @@ so that you can place them without playing.
 
 Each button asks **Sure?**; click it again to confirm.
 
-## Elements
+## Game UI elements
 
 The **Elements** section of **Game UI → Layout** lists the elements of the game's UI: **Death %**,
 **Press To Start**, **Countdown**, **Difficulty**, **Modifiers** and **Autoplay Text**. The switch next to
@@ -79,7 +79,7 @@ an element shows or hides it, and the arrow opens its settings:
 
 - **Position X**, **Position Y**, **Scale** and **Rotation**.
 - **Weight** and **Align** (**Left**, **Center** or **Right**), for elements that are text. **Weight**
-  appears only when a [game font](fonts.md#game-text) with more than one weight is chosen.
+  appears only when a [game font](fonts.md#game-font) with more than one weight is chosen.
 - **Reset to default**.
 
 Three more entries open their own pages:
@@ -108,7 +108,7 @@ neither the game's block nor the custom fields are shown.
 ## Song title
 
 The **Level Name** page in the **Elements** section sets the song title's **Position X**, **Position Y**,
-**Scale** and weight. When a [game font](fonts.md#game-text) is chosen, **Use overlay font** gives the
+**Scale** and weight. When a [game font](fonts.md#game-font) is chosen, **Use overlay font** gives the
 song title the overlay's font. While the game keeps its own font, the song title follows it.
 
 ## Hide UI
@@ -133,7 +133,7 @@ The **Judgements** section hides the judgement popups. Turn on **Hide judgements
 **Misses** and **Deaths**. On game versions that split Perfect into finer judgements, **XPerfects** also
 appears.
 
-### Example: hide the hit error meter and the autoplay text
+### Example: Hide the hit error meter and the autoplay text
 
 1. Open the **Game UI** page. The **Hide UI** tab is selected.
 2. In the **Individual** section, click the switch next to **Hit error meter**.
@@ -157,7 +157,7 @@ option is off by default; the range is 400 to 600 BPM by default.
 4. Restart a fast level from a checkpoint.
    The countdown ticks at a tempo between 400 and 600 BPM.
 
-## Tweaks
+## Tweaks tab
 
 The **Misc → Tweaks** tab also has two small changes:
 

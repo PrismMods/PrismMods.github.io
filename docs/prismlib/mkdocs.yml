@@ -65,14 +65,14 @@ nav:
   - Overview: index.md
   - Getting started:
       - Install and reference: install.md
-      - The bridge class: bridge.md
+      - Bridge class: bridge.md
   - PrismLib.dll:
       - Claims: claims.md
       - Keys: keys.md
       - Settings: settings.md
       - Debug window and layout editor: diagnostics.md
   - PrismLib.UI.dll:
-      - Overview: ui.md
+      - PrismLib.UI: ui.md
       - Suite menu: suite-shell.md
       - Update toast: toast.md
-  - Gotchas: gotchas.md
+  - Common pitfalls: gotchas.md

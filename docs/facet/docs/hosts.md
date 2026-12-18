@@ -28,7 +28,7 @@ public static readonly Host Host = Host.Create("MyMod", o =>
 |---|---|
 | `Log` | Receives Facet's messages. Every delegate that you hand to Facet runs under a guard, and an exception it throws is logged here instead of escaping into the game. |
 | `Translate` | Turns an English key into the text to show. Labels, buttons, tooltips and notes are stored as their English keys and translated through the host of the element they sit in, so page code never translates. A null or empty answer, or an exception, shows the English key unchanged. |
-| `Language` | Selects the fonts and the language of Facet's own words (see [Languages](#languages)). |
+| `Language` | Selects the fonts and the language of Facet's own words (see [Language selection](#language-selection)). |
 | `Read`, `Write` | Facet's storage: a window's position under `window.<id>`, the chosen tab of a tab row under `tab.<page>#<n>`, and folded sections under `fold.<page>/<title>`. Facet cannot own a file, so your mod supplies the storage. |
 | `Theme` | The host's theme. When it is not set, the host receives its own copy of `Theme.Dark`. See [Theming](theming.md). |
 | `Cursor` | Sets the operating system's cursor for a `Cursors.Kind` and returns whether it did; false makes Facet draw its own cursor. Return false for any kind your hook does not recognise, because new kinds are appended within a minor version. When it is not set, Facet uses its own OS cursors on macOS and Windows and drawn cursors elsewhere. |
@@ -37,7 +37,7 @@ public static readonly Host Host = Host.Create("MyMod", o =>
 | `SansFonts`, `MonoFonts` | Your own font lists. When they are not set, Facet uses its own. |
 | `LabelIds` | A row built without an `Id` takes its label as its `Id`. See [Rows and regions](rows.md#regions). |
 
-## Storing window positions
+## Store window positions
 
 A window drag writes the window's rect on every frame. Keep these values in memory, write them to disk
 at most once a second, and keep them in a file apart from your real settings, so that a crash during a
@@ -64,7 +64,7 @@ if (_uiDirty && Time.unscaledTime >= _nextFlush)
 Without `Read` and `Write`, a window still reopens where it was left during the same session, but not
 after the game restarts.
 
-## Translating your text
+## Translate your text
 
 A string is translated only by the table of the mod that wrote it. English keys carry no context: one
 mod's "Undo" may mean "remove a patch", and must never appear in another mod's wording. Facet therefore
@@ -84,7 +84,7 @@ o.Translate = english =>
     Settings.Language == "ko" && Korean.TryGetValue(english, out var text) ? text : null;
 ```
 
-## Languages
+## Language selection
 
 A host's `Language` selects the fonts. Korean (`ko`), Chinese (`zh`) and Japanese (`ja`) draw through the
 operating system's CJK font, which Facet loads on first use. A BCP-47 tag also works: Facet reads only its
@@ -94,7 +94,7 @@ Two CJK languages in one process share the forms of Han characters, and the lang
 decides them. For example, if Chinese loads first, Japanese kanji draw in Chinese shapes. A single
 language per process is always drawn correctly.
 
-### Switching language at run time
+### Switch language at run time
 
 After the language changes, call `RelabelSurfaces` on the host. It translates every keyed text on every
 surface made for that host (its windows, and a `SettingsWindow`'s) in place, without a rebuild:

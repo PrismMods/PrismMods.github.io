@@ -5,7 +5,7 @@ installed. The toast draws the card itself (its layout, position, animation, hov
 progress bar) and remembers which messages the player has dismissed. The mod supplies the content as plain
 values, so an update check that runs on a worker thread never needs to touch a Unity object.
 
-## Showing a message
+## Show a message
 
 Create one `Toast` per mod, describe the message that should be on screen with `Set`, and call `Tick` every
 frame:
@@ -29,7 +29,7 @@ _toast.Tick();
 every frame: the card is shown anew only when the key changes, and while it is visible its text and
 progress follow the latest content.
 
-## Following an update from start to finish
+## Example: Follow an update through its stages
 
 The key identifies one message. Because each stage of an update uses its own key, the player can dismiss
 "update available" and still see "update installed" later. The following method chooses the message from
@@ -59,7 +59,7 @@ void ShowUpdateState()
 `AutoHide` stays off while the download is in progress, so the card does not close while work is still
 running.
 
-## Reference
+## Toast reference
 
 - **`ToastContent`**: `Key`, `Title`, `Hint`, `Progress` (from 0 to 1 draws a progress bar; any negative
   value, the default, draws none), `AutoHide`, `Width` (380 by default) and `OnClick`.
@@ -68,7 +68,7 @@ running.
   colours. Pass one to the constructor, `new Toast("MyMod", theme)`, or change the toast's `Theme`.
 - **`Dispose()`** removes the card and its canvas.
 
-## Several mods, one corner
+## Stack toasts from several mods
 
 `ToastStack` keeps the toasts of different mods from overlapping. Each mod names its toast canvas
 `<Mod>UpdateToastCanvas` and its card `UpdateToast`. The cards are measured in screen pixels, so canvases

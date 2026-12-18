@@ -24,7 +24,7 @@ Use Play mode to test the level as a player.
 Autoplay and no-fail are set when you enter the mode and when a playtest starts. You can still change them
 during a run.
 
-## Example: play a section yourself
+## Example: Play a section yourself
 
 1. Click the tile where the section starts.
 2. Press `Alt+M`. The chip shows two planets, and the timeline and Sapphire's windows are hidden.
@@ -40,19 +40,19 @@ the same. The game's volume setting does not change.
 
 Every hitsound menu has a `▶` button that plays the sound.
 
-## Pitch
+## Pitch bar
 
 The pitch bar at the bottom left changes the playback speed, and the hitsounds follow it. It does not change
 the level. **Reset** returns to normal speed.
 
-## Autoplay
+## Autoplay options
 
 **Autoplay pause**, in the settings (`Alt+E` → **Features**), lets you pause and resume autoplay during a
 playtest. The key is `Space` unless you change it in the settings. **Hide editor UI during autoplay** and
 **Hide game UI during autoplay** are in the same place. These two are the game's own settings, so a change here
 also changes them in the game.
 
-## Moving the camera
+## Move the camera
 
 `W`, `A`, `S` and `D` move the camera while no tile is selected.
 

@@ -4,7 +4,7 @@ PrismLib is the shared library used by the Prism mods for *A Dance of Fire and I
 Sapphire and CamDisplay. It lets several mods run in the same game without interfering with one another,
 and it gives them a common interface.
 
-## The problem it solves
+## Conflicts between mods
 
 When several mods are installed together, two of them can write the same piece of game state, such as the
 autoplay flag (`RDC.auto`), the editor camera or the visibility of the HUD, or they can respond to the same
@@ -59,16 +59,16 @@ are correct. The interface half is therefore an ordinary dependency that each mo
    Read it before you write any code that uses PrismLib.
 3. Continue with the part you need: [claims](claims.md), [keys](keys.md), [settings](settings.md), the
    [debug window](diagnostics.md), [PrismLib.UI](ui.md) or the [suite menu](suite-shell.md).
-4. [Gotchas](gotchas.md) lists the mistakes that have broken real Prism mods.
+4. [Common pitfalls](gotchas.md) lists the mistakes that have broken real Prism mods.
 
-## Status
+## Adoption status
 
 - Topaz, Sapphire and CamDisplay use claims, the key registry and the settings schema. Quartz has not
   adopted them yet.
 - PrismLib.UI is adopted one screen at a time. Interface code moves into it when more than one mod would
   otherwise keep its own copy; code that depends on the state of one mod stays in that mod.
 
-## Notes
+## License and disclaimers
 
 - **License.** PrismLib is released under the MIT license. The mods that use it are GPL-3.0; a permissive
   library leaves that choice to each mod. The source is at

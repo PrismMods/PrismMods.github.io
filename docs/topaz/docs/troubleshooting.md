@@ -3,7 +3,7 @@
 This page explains how to turn Topaz off, save and restore your settings, find the logs for a bug report,
 and fix an install or update that went wrong.
 
-## Turning Topaz off
+## Turn Topaz off
 
 The **Mod enabled** switch turns Topaz off without unloading it. While it is off, the game looks and plays
 as it does without the mod, the settings menu and the update check still work, and Topaz stays off after
@@ -17,12 +17,12 @@ a restart.
 To unload Topaz completely, turn it off in the mod loader instead: in the UnityModManager window, or by
 removing the `Topaz` folder.
 
-## Profiles
+## Settings profiles
 
 A **profile** is a saved copy of all Topaz settings. Topaz includes two built-in profiles, **Default** and
 **Azure**. Your own profiles are `.xml` files in the `Profiles` folder inside the `Topaz` folder.
 
-### Example: save your settings before you experiment
+### Example: Save your settings before you experiment
 
 1. Press `Alt+T` (on a Mac, `Option+T`), then click **Settings**.
 2. In the list on the left, click **Appearance**.
@@ -39,12 +39,12 @@ Each profile you saved has a **Delete** button; the built-in profiles do not. **
 opens the folder in File Explorer or Finder, so that you can copy a profile or share it. After you add a
 file to that folder by hand, click **Rescan** next to **Rescan profiles folder**.
 
-## Logs
+## Topaz logs
 
 A **log** is a text file in which a program records what it did. When you report a problem, include the
 logs listed below.
 
-### Reading the log in the game
+### Read the log in the game
 
 1. Press `Alt+T` (on a Mac, `Option+T`), then click **Settings**.
 2. In the list on the left, click **Misc**, then click the **Misc** tab.
@@ -72,7 +72,7 @@ To open the Unity log on macOS:
 2. Paste `~/Library/Logs/7th Beat Games/A Dance of Fire and Ice/` and press `Return`.
    Finder shows the folder that contains `Player.log`.
 
-## Two copies installed
+## Topaz is installed twice
 
 UnityModManager loads Topaz from `Mods/Topaz`, and MelonLoader with UMMBridge loads it from
 `UMMMods/Topaz`. If both folders exist, Topaz shows a popup titled **Topaz — duplicate install found**.
@@ -87,7 +87,7 @@ UnityModManager loads Topaz from `Mods/Topaz`, and MelonLoader with UMMBridge lo
 
 **Keep both** closes the popup and does not ask again.
 
-## An update fails
+## The update fails
 
 If **Update now (requires restart)** fails, the popup says **Install failed** and shows the reason.
 
@@ -95,7 +95,7 @@ If **Update now (requires restart)** fails, the popup says **Install failed** an
    The releases page opens in your browser. You can also open it from **Misc → Misc**: in the **Updates**
    section, click **Open** next to **Open releases page**.
 2. Download the new `Topaz.zip` and move its `Topaz` folder over your copy, as described in
-   [Updating](install.md#updating).
+   [Update Topaz](install.md#update-topaz).
 
 ## Memory and performance
 

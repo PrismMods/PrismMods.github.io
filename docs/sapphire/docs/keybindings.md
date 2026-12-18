@@ -3,7 +3,7 @@
 This page lists Sapphire's default keys and explains how to change them. Every key on this page can be
 changed in the settings: open them with `Alt+E` and choose the **Keybinds** tab.
 
-## Changing a key
+## Change a key
 
 The following steps give **Multitrack: edit as track / back**, which has no key by default, the key `F8`:
 
@@ -13,7 +13,7 @@ The following steps give **Multitrack: edit as track / back**, which has no key 
 3. Press `F8`. The row now shows `F8`. If you hold `Shift` or `Alt` while you press the key, the modifier is
    saved together with it.
 4. Close the settings. From now on, `F8` opens the multitrack you last selected in the
-   [track editor](multitrack.md#the-track-editor), and pressing it again returns to the main track.
+   [track editor](multitrack.md#track-editor), and pressing it again returns to the main track.
 
 The same steps change any other key. To return every key to its default, press **Reset all keybinds** on the
 same tab.
@@ -22,7 +22,7 @@ same tab.
     The game uses 17 letters to place tiles, both with and without `Shift`: `a b c d e h j m n q s t v w x y z`.
     If you bind one of these letters, that key no longer places a tile. Choose a key that nothing else uses.
 
-## Editor
+## Editor keys
 
 | Key | When | Action |
 |-----|------|--------|
@@ -42,7 +42,7 @@ same tab.
 | `Shift+U` | editor | [Chart helper](audio.md#chart-helper) |
 | `Esc` | window open | Close the focused Sapphire window |
 
-## Quick chart
+## Quick chart keys
 
 These keys work while quick chart mode is on.
 
@@ -61,12 +61,12 @@ These keys work while quick chart mode is on.
 
 [Quick chart and angle pad](quick-chart.md) explains each one.
 
-## Toolbar digits
+## Toolbar digit keys
 
 The digit keys can also choose toolbar tools while no tile is selected. This is off by default, so that a
 stray key cannot change your tool. To use it, turn off **Remove toolbar shortcuts** in the settings.
 
-## Prism windows
+## Prism window keys
 
 | Key | Action |
 |-----|--------|

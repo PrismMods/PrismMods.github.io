@@ -1,4 +1,4 @@
-# The bridge class
+# Bridge class
 
 `PrismLib.dll` is not guaranteed to be present. The first launch may have had no network and no bundle, a
 download may have failed, or the player may have deleted the file. If your mod names a PrismLib type in the
@@ -9,7 +9,7 @@ The solution is to keep every reference to `PrismLib.dll` in one class, conventi
 `PrismBridge`, and to follow two rules in it. The rest of the mod calls the bridge and never names a
 PrismLib type.
 
-## The two rules
+## Rules for referencing PrismLib types
 
 1. **No PrismLib type in a field.** The runtime resolves the types of a class's fields when it loads the
    class, before any of its methods run. If `PrismLib.dll` is missing at that moment, the class cannot load
@@ -21,7 +21,7 @@ PrismLib type.
    `[MethodImpl(MethodImplOptions.NoInlining)]`: if the compiler inlined it into a caller, its types would be
    resolved together with the caller's.
 
-## A complete bridge
+## Example: Write a complete bridge class
 
 The following bridge registers the mod, claims the autoplay state, and releases everything when the mod
 shuts down:
@@ -81,7 +81,7 @@ types that live in `PrismLib.dll` cause the problem.
 `Prism.Register` returns a `ModHandle`, the object through which the mod claims state, binds keys and
 describes its settings. Calling `Register` again with the same id returns the same handle.
 
-## Calling the bridge from the rest of the mod
+## Call the bridge from the mod
 
 Code outside the bridge asks the bridge a question and works the same way when PrismLib is absent. For
 example, the mod's autoplay feature checks the claim before it writes the game's state:
@@ -108,7 +108,7 @@ Call `Shutdown` in the same way, when the mod unloads or its master switch turns
 if (PrismBridge.Available) PrismBridge.Shutdown();
 ```
 
-## Check it before a release
+## Check the bridge before release
 
 These failures never appear on a machine where PrismLib is installed. The script `tools/check-bridge.sh` in
 the [PrismLib repository](https://github.com/PrismMods/PrismLib/tree/main/tools) reproduces a failed
@@ -124,7 +124,7 @@ absent, following the lambdas and helper classes the method uses. This matters b
 that names a missing type can compile without error and fail only when it runs. A failure prints the method
 and the PrismLib member it reached. Run the script before every release.
 
-## PrismLib.UI is different, mostly
+## Rules for PrismLib.UI types
 
 `PrismLib.UI.dll` ships beside the mod, so a mod that requires it may hold its types in fields and call it
 without a guard. Two cases still need care:

@@ -28,7 +28,7 @@ settings. The **Overlay** switch at the top of the tab shows or hides the whole 
 | **Best %** | yes | left | Your furthest progress in a run that started from 0%. |
 | **Progress Bar** | yes | top edge | A thin bar that fills as you play. |
 
-### Settings of one stat
+### Stat settings
 
 The page of a stat has these settings:
 
@@ -47,7 +47,7 @@ The page of a stat has these settings:
       to late.
 
 **Best %** has a **Show in attempts block** switch, which moves it next to the attempt counts
-(see [Attempts](#attempts)). **Progress Bar** has a **Height** setting instead of a label.
+(see [Attempt counts](#attempt-counts)). **Progress Bar** has a **Height** setting instead of a label.
 
 The **Text** section at the bottom of the **Stats** tab applies to every stat:
 
@@ -56,7 +56,7 @@ The **Text** section at the bottom of the **Stats** tab applies to every stat:
 - **Label weight** and **Value weight**: how bold the label and the value are, when the font has more
   than one weight.
 
-### Example: show your accuracy on the right
+### Example: Show your accuracy on the right
 
 This example turns on the **Accuracy** stat, moves it to the right side and renames it `ACC`.
 
@@ -125,7 +125,7 @@ by default. Any judgement other than Perfect breaks the combo.
   and **Duration** set how far, how much and how long.
 - **Color**: the gradient of the counter.
 
-### Example: turn on the timing graph
+### Example: Turn on the timing graph
 
 1. Open the **Overlay** page and click the **Timing** tab.
 2. Click the switch next to **Timing Graph**.
@@ -136,7 +136,7 @@ by default. Any judgement other than Perfect breaks the combo.
 5. Set **Range (ms, 0 = auto)** to `60`.
    The graph covers hits from 60 ms early to 60 ms late. Hits outside that range are not shown.
 
-## Attempts
+## Attempt counts
 
 The **Level Info** tab holds the **Attempts** section. Both counts are off by default, and both are saved
 between sessions.
@@ -147,7 +147,7 @@ between sessions.
 - **Reset current level** and **Reset all levels** clear the counts. Each button asks **Sure?**; click it
   again to confirm.
 
-## Display
+## Overlay display settings
 
 The **Display** tab applies to the whole overlay.
 
@@ -159,17 +159,17 @@ The **Display** tab applies to the whole overlay.
 - **Shadow**: the **Text shadow** switch turns the shadow under all overlay text on or off, and
   **Color** sets its colour. The default is half-transparent black.
 
-## Moving things on screen
+## Edit overlay positions
 
 The **Positions** tab has two buttons:
 
 - **Edit positions on screen** opens the position editor, in which you drag the overlay into place. The
   **Edit Positions** button in the hub does the same. See
-  [Editing on screen](game-ui.md#editing-on-screen).
+  [Edit on screen](game-ui.md#edit-on-screen).
 - **Reset all positions** returns the stats, the combo counter, the judgements, the timing scale, the
   attempts and both key viewers to their default places.
 
-## FPS
+## Show FPS
 
 **Show FPS** shows the frame rate in the bottom-right corner. It is in the **Prism · Settings** window,
 which all Prism mods share. To open that window, press `Alt+P` (on a Mac, `Option+P`).

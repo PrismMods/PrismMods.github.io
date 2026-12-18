@@ -123,7 +123,7 @@ call's answer. Call them in this order:
 
 `Input.TickWheel` follows them, as in the example.
 
-### What the return values mean
+### Input hook return values
 
 - **`HandleEscape`** returns true when a Facet window, popup or drag took the key, and false when nothing
   was open. While a key capture runs (a [Key row](rows.md#key-capture) waiting for a
@@ -137,7 +137,7 @@ When either call returns true, the key press belonged to Facet. Keep that press 
 handlers, and from the game if your mod controls the game's input, so that the game does not also pause
 or undo.
 
-## Keep the game's keys apart
+## Separate the game's keys
 
 While a Facet window is open, the player's keys are meant for the window. `Input.BlocksGameKeys` answers
 whether the game should ignore the keyboard in this frame. It is true while a visible window blocks game
@@ -152,7 +152,7 @@ if (!Facet.Input.BlocksGameKeys && UnityEngine.Input.GetKeyDown(KeyCode.R)) Rese
 The frame rule matters for Escape: the key that closed a window is still down for the rest of that
 frame, and without the check the same press would also reach the game behind the window.
 
-## Next
+## Next steps
 
 - [Hosts and languages](hosts.md): give the host your translator, language and storage.
 - [Settings window](settings-window.md): a whole window of pages, with a side rail and search, in one

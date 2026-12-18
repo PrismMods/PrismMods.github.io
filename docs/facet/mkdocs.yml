@@ -78,6 +78,6 @@ nav:
       - Inspector: inspector.md
       - Lists: lists.md
   - Reference:
-      - API in 0.2: api.md
+      - API reference: api.md
       - Versions and coexistence: compatibility.md
-      - Gotchas: gotchas.md
+      - Common pitfalls: gotchas.md

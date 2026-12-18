@@ -1,4 +1,4 @@
-# Gotchas
+# Common pitfalls
 
 A mod that runs inside a game uses UI Toolkit's run-time version, which differs from the editor's in
 several ways. This page lists the problems a mod meets when it builds next to Facet, or reaches past
@@ -6,7 +6,7 @@ Facet into UI Toolkit itself, and gives the fix for each. Where a mistake is eas
 wrong and the right version are shown side by side. Names such as `Cfg`, `OpenEditor` and `Pause` stand
 for your mod's own code.
 
-## Building
+## Building pitfalls
 
 ### Style sheets and built-in controls
 
@@ -27,7 +27,7 @@ page.Add(list);
 var list = Ui.Scroll(page);
 ```
 
-### Scroll views and the height of their ancestors
+### Scroll views and ancestor height
 
 A flex item's minimum size is its content. A list taller than its window therefore makes its container
 taller too, and the window clips it: there is no scroll bar, the wheel does nothing, and nothing is
@@ -49,7 +49,7 @@ var list = Ui.Scroll(side);
 `Ui.Scroll` sets `minHeight = 0` on the scroll view itself. `Ui.Box` sets `flexShrink` to 0, against the
 flexbox default, so content that is too tall scrolls instead of being squashed.
 
-### Buttons and labels take no children
+### Children of buttons and labels
 
 A `Button` or `Label` with a child element loses its text measurement and collapses to its padding. Put
 the button and its decoration side by side in a row:
@@ -65,7 +65,7 @@ group.Add(icon);
 Ui.Btn(group, "Open", OpenEditor);
 ```
 
-### Showing and hiding a surface
+### Show and hide a surface
 
 Never show or hide a UI Toolkit panel by deactivating its game object. `UIDocument` rebuilds its tree in
 `OnEnable`, so the second time the panel is shown it is empty, with no error. Show and hide a Facet
@@ -93,7 +93,7 @@ Paint.Forget(swatch);
 swatch.style.backgroundColor = Cfg.Tint;
 ```
 
-### Sizes and looks are read when a part is built
+### Sizes and looks at build time
 
 A part reads `Theme.Sizes` and `Theme.Looks` when it is built. A change of colour re-themes open windows;
 a change of size or look shows only on the next build. Set sizes and looks before you build your window.
@@ -104,7 +104,7 @@ Change the theme that your host owns instead (see [Theming](theming.md)).
 
 Keep reads of `Theme.Looks` out of code that runs every frame, because each read copies every look.
 
-## Input
+## Input pitfalls
 
 ### Call the input hooks every frame
 
@@ -112,7 +112,7 @@ A run-time panel does not reliably receive the mouse wheel, and Escape and the u
 answered once across every mod. Call `Input.HandleEscape`, `Input.HandleUndo` and `Input.TickWheel` from
 your mod's per-frame update, as [Use it from a mod](quickstart.md) shows.
 
-### The key that closed a window is still down
+### Closing key is still down
 
 The key that closed a window is still down for the rest of that frame. Skip the game's keys while
 `Input.BlocksGameKeys` is true, or Escape closes the window and then pauses the game behind it:
@@ -125,13 +125,13 @@ if (UnityEngine.Input.GetKeyDown(KeyCode.Escape)) Pause();
 if (!Facet.Input.BlocksGameKeys && UnityEngine.Input.GetKeyDown(KeyCode.Escape)) Pause();
 ```
 
-### Key capture is read by your mod
+### Key capture in your mod
 
 Tab, the arrow keys and Escape are worth binding, but a panel consumes them for navigation. A `Key` row
 therefore asks your mod to read the keyboard, through `KeyOptions.Capture` and `Input.ReadChord`. See
 [Key capture](rows.md#key-capture).
 
-### Other canvases
+### Other canvases above Facet
 
 A uGUI canvas sorted above Facet's panels draws on top of Facet windows. Facet's layers order its own
 panels only.
@@ -144,7 +144,7 @@ panels only.
 - **Two CJK languages in one process share Han glyph forms.** The first language loaded wins: if Chinese
   loads first, Japanese kanji are drawn in Chinese shapes. One CJK language per process is drawn exactly.
 
-## Undo
+## Undo pitfalls
 
 - **Validity compares by reference.** `History.BoundTo` and `UndoDocument` must return the document object
   itself, never an id or a computed string. See the [undo contract](undo.md#undo-contract).
@@ -158,7 +158,7 @@ panels only.
   keep the delegates you give rows and canvases on the document, not on the page. See
   [Inspector](inspector.md).
 
-## Performance
+## First-window warm-up cost
 
 The first window of a session costs about 85 ms more than any later one. Facet pays this warm-up once,
 half a second after the first surface is made, by drawing one window off screen, where the player never

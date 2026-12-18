@@ -14,7 +14,7 @@ The **Audio** button beside the song offset opens the [Audio window](audio.md).
 If the level has an artist, a coloured chip at the top of the level group shows the **Artist permission**
 status. Click the chip to read the full conditions.
 
-## Sidebars
+## Sidebar tabs and windows
 
 Both sidebars hold tabs. The left sidebar starts with **Events**, **Decorations** and **Level settings**. The
 right sidebar starts with **Event settings** and **VFX**.
@@ -29,7 +29,7 @@ Click the open tab to fold the sidebar to a narrow strip with the tab names. Cli
 
 Drag the line between two docked windows to resize them.
 
-### Example: keep the shape library in the right sidebar
+### Example: Keep the shape library in the right sidebar
 
 1. Open the shape library from the toolbar. It opens as a floating window.
 2. Click the open tab of the right sidebar. The sidebar folds to a narrow strip with the tab names.

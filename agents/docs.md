@@ -9,7 +9,7 @@ follow the same voice and examples rules.
 | Piece | Where | Built into |
 |---|---|---|
 | Docs home | `docs/index.html`, one `<li>` per docs set; its strings in `site.js` (EN and KO) | `/docs/` |
-| Player docs | `docs/sapphire/`, `docs/topaz/` | `/<mod>/docs/` |
+| Player docs | `docs/sapphire/`, `docs/topaz/`, `docs/celestine/` (Celestine Client and the Celestine loader) | `/<project>/docs/` |
 | Developer docs | `docs/prismlib/`, `docs/facet/` | `/docs/<library>/` |
 
 Each set is a Zensical project: `mkdocs.yml` (nav and config), `docs/*.md` (pages), `docs/assets/logo.svg`
@@ -21,7 +21,7 @@ The source of truth for a developer set is the library's own repo: PrismLib (`..
 
 ## Readers
 
-- **Player docs (Sapphire, Topaz).** The readers are beginners with games and computers. Give one action per
+- **Player docs (Sapphire, Topaz, Celestine Client).** The readers are beginners with games and computers. Give one action per
   step, say how to open each folder or file (for example, Steam > right-click the game > Manage > Browse
   local files), say what the player should see after the step, and write the steps for one operating system
   at a time.
@@ -46,11 +46,37 @@ The source of truth for a developer set is the library's own repo: PrismLib (`..
 ## Page shape
 
 - One H1, the page's subject. H2 sections in sentence case; H3 sparingly; nothing deeper.
+- Every page also follows the heading rules below.
+
+## Headings
+
+A heading is read out of context: in the sidebar's table of contents, in search results and in a link. It
+must say what the section covers on its own.
+
+- **Three forms, chosen by what the section does.**
+  - A task the reader performs: an imperative verb, as in "Register a key binding" or "Install with
+    MelonLoader". Never a gerund ("Registering a binding").
+  - A thing the section describes: a noun phrase that names it, as in "Claim API" or "Stat settings".
+  - A worked example: `Example:` followed by the task in the imperative, as in "Example: Write a complete
+    bridge class". Every example and exercise heading uses this prefix.
+- **Specific.** Name the subject: "Rules for referencing PrismLib types", not "The two rules";
+  "Compatibility with other mods", not "Other mods". A one-word heading is acceptable only when that word
+  is the UI's own name for the section (**Metronome**, **Rain**).
+- **Formal.** No idioms, jokes or asides ("Gotchas", "Good to know", "different, mostly"). Use "Common
+  pitfalls", "Additional notes" and plain statements instead.
+- **Concise.** Usually two to six words. No leading "The", "A" or "An"; no final punctuation; no
+  questions.
+- **Symptoms in troubleshooting.** Troubleshooting headings state what the player sees, as in "The update
+  fails" or "Topaz is installed twice".
+- **Unique on the page**, because the heading becomes the section's link anchor. When a heading changes,
+  update every link to its old anchor, in the docs and on the product pages.
+- **H1 matches the nav label** in `mkdocs.yml`, except on `index.md`: its nav label is "Overview" and its
+  H1 is the project's name.
 - Open with one or two sentences: what the feature is and when the reader uses it.
 - Then, in this order where it applies: the idea, a minimal example, an explanation of that example, a fuller
   example, a reference list or table, and the caveats.
-- Every set has an overview (`index.md`), an install page and a gotchas (developer) or troubleshooting
-  (player) page.
+- Every set has an overview (`index.md`), an install page and a common pitfalls (developer) or
+  troubleshooting (player) page.
 
 ## Examples
 

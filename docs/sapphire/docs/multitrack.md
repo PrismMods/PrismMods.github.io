@@ -4,7 +4,7 @@ A multitrack is a second track that plays beside the main one, with its own plan
 for a melody or a counter-rhythm that should be visible at the same time as the main track. A level with
 multitracks still plays without the mod.
 
-## Making one
+## Create a multitrack
 
 Right-click a tile, and choose one of these actions:
 
@@ -13,7 +13,7 @@ Right-click a tile, and choose one of these actions:
   new track. The tiles are hidden on the main track, but the player still presses them there. The first tile
   of the level and midspins are skipped. Deleting the multitrack shows the tiles again.
 
-## The track editor
+## Track editor
 
 The track editor opens the multitrack as if it were the level, so that both the game's tools and Sapphire's
 tools work on it. The main track stays visible behind it, dimmed. A playtest plays the track in sync with the
@@ -27,9 +27,9 @@ screen does the same, and so does `Esc` while nothing is selected. While you are
 only affects the track.
 
 You can set a key for **Multitrack: edit as track / back** in the settings (`Alt+E` → **Keybinds** →
-**Tools**). It has no key by default; [Keybindings](keybindings.md#changing-a-key) shows how to set one.
+**Tools**). It has no key by default; [Keybindings](keybindings.md#change-a-key) shows how to set one.
 
-### Example: move a counter-melody onto its own track
+### Example: Move a counter-melody onto its own track
 
 1. Select the tiles of the counter-melody: click the first tile, then hold `Shift` and click the last tile.
 2. Right-click inside the selection, and choose **Create multitrack from selection**. The tiles leave the main
@@ -50,7 +50,7 @@ add tiles after the cursor, `Backspace` deletes a tile, `←` and `→` move the
 Once the track has a SetSpeed, Pause, Hold or PositionTrack event, its BPM and tiles can be changed only in
 the track editor.
 
-## Pressing its hits
+## Press hits on the main track
 
 **Press its hits on the main track** is on for new tracks. With it on, the player also presses the beats of
 the multitrack. Sapphire splits the main tiles with invisible midspins to make room for these hits, so no tile
@@ -61,7 +61,7 @@ skipped, and a message shows how many were skipped.
 
 Turn the setting off for a track that is only decoration.
 
-## Settings
+## Multitrack settings
 
 | Setting | What it does |
 |---------|--------------|
@@ -81,7 +81,7 @@ Turn the setting off for a track that is only decoration.
 **Advanced** adds the track style, the opacity and the fade times. With **Custom** animation, it also has the
 **Start animation** and **End animation** presets, such as **Grow and spin** or **Fall**.
 
-## Limits
+## Unsupported events
 
 RecolorTrack events, holds, free roam, and cameras that follow the player cannot be drawn on a multitrack. A
 message tells you how many were left out.

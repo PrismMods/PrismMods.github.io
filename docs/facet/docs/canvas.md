@@ -5,7 +5,7 @@ zoom and pan. Use it for a layout editor: positioning on-screen elements, arrang
 document whose items have a rectangle. Your mod keeps the items and their rectangles; the canvas reads
 and writes them through delegates, draws the selection and handles the pointer.
 
-## A minimal canvas
+## Example: Build a minimal canvas
 
 The following page shows a layout of coloured boxes that the player can arrange. In the examples on this
 page, `Box`, `Doc`, `SaveLayout` and `menuItems` stand for your mod's own code:
@@ -49,7 +49,7 @@ static void ChangeBoxes(Action<List<Box>> change) =>
 - `Delete` and `ZOrder` run inside an undo step that Facet opens (**Delete**, **Bring forward** or
   **Send backward**). Each must record its change, or the step is empty and nothing can be undone.
 
-### Drawing the items
+### Draw the items
 
 The canvas does not draw your items; you draw them into `canvas.Content`, a layer in canvas units that
 the zoom scales and the pan moves. The following function keeps one element per box and reuses it,
@@ -83,7 +83,7 @@ its size at any zoom: the selection outlines, the eight handles of a single resi
 guides (`Role.Guide`), the marquee and the grid (`ShowGrid`). `Stage` is the element that takes the
 pointer, in stage pixels, and `Root` is the pane around it.
 
-## Options
+## Canvas options
 
 | Option | Default | What it does |
 |---|---|---|
@@ -129,7 +129,7 @@ canvas.Activated += box => OpenEditor(box);
 
 The [Inspector](inspector.md) page shows a fuller inspector that rebuilds on `SelectionVersion`.
 
-## Moving and resizing
+## Move and resize items
 
 The canvas's geometry is plain .NET code
 ([`Facet/Core/CanvasMath.cs`](https://github.com/PrismMods/Facet/blob/main/Facet/Core/CanvasMath.cs)),
@@ -153,7 +153,7 @@ tested outside Unity.
   items of another tab. A hidden item is not a ghost: keep it in `Items` and draw it dimmed, so the player
   can still select it and show it again.
 
-## Undo
+## Undo steps
 
 Each gesture is one undo step (**Move** or **Resize**), bound to `UndoDocument` when it is set. A step
 stores each changed item's key with its rectangle before and after, and finds the item again through
@@ -185,7 +185,7 @@ stores each changed item's key with its rectangle before and after, and finds th
   canvas, its page or its options. Keep those delegates on the document, as the first example does with
   the static `Doc`, and not on the page.
 
-## View
+## Zoom and pan
 
 - **Zoom and pan.** `Zoom` ranges from 0.3 to 4, and setting it keeps the view's centre. `Pan` is the
   stage position of the canvas point (0, 0). `ZoomBy(delta)` changes the zoom by a step. `ViewChanged` is
@@ -215,7 +215,7 @@ bar.Spacer();
 bar.Label(() => Mathf.RoundToInt(canvas.Zoom * 100f) + "%");
 ```
 
-## Keys
+## Key handling
 
 A canvas answers keys only when your host passes them on. Call `PollKeys(down, held)` every frame with
 your key reads, after `Input.HandleEscape` and `Input.HandleUndo`, and pass a key to your menus only
@@ -250,7 +250,7 @@ once.
   focused canvas with a selection clears the selection, and the window stays open; the next Escape
   reaches the window.
 
-## Cursors
+## Cursor hooks
 
 Over a canvas, the host's cursor hook (`HostOptions.Cursor`) is asked for `Move` over a movable item, and
 for `ResizeHorizontal`, `ResizeVertical`, `ResizeCorner` or `ResizeCornerNESW` over a handle. A hook must

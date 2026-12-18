@@ -8,7 +8,7 @@ Claims are not enforced: nothing prevents a mod from writing the state without o
 cooperation and in the log. PrismLib logs every claim, release and refusal, so a report such as "autoplay is
 broken" can be traced to the single mod that holds the autoplay state.
 
-## Claiming state
+## Claim state
 
 `ModHandle.ClaimState(key, reason)` returns a `Claim` when the key is free or already yours, and `null` when
 another mod holds it. The reason is a short description that appears in the log beside the owner.
@@ -24,7 +24,7 @@ using (var c = me.ClaimState(StateKey.EditorCamera, "camera path preview"))
 In this example the claim lasts for one write: `using` releases it when the block ends. A denied claim is
 not an error. The correct response is to skip the write and continue.
 
-## Holding a claim for a mode
+## Hold a claim for a mode
 
 A feature that stays on, such as a preview mode that controls the camera for as long as it is enabled,
 holds its claim until it is switched off. Inside the [bridge class](bridge.md), the claim is stored as
@@ -49,7 +49,7 @@ internal static void EndPreview()
 }
 ```
 
-## The claims API
+## Claims API
 
 - **`ModHandle.ClaimState(key, reason)`** returns a `Claim`, or `null` when another mod holds the key.
   Claiming a key you already hold succeeds.
@@ -86,7 +86,7 @@ PrismLib.Claims.Denied += (asker, key, owner) =>
 | `GameHud` | The gameplay HUD: the no-fail badge, the progress display and the attempt counter |
 | `InputCapture` | The keyboard itself, while a mod takes keys game-wide |
 | `DebugPanel` | The shared [debug window](diagnostics.md): one mod draws it for all |
-| `LayoutEditor` | The shared [layout editor](diagnostics.md#the-layout-editor): one mod hosts it for all |
+| `LayoutEditor` | The shared [layout editor](diagnostics.md#layout-editor): one mod hosts it for all |
 
 ## Input capture
 
