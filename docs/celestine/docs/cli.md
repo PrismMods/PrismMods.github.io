@@ -126,4 +126,4 @@ installed mods** (`l`), **Search & install mods** (`s`), **Remove mods** (`r`), 
 
 `cmm` keeps its settings, such as the default mod loader and automatic updates, in the `.config/amm`
 folder in your home folder. To turn automatic updates off for one command only, set the environment
-variable `FINAL_NO_AUTO_UPDATE=1`.
+variable `CMM_NO_AUTO_UPDATE=1`.
