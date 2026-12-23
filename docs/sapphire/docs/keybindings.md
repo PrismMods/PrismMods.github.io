@@ -64,7 +64,7 @@ These keys work while quick chart mode is on.
 ## Toolbar digit keys
 
 The digit keys can also choose toolbar tools while no tile is selected. This is off by default, so that a
-stray key cannot change your tool. To use it, turn off **Remove toolbar shortcuts** in the settings.
+stray key cannot change your tool. To use it, turn on **Toolbar shortcuts** in the settings.
 
 ## Prism window keys
 

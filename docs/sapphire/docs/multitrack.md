@@ -69,7 +69,7 @@ Turn the setting off for a track that is only decoration.
 | **Start (host beats)** | How many beats after its tile the track starts. |
 | **Position X**, **Position Y** | Moves the whole track. |
 | **Relative to** | **Tile** keeps the track at its place in the level. **Camera** keeps it in place on the screen. |
-| **Size**, **Track colour**, **Planet colour** | How the track looks. |
+| **Size**, **Track color**, **Planet color** | How the track looks. |
 | **Over the main track** | Draws the track above the main track instead of below it. |
 | **Layer (higher on top)** | The order between several multitracks. |
 | **Hidden outside its run** | Shows the track only while it plays. |

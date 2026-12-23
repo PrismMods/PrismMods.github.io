@@ -1,7 +1,7 @@
 # Skin and panels
 
 Sapphire gives the editor a dark look with a blue accent. This page describes its windows, backups, undo, key
-hints and language. You can change the accent colour with **Accent colour** in the settings (`Alt+E`). The
+hints and language. You can change the accent colour with **Accent color** in the settings (`Alt+E`). The
 power button in the top-right corner brings back the game's own look.
 
 ## Move, resize and dock windows
@@ -12,7 +12,7 @@ Drag a window by its title to move it, and by its edge to resize it. Most window
 Windows keep their place until you close the game. To keep them after a restart as well, turn on
 **Keep panel layout after restart** in the settings (`Alt+E` → **Misc**).
 
-Windows fade in and out. **Animation duration (s)**, on the **Misc** tab, sets how long the fade takes (0.11
+Windows fade in and out. **Animation duration**, on the **Appearance** tab, sets how long the fade takes (0.11
 seconds by default, up to 0.6), and **Panel animations** turns the effect off.
 
 ## File menu and backups
