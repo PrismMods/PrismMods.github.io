@@ -169,7 +169,8 @@ Build pages with the shell's frames, so that every mod's menu has the same struc
   that fills its whole block with the name on the bar and the number as plain text at the end. Card titles
   lose their rule. `SuiteRows.Dress(root)` does the same for rows outside the shell's pages.
   `BarTheme` names the theme whose accent the bars wear, for example a theme with a fainter accent; left
-  null, the bars wear the page's accent.
+  null, the bars wear the page's accent. `SuiteRows.DressRow(row, bars)` gives one row outside the pages the
+  same theme.
 
   ```csharp
   public override bool BlockRows { get { return true; } }
