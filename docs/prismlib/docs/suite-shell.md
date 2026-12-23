@@ -168,6 +168,13 @@ Build pages with the shell's frames, so that every mod's menu has the same struc
 - **`BlockRows`** set to true draws every row of a card as a filled, rounded block, and a slider as a bar
   that fills its whole block with the name on the bar and the number as plain text at the end. Card titles
   lose their rule. `SuiteRows.Dress(root)` does the same for rows outside the shell's pages.
+  `BarTheme` names the theme whose accent the bars wear, for example a theme with a fainter accent; left
+  null, the bars wear the page's accent.
+
+  ```csharp
+  public override bool BlockRows { get { return true; } }
+  public override Facet.Theme BarTheme { get { return _faint; } }   // null: the page's accent
+  ```
 - **Escape** steps back once for each press: it closes an open sub-page, then clears the search box, then
   hides the window. `KeepEscape` set to true keeps the key for the adapter, for example while a key is
   being captured.
