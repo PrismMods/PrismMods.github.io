@@ -91,8 +91,8 @@ Reference the three DLLs from your project file without copying them to the buil
 ```
 
 Your release script then copies `PrismLib.UI.dll` and `Facet.0.2.dll` into the download, and copies
-`PrismLib.dll` into it under the name `PrismLib.bundle`. Build with the .NET Framework 4.8 tools that the
-game's mods use; the Prism mods build with `xbuild`.
+`PrismLib.dll` into it under the name `PrismLib.bundle`. Target .NET Framework 4.8, as the
+game's mods do; the Prism mods build with `dotnet build`.
 
 ## Call the bootstrap
 
