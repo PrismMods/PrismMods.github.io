@@ -113,7 +113,20 @@ Controls.SubPage(page, "Colours per judgement", sub =>
 });
 ```
 
-`Nav.Push(title, build)` and `Nav.Pop()` do the same from code.
+`Nav.Push(title, build)` and `Nav.Pop()` do the same from code. `Nav.Back()` closes the open sub-page and
+returns true, or returns false when no sub-page is open. Use it to make one key step back before it closes
+the window:
+
+```csharp
+window.Surface.EscapeHandler = () =>
+{
+    if (!window.Nav.Back()) window.Surface.Visible = false;
+    return true;
+};
+```
+
+A sub-page row takes the keyboard focus with Tab and opens with Enter. The page it opens puts the focus on
+its back link, and closing the page from the keyboard returns the focus to the row.
 
 ### Search results for your own content
 
