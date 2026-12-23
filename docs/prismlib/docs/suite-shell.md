@@ -165,6 +165,12 @@ Build pages with the shell's frames, so that every mod's menu has the same struc
   overridden), the title, and `Version` (nothing when it is `null`). `Size` is the window's initial size,
   before the suite's scale is applied. Setting `SidebarButton` to false removes the button that folds the
   rail, which then always stays open.
+- **`BlockRows`** set to true draws every row of a card as a filled, rounded block, and a slider as a bar
+  that fills its whole block with the name on the bar and the number as plain text at the end. Card titles
+  lose their rule. `SuiteRows.Dress(root)` does the same for rows outside the shell's pages.
+- **Escape** steps back once for each press: it closes an open sub-page, then clears the search box, then
+  hides the window. `KeepEscape` set to true keeps the key for the adapter, for example while a key is
+  being captured.
 - **Edit layout.** `OnLeaving`, `OpenLayoutEditor`, `LayoutEditorShowing`, `ReturnFromLayout` and
   `OnReturning` surround the trip to the layout editor. `EditLayout(open, showing)` makes the same trip to
   another editor. The window returns only if it was showing when the trip began.
