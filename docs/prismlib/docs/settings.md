@@ -131,6 +131,8 @@ lines of the form `key=value`, and appear first in Prism · Settings. Read them 
 | `anim.duration` (`Prism.AnimKey`) | **Animation duration (ms)**: the length of a standard transition in every Facet-built Prism window | 0 to 400; 120 by default; 0 turns animation off |
 | `scroll.smooth` (`Prism.SmoothKey`) | **Smooth scrolling**: windows glide to the position the mouse wheel sends them to | On by default |
 | `update.restart` (`Prism.RestartKey`) | **After a mod update**: ask, restart now, or restart later | `0`, `1` or `2` |
+| `window.sizes` (`Prism.WindowSizesKey`) | **Extra window sizes**: sizes added to the game's Resolution setting when they fit the screen | Text such as `1920x1080, 2560x1440`; the common 16:9 sizes by default; empty adds none |
+| `window.ratio` (`Prism.WindowRatioKey`) | **Aspect ratio**: the one shape that the game's Resolution setting lists | Text such as `16:9`; every shape by default |
 
 `PrismLib.Config` offers `Get(key, fallback)`, `GetBool(key, fallback)`, `Set(key, value)`,
 `SetBool(key, value)` and `Has(key)`. For example, a mod can read whether the FPS readout is on:
@@ -163,3 +165,19 @@ static bool SmoothScroll(string v) =>
 Parse `scroll.smooth` by this rule yourself. `Config.GetBool` reads an unrecognised value as off, which is
 the opposite of the intended default, and `Prism.SmoothScroll` is missing from older installed copies of
 PrismLib.
+
+Copy the two window settings in the same way, in a method of its own that the caller wraps in `try` and
+`catch`, so that an older installed copy of PrismLib without them affects nothing else:
+
+```csharp
+[MethodImpl(MethodImplOptions.NoInlining)]
+internal static void CopySizes()
+{
+    // No fallback: null means that the player never set the value, and WindowSizes then uses its default.
+    PrismLib.UI.Toolkit.WindowSizes.List = PrismLib.Config.Get(PrismLib.Prism.WindowSizesKey);
+    PrismLib.UI.Toolkit.WindowSizes.Ratio = PrismLib.Config.Get(PrismLib.Prism.WindowRatioKey);
+}
+```
+
+These settings affect the game only when a mod also installs the patches that
+[Extra window sizes](ui.md#extra-window-sizes) describes.

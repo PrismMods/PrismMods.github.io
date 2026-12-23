@@ -117,6 +117,32 @@ void OnDisable() => PrismGate.Shutdown("MyMod");   // lets another mod's next Ti
   until the frame ends, so pressing Escape to close a window does not also pause the game behind it.
 - **`anyKeyDown` is not gated**, so the game's "press any key" prompts still respond.
 
+## Extra window sizes
+
+The game's Resolution setting lists only the full-screen modes of the display, and a MacBook has no 16:9 mode
+among them. `WindowSizes` adds the sizes of the player's **Extra window sizes** setting to that list, so that
+a recording can fill a 16:9 video frame, and the **Aspect ratio** setting narrows the list to one shape. The
+game itself still previews, applies and saves the size.
+
+`PrismGate.cs`, described under [Input gate](#input-gate), installs these patches together with the gate's,
+so a mod that calls `PrismGate.Tick` needs only to
+[copy the settings every frame](settings.md#apply-settings-every-frame). A mod with its own installer makes
+two calls instead:
+
+```csharp
+// Installs the patches once per process; Patch is the mod's own method, which applies one patch with Harmony.
+WindowSizes.EnsureInstalled("MyMod", Patch);
+
+// When the mod switches off, so that another mod can take over the patches.
+WindowSizes.Uninstalled("MyMod");
+```
+
+- **Sizes are in pixels.** On a Retina display, `2560x1440` is a window of 1280 by 720 points.
+- **Only sizes that fit are added.** A window must fit the screen without the menu bar, the Dock and its own
+  title bar; in full screen, the size must fit the display.
+- **A size that the game already lists is not repeated**, and text that is not a size is ignored.
+- **The size in use always stays listed**, even when its shape does not match the aspect ratio.
+
 ## Settings rows and key capture
 
 [`bootstrap/PrismSettingRows.cs`](https://github.com/PrismMods/PrismLib/blob/main/bootstrap/PrismSettingRows.cs)
