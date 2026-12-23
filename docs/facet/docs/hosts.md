@@ -141,7 +141,7 @@ text goes. The keys are Facet's English words exactly as
 [`Facet/Core/Words.cs`](https://github.com/PrismMods/Facet/blob/main/Facet/Core/Words.cs) lists them (its
 Korean table holds every one): `Nothing matches.`, `Search`, `Results for “{0}”`,
 `{0}: this page failed to build — see the log.`, `Run`, `Undo`, `Redo`, `Undo {0}`, `Redo {0}`, `Sure?`,
-`Active`, `Unbound`, `press a key…`, `Click the strip to add a stop.`, `Stop colour`, `Position`,
+`Active`, `Unbound`, `press a key…`, `Click the strip to add a stop.`, `Stop color`, `Position`,
 `Add stop`, `Remove stop`, `unavailable, see the log`, `Advanced`, `Collapse sidebar`, `Expand sidebar`,
 `Move`, `Resize`, `Nudge`, `Delete`, `Bring forward`, `Send backward`, `Mixed`, `OK`, `Cancel`,
 `Press a key`, `Press a key or chord`.
