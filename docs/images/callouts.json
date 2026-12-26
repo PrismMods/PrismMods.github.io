@@ -37,13 +37,13 @@
       {"text": "Open folder", "side": "above"}
     ] },
   "prismlib/update-toast": {"from": "prismlib/toast", "width": 760},
-  "prismlib/suite-shell": { "from": "topaz/menu", "marks": [
-      {"text": "v1.5.0", "side": "right"},
+  "prismlib/suite-shell": { "marks": [
+      {"text": "v1.0.0", "side": "above", "dy": 8},
       {"text": "Search", "side": "right"},
       {"box": ["Suggest", "Report"], "pad": [10, 8, 10, 8], "side": "below"},
-      {"box": ["Overlay", "Misc"], "pad": [70, 26, 130, 26], "side": "right"},
-      {"box": ["Stats", "Display"], "pad": [28, 20, 28, 20], "side": "right"},
-      {"text": "Mod enabled", "side": "right"}
+      {"box": ["General", "Settings"], "pad": [24, 26, 186, 26], "side": "right"},
+      {"box": ["Appearance", "Debug"], "pad": [28, 20, 28, 20], "side": "right"},
+      {"text": "Mod enabled", "side": "above"}
     ] },
   "facet/window": { "width": 960 },
   "facet/rows-kinds": { "from": "facet/rows", "width": 1120, "marks": [

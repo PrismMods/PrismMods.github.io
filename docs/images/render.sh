@@ -25,6 +25,9 @@ if [ ! -d "$bench/Assets/TextMesh Pro" ]; then   # Unity's own text settings, wi
     "${unity%/MacOS/Unity}/Resources/PackageManager/BuiltInPackages/com.unity.ugui/Package Resources/TMP Essential Resources.unitypackage"
 fi
 
+rm -f "$bench/Assets/Bench/"{MyModSuite.cs,PrismLib.UI.dll,Newtonsoft.Json.dll}
+[ "$mod" != prismlib ] || cp -p "$here/prismlib/MyModSuite.cs" "$repos/PrismLib/PrismLib.UI/bin/Release/PrismLib.UI.dll" "$managed/Newtonsoft.Json.dll" "$bench/Assets/Bench/"
+
 case $mod in
   topaz) class=Topaz dirs="$repos/Topaz/Topaz/bin/Release:$repos/Topaz/lib" ;;
   prismlib) class=PrismLib dirs="$repos/PrismLib/PrismLib/bin/Release:$repos/PrismLib/PrismLib.UI/bin/Release:$repos/Topaz/Topaz/bin/Release:$repos/Topaz/lib" ;;

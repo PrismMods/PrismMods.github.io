@@ -21,6 +21,13 @@ public sealed partial class Bench
         yield return Shot("settings", () => Frame(window("Prism · Settings")));
         Call(bridge, "ToggleSettings");
 
+        var suite = Activator.CreateInstance(Type.GetType("MyModSuite", true));   // by name: only this mod's run compiles it
+        var shell = Activator.CreateInstance(T("PrismLib.UI", "PrismLib.UI.Toolkit.SuiteShell"), suite);
+        Set(suite, "Shell", shell);
+        Call(shell, "Open", "overlay.Appearance");
+        yield return Shot("suite-shell", () => (VisualElement)Get(Get(shell, "Window"), "Root"));
+        Call(shell, "Hide");
+
         var tab = T("PrismLib.UI", "PrismLib.UI.Toolkit.DebugTab");
         Func<string, string[], object> make = (name, lines) =>
         {

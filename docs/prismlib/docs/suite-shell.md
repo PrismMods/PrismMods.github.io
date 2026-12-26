@@ -4,7 +4,7 @@
 arranged in up to three groups. A category opens a page or a row of tabbed pages. The window has a search box in its title bar,
 three sidebar modes, Escape handling and a round trip to the layout editor. It remembers the last page that was open.
 
-![The suite menu of Topaz, with six numbered parts](assets/suite-shell.webp)
+![The suite menu of an example mod, with six numbered parts](assets/suite-shell.webp)
 
 1. The title and version from the adapter.
 2. The search box.
