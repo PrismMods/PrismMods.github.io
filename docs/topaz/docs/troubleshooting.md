@@ -1,104 +1,67 @@
 # Troubleshooting
 
-This page explains how to turn Topaz off, save and restore your settings, find the logs for a bug report,
-and fix an install or update that went wrong.
+To check whether Topaz causes a problem, turn off **Mod enabled** in the [settings menu](menu.md#settings-menu) and try
+again.
 
-## Turn Topaz off
+## Failed Updates
 
-The **Mod enabled** switch turns Topaz off without unloading it. While it is off, the game looks and plays
-as it does without the mod, the settings menu and the update check still work, and Topaz stays off after
-a restart.
+The message **Update failed** shows the reason. Try again from the **Updates** page of the menu, or install the new version
+by hand:
 
-1. Press `Alt+T` (on a Mac, `Option+T`), then click **Settings**.
-2. Below the list on the left, click the **Mod enabled** switch.
-   The overlay, the key viewer and every change to the game's UI disappear.
-3. Click the switch again to turn Topaz back on.
+1. On the **Updates** page, click **Open in browser** next to **Releases page**.
+2. Close the game.
+3. Follow the steps to [install Topaz](install.md) again with the new file.
 
-To unload Topaz completely, turn it off in the mod loader instead: in the UnityModManager window, or by
-removing the `Topaz` folder.
+!!! warning "Move the new files into the existing folder"
+    In Finder on macOS, replacing the `Topaz` folder deletes your settings in it. Open both folders and move the new files
+    into the old folder instead.
 
-## Settings profiles
+## Duplicate Installations
 
-A **profile** is a saved copy of all Topaz settings. Topaz includes two built-in profiles, **Default** and
-**Azure**. Your own profiles are `.xml` files in the `Profiles` folder inside the `Topaz` folder.
+Topaz shows a window titled **Topaz — duplicate install found** when it exists in both `Mods` and `UMMMods`, a folder that
+only MelonLoader uses.
 
-### Example: Save your settings before you experiment
+1. Click the mod loader that you use: **UMM (Mods)** or **MelonLoader (UMMMods)**.
+2. Click **Delete unused copy**.
+   Your settings, key counts and attempts move to the copy that you keep, if necessary.
+3. Click **Close**, and restart the game if the window asks you to.
 
-1. Press `Alt+T` (on a Mac, `Option+T`), then click **Settings**.
-2. In the list on the left, click **Appearance**.
-3. In the **Profiles** section, click the **New profile name** field and type a name, for example
-   `My setup`.
-4. Click **Save** next to **Save current settings as profile**.
-   **My setup** appears in the profile list.
-5. Change any settings you like.
-6. To go back, click **Load** next to **My setup**.
-   Topaz reloads, and every setting returns to the saved state. The profile in use is marked
-   **Active**.
+**Keep both** closes the window and does not ask again.
 
-Each profile you saved has a **Delete** button; the built-in profiles do not. **Open profiles folder**
-opens the folder in File Explorer or Finder, so that you can copy a profile or share it. After you add a
-file to that folder by hand, click **Rescan** next to **Rescan profiles folder**.
+## Report a Problem
 
-## Topaz logs
+1. Open the settings menu, and click **Report** in its title bar.
+2. Describe what went wrong. You can add your Discord name if you want a reply.
+3. Click **Send**, then confirm.
+   The window shows the ID of your report, which is copied for you.
 
-A **log** is a text file in which a program records what it did. When you report a problem, include the
-logs listed below.
+The report contains the logs of Topaz, the game and the mod loader. Your home folder, user name and Steam ID are removed
+before it is sent.
 
-### Read the log in the game
+## Log Files
 
-1. Press `Alt+T` (on a Mac, `Option+T`), then click **Settings**.
-2. In the list on the left, click **Misc**, then click the **Misc** tab.
-3. In the **Debug** section, click **Open** next to **View log**.
-   The **Prism · Debug** window opens and shows the log of Topaz. `Alt+D` (on a Mac, `Option+D`) opens
-   the same window.
+A **log** is a text file in which a program records what it did. Send the logs yourself only if you cannot use **Report**, for
+example because the game does not start. To read the log of Topaz in the game, click **View log** on
+**Misc → Performance & Debug**.
 
-To reload Topaz without restarting the game, turn on **Debug mode** in the same section, then click
-**Reload** next to **Force reload**.
+| Log | Location |
+|-----|-------------|
+| Topaz | `TopazLog.txt` in the [Topaz folder](install.md#files-and-folders) |
+| Celestine | `celestine/Logs/latest.log` in the [game folder](install.md#find-your-game-folder) |
+| MelonLoader | `MelonLoader/Latest.log` in the game folder |
+| UnityModManager | `UnityModManager/Log.txt` in the `Managed` folder of the game |
+| The game, on Windows | `%USERPROFILE%\AppData\LocalLow\7th Beat Games\A Dance of Fire and Ice\Player.log` |
+| The game, on macOS | `~/Library/Logs/7th Beat Games/A Dance of Fire and Ice/Player.log` |
+| The game, on Linux | `~/.config/unity3d/7th Beat Games/A Dance of Fire and Ice/Player.log` |
 
-### Log files
+To open the game's log on Windows:
 
-To open your game folder, follow [Find your game folder](install.md#find-your-game-folder).
+1. Press `Windows+R`.
+2. Paste `%USERPROFILE%\AppData\LocalLow\7th Beat Games\A Dance of Fire and Ice` and press `Enter`.
+   File Explorer shows the folder that contains `Player.log`.
 
-| Log | Where to find it |
-|-----|------------------|
-| Topaz | `TopazLog.txt` in the `Topaz` folder: `Mods/Topaz/` with UnityModManager, `UMMMods/Topaz/` with MelonLoader. |
-| UnityModManager | `UnityModManager/Log.txt` in the game's `Managed` folder. |
-| MelonLoader | The newest file in `MelonLoader/Logs/` in the game folder. |
-| Unity (macOS) | `~/Library/Logs/7th Beat Games/A Dance of Fire and Ice/Player.log` |
-
-To open the Unity log on macOS:
+To open the game's log on macOS:
 
 1. In Finder, open the **Go** menu and choose **Go to Folder**.
-2. Paste `~/Library/Logs/7th Beat Games/A Dance of Fire and Ice/` and press `Return`.
+2. Paste `~/Library/Logs/7th Beat Games/A Dance of Fire and Ice` and press `Return`.
    Finder shows the folder that contains `Player.log`.
-
-## Topaz is installed twice
-
-UnityModManager loads Topaz from `Mods/Topaz`, and MelonLoader with UMMBridge loads it from
-`UMMMods/Topaz`. If both folders exist, Topaz shows a popup titled **Topaz — duplicate install found**.
-
-1. Click the mod loader you use: **UMM (Mods)** or **MelonLoader (UMMMods)**.
-   The popup asks whether to delete the copy that the other mod loader would use.
-2. Click **Delete unused copy**.
-   Topaz deletes the other copy. If that copy was the one running, Topaz first moves your settings, key
-   counts and attempts to the copy you keep, and tells you to restart the game with the mod loader you
-   chose.
-3. Click **Close**.
-
-**Keep both** closes the popup and does not ask again.
-
-## The update fails
-
-If **Update now (requires restart)** fails, the popup says **Install failed** and shows the reason.
-
-1. Click **Manual update** in the popup.
-   The releases page opens in your browser. You can also open it from **Misc → Misc**: in the **Updates**
-   section, click **Open** next to **Open releases page**.
-2. Download the new `Topaz.zip` and move its `Topaz` folder over your copy, as described in
-   [Update Topaz](install.md#update-topaz).
-
-## Memory and performance
-
-**Misc → Misc** has an **Optimizations** section. Its **Optimizations** switch turns all of them on or off;
-the arrow next to it opens the list of individual optimizations. Most of them are on by default. The
-section also shows **RAM savings (last scene load)**, the memory that Topaz freed at the last scene load.

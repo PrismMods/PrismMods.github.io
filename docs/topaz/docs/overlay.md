@@ -1,180 +1,135 @@
 # Overlay
 
-The **overlay** is the text and graphics that Topaz draws over a level while you play: your stats, the
-timing scale, the judgement counts, the timing graph, the combo counter and the attempt counts. Its
-settings are on the **Overlay** page of the settings menu, in five tabs: **Stats**, **Timing**,
-**Level Info**, **Display** and **Positions**.
+The **overlay** is the text and graphics that Topaz draws over a level: your stats, the timing scale, the
+judgement counts, the timing graph, the combo counter and the attempt counts. Its settings are on the
+**Overlay** page, and the switch at the top of each tab shows or hides the whole overlay.
 
-To open the **Overlay** page, press `Alt+T` (on a Mac, `Option+T`), click **Settings**, then click
-**Overlay** in the list on the left.
+![A level with the Topaz overlay](assets/overlay.webp)
+
+1. [Stats](#stats) on the left side.
+2. [Combo Display](#combo-display).
+3. [Stats](#stats) on the right side.
+4. The [key viewer](key-viewer.md), which has its own page.
+5. [Timing Scale](#timing-scale-and-judgements).
+6. [Judgements](#timing-scale-and-judgements): the number of hits of each judgement.
+
+To move an element, use the [position editor](game-ui.md#edit-positions).
 
 ## Stats
 
-The **Stats** tab lists every stat. The switch next to a stat shows or hides it, and the arrow opens its
-settings. The **Overlay** switch at the top of the tab shows or hides the whole overlay.
+The **Stats** tab lists every stat.
 
-| Stat | On by default | Side | What it shows |
-|------|---------------|------|---------------|
-| **Progress** | yes | left | How far you are through the level. |
-| **Accuracy** | no | left | Your accuracy, in percent. |
-| **X-Accuracy** | yes | left | Your X-accuracy, in percent. |
-| **X-Score** | no | left | The game's X-Score. Not available on game version 3.3. |
-| **Timing Error** | no | left | How early or late you hit, in milliseconds. |
-| **BPM** | yes | right | The level's BPM. |
-| **Tile BPM** | yes | right | The BPM of the current tile. |
-| **KPS** | yes | right | Keys per second (tile BPM ÷ 60). |
-| **Song Duration** | no | left | The time played and the length of the song. |
-| **Level Duration** | no | left | The time played and the length of the level. |
-| **Best %** | yes | left | Your furthest progress in a run that started from 0%. |
-| **Progress Bar** | yes | top edge | A thin bar that fills as you play. |
+| Stat | Displayed value | Side | Default |
+|------|---------------|------|---------|
+| **Progress** | How far you are through the level. | left | on |
+| **Accuracy** | Your accuracy, in percent. | left | off |
+| **X-Accuracy** | Your X-accuracy, in percent. | left | on |
+| **X-Score** | The game's X-Score. Not available on ADOFAI 3.3. | left | off |
+| **Timing Error** | How early or late you hit, in milliseconds. | left | off |
+| **BPM** | The BPM of the level. | right | on |
+| **Tile BPM** | The BPM of the current tile. | right | on |
+| **KPS** | Keys per second: the tile BPM divided by 60. | right | on |
+| **Song Duration** | The time played and the length of the song. | left | off |
+| **Level Duration** | The time played and the length of the level. | left | off |
+| **Best %** | Your furthest progress in a run that started from 0%. | left | on |
+| **Progress Bar** | A thin bar that fills as you play. | top edge | on |
 
-### Stat settings
+### Stat Settings
 
-The page of a stat has these settings:
+The arrow next to a stat opens its settings:
 
-- **Label**: the text in front of the value. It shows the built-in label, such as `Progress` or `TBPM`,
-  until you type your own. Clear the field to return to the built-in label.
-- **Position**: **Left** or **Right**, the side of the screen on which the stat appears.
-- **Color**: the colours of the stat.
-    - Most stats colour their value with a **gradient**: a range of colours that follows the value, for
-      example from red at low accuracy to gold at 100%. **X-Accuracy**, **Tile BPM** and **KPS** can use
-      another stat's gradient instead, with **Use colors from Accuracy**, **Use colors from BPM** or
-      **Use colors from Tile BPM**.
-    - **Label color** sets the colour of the label.
-    - **X-Score**, **Song Duration** and **Level Duration** have no gradient; **Value color** sets the
-      colour of their value.
-    - **Timing Error** has only **Label color**: its value takes the colour of the judgement, from early
-      to late.
+- **Label** is the text in front of the value. Clear the field to return to the built-in label.
+- **Position** is the side of the screen, **Left** or **Right**.
+- **Color** is a **gradient**, a range of colors that follows the value. **Solid** replaces it with one color, and
+  **Perfect color** is the color at 100%. **X-Accuracy**, **Tile BPM** and **KPS** share the gradient of another
+  stat until you turn off **Use colors from Accuracy**, **Use colors from BPM** or **Use colors from Tile BPM**.
+- **Label color** is the color of the label.
 
-**Best %** has a **Show in attempts block** switch, which moves it next to the attempt counts
-(see [Attempt counts](#attempt-counts)). **Progress Bar** has a **Height** setting instead of a label.
+Some stats differ. **X-Score** and the two durations have one **Value color** instead of a gradient. The value of
+**Timing Error** takes the color of the judgement. **Best %** can move next to the attempt counts with **Show in
+attempts block**. **Progress Bar** has a **Height** from 1 to 24 px.
 
-The **Text** section at the bottom of the **Stats** tab applies to every stat:
-
-- **Separator text**: the text between a label and its value. The default is ` | `.
-- **Stats font**: the font of the stats. See [Fonts](fonts.md).
-- **Label weight** and **Value weight**: how bold the label and the value are, when the font has more
-  than one weight.
-
-### Example: Show your accuracy on the right
-
-This example turns on the **Accuracy** stat, moves it to the right side and renames it `ACC`.
-
-1. Open the **Overlay** page. The **Stats** tab is selected.
-2. Click the switch next to **Accuracy**.
-   The switch turns on. In a level, your accuracy appears on the left side of the screen, labelled
-   `Accuracy`.
-3. Click the arrow next to **Accuracy**.
-   The page of the **Accuracy** stat opens.
-4. Click the **Label** field, delete `Accuracy` and type `ACC`.
-   The label in the overlay changes to `ACC`.
-5. Next to **Position**, click **Right**.
-   The stat moves to the right side of the screen, with **BPM**, **Tile BPM** and **KPS**.
-6. Press `Alt+T` to close the menu and start a level to see the result.
-
-### Default colours
-
-| Value | Gradient |
-|-------|----------|
-| Progress | Grey to blue, gold at 100%. |
-| Accuracy and X-Accuracy | Red, orange, green, blue, then gold at 100%. |
-| BPM, Tile BPM and KPS | White to blue. |
-| Combo | White to blue, full blue at 1000. |
+The **Text** section applies to every stat: **Separator text** (default ` | `), **Stats font**, **Label weight**
+and **Value weight**. See [Fonts](fonts.md).
 
 ## Timing
 
-The **Timing** tab holds four elements. The switch next to each one shows or hides it, and the arrow
-opens its settings.
+### Timing Scale and Judgements
 
-### Timing scale and judgements
+The **Timing Scale** and the **Judgements** counts are at the bottom center of the screen, and are on by default.
+Both have a **Y offset**, which is their height, and a **Size**. **Gap** is the space between two judgement counts.
 
-The **Timing Scale** and the **Judgements** counts sit at the bottom centre of the screen. Both are on by
+### Timing Graph
+
+The **Timing Graph** shows how many of your hits in this attempt were early or late, and by how much. It is off by
 default.
 
-- **Timing Scale**: **Y offset** (the height) and **Size**.
-- **Judgements**: **Y offset**, **Size** and **Gap**, the space between the counts.
+| Setting | Purpose | Range | Default |
+|---------|--------------|-------|---------|
+| **Horizontal position**, **Vertical position** | The place of the graph, in percent of the screen. | 0 to 100% | |
+| **Width** | | 120 to 1200 | 360 |
+| **Height** | | 30 to 400 | 80 |
+| **Rotation** | | 0 to 360° | 0° |
+| **Buckets** | The number of columns. | 4 to 240 | 60 |
+| **Background** | Draws a dark box behind the graph. | | on |
+| **Suggest an offset** | Offers to correct your offset. See [Suggested Offset](#suggested-offset). | | on |
 
-### Timing graph
+With **Separate results position** on, the graph moves to a second place when you clear a level. The settings below
+the switch are that place, its scale and rotation, and **Move time**, the length of the movement in seconds.
 
-The **Timing Graph** shows how many of your hits in this attempt were early or late, and by how much. It
-is off by default.
+### Suggested Offset
 
-- **X**, **Y**, **Width**, **Height** and **Rotation** place the graph.
-- **Range (ms, 0 = auto)** sets how much time the graph covers. At `0`, Topaz chooses the range.
-- **Buckets** sets the number of columns.
-- **Background** draws a background behind the graph.
-- The **Results screen** section can give the graph a second place on the results screen. Turn on
-  **Separate results position**, then set **Results X**, **Results Y**, **Results scale** and
-  **Results rotation**. When you clear the level, the graph slides there over **Move time** seconds.
+While the timing graph is on, Topaz measures whether your hits run early or late. After a death, once an attempt has at
+least 50 hits and they are off by more than 0.5 ms, it shows this window:
 
-### Combo display
+![The suggested offset window: Your hits are 12 ms late, with the buttons Ignore and Fix offset](assets/offset.webp){ width="366" }
 
-The **Combo Display** counts your Perfect hits in a row. It sits above the centre of the screen and is on
-by default. Any judgement other than Perfect breaks the combo.
+**Ignore** closes the window until you open another level. **Fix offset** asks where to apply the correction:
 
-- **Main**: **Font**, **Size** and **Y offset** of the whole counter, and **Gradient max**, the combo at
-  which the colour reaches the end of its gradient.
-    - **Count autoplay tiles**: whether tiles played by autoplay add to the combo. Autoplay never breaks
-      it.
-    - **Only XPerfect counts**: only X-Perfect hits add to the combo. This setting appears only on game
-      versions that split Perfect into finer judgements.
-- **Label**: **Text** (the default is `Perfect Combo`), **Y offset**, **Size** and a shadow with
-  **Shadow X** and **Shadow Y**.
-- **Count**: the **Size** and shadow of the number.
-- **Pulse animation**: on each Perfect hit, the number grows and the label lifts. **Y offset**, **Scale**
-  and **Duration** set how far, how much and how long.
-- **Color**: the gradient of the counter.
+![The second step of the window, with the buttons All levels and This level only](assets/offset-target.webp){ width="366" }
 
-### Example: Turn on the timing graph
+- **All levels (game setting)** changes the offset in the game's own settings.
+- **This level only** saves the correction for this level, and applies it from the next attempt. **Reset this level's
+  offset** in the settings of the timing graph removes it.
 
-1. Open the **Overlay** page and click the **Timing** tab.
-2. Click the switch next to **Timing Graph**.
-   The switch turns on. In a level, the graph appears and fills as you hit tiles.
-3. Click the arrow next to **Timing Graph**.
-4. Drag **Width** to `600` and **Height** to `120`.
-   The graph becomes wider and taller.
-5. Set **Range (ms, 0 = auto)** to `60`.
-   The graph covers hits from 60 ms early to 60 ms late. Hits outside that range are not shown.
+Drag the title of the window to move it.
 
-## Attempt counts
+### Combo Display
 
-The **Level Info** tab holds the **Attempts** section. Both counts are off by default, and both are saved
-between sessions.
+The **Combo Display** counts your Perfect hits in a row, above the center of the screen. Any other judgement
+resets it. It is on by default.
 
-- **Show attempts** counts every try on the current level.
-- **Show full attempts** counts only the runs that start from 0%.
-- **X**, **Y** and **Align** (**Left**, **Center** or **Right**) place the counts on screen.
-- **Reset current level** and **Reset all levels** clear the counts. Each button asks **Sure?**; click it
-  again to confirm.
+| Section | Settings |
+|---------|----------|
+| **Main** | **Font**, **Y offset** and **Size** of the whole counter. **Count autoplay tiles** also counts the tiles that autoplay hits. **Only XPerfect counts** ignores other Perfect hits, on game versions that split Perfect. **Gradient max** is the combo at which the color reaches the end of its gradient (default 1000). |
+| **Label** | **Text** (default `Perfect Combo`), **Y offset**, **Size** and shadow. |
+| **Count** | **Size** and shadow of the number. |
+| **Pulse animation** | How far the label lifts, how much the number grows and how long it takes (default 0.2 s) on each Perfect hit. |
+| **Color** | The gradient of the counter. |
 
-## Overlay display settings
+## Attempt Counts
 
-The **Display** tab applies to the whole overlay.
+The **Level Info** tab shows how many attempts you have made on the level. The counts are kept between sessions, and
+both are off by default.
 
-- **Overlay scale**: the size of the overlay.
-- **Row spacing**: the space between rows of stats.
-- **Decimal places**: how many digits appear after the decimal point.
-- **Font**: **Master font** sets one font. While **Apply master font to all overlays** is on, every part
-  of the overlay uses that font instead of its own font setting.
-- **Shadow**: the **Text shadow** switch turns the shadow under all overlay text on or off, and
-  **Color** sets its colour. The default is half-transparent black.
+- **Show attempts** counts every attempt, restarts from a checkpoint included.
+- **Show full attempts** counts only the attempts that start from 0%.
 
-## Edit overlay positions
+The other settings place and align the counts. **Reset current level** and **Reset all levels** clear them after you
+confirm.
 
-The **Positions** tab has two buttons:
+## Overlay Display Settings
 
-- **Edit positions on screen** opens the position editor, in which you drag the overlay into place. The
-  **Edit Positions** button in the hub does the same. See
-  [Edit on screen](game-ui.md#edit-on-screen).
-- **Reset all positions** returns the stats, the combo counter, the judgements, the timing scale, the
-  attempts and both key viewers to their default places.
+The **Display** tab applies to the whole overlay:
 
-## Show FPS
+| Setting | Purpose | Range | Default |
+|---------|--------------|-------|---------|
+| **Overlay scale** | The size of the overlay. | 0.5 to 3 | 1 |
+| **Row spacing** | The space between rows of stats. | -10 to 30 | 4 |
+| **Decimal places** | The digits after the decimal point. | 0 to 4 | 2 |
+| **Master font**, **Apply master font to all overlays** | One font for every part of the overlay. | | off |
+| **Text shadow** | A shadow under all overlay text, in the **Color** you choose. | | on |
+| **Reset all positions** | Returns every overlay element and both key viewers to their default places. | | |
 
-**Show FPS** shows the frame rate in the bottom-right corner. It is in the **Prism · Settings** window,
-which all Prism mods share. To open that window, press `Alt+P` (on a Mac, `Option+P`).
-
-## Song title
-
-Topaz can also change the size, position and font of the song title. See
-[Song title](game-ui.md#song-title).
+The game's frame rate is not part of the overlay. Turn it on with **Show FPS** on the **General** page of
+**Prism · Settings**, which opens with `Alt+P` (on a Mac, `Option+P`).

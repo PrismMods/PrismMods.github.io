@@ -63,12 +63,14 @@ extra:
 
 nav:
   - Overview: index.md
-  - Getting started:
+  - Getting Started:
       - Install: install.md
+      - Menu and Profiles: menu.md
       - Troubleshooting: troubleshooting.md
   - Features:
       - Overlay: overlay.md
-      - Key viewer: key-viewer.md
-      - Fonts: fonts.md
+      - Key Viewer: key-viewer.md
       - Game UI: game-ui.md
+      - Fonts: fonts.md
       - Input: input.md
+      - Tweaks: tweaks.md
