@@ -63,21 +63,22 @@ extra:
 
 nav:
   - Overview: index.md
-  - Getting started:
-      - Install and reference: install.md
-      - Use it from a mod: quickstart.md
+  - Getting Started:
+      - Install and Reference: install.md
+      - Use It from a Mod: quickstart.md
   - Basics:
-      - Hosts and languages: hosts.md
+      - Hosts and Languages: hosts.md
       - Theming: theming.md
-      - Rows and regions: rows.md
-      - Settings window: settings-window.md
-      - Undo history: undo.md
+      - Rows: rows.md
+      - Layout and Regions: layout.md
+      - Settings Window: settings-window.md
+      - Undo History: undo.md
   - Editors:
       - Canvas: canvas.md
-      - Menus, toolbar and dialogs: menus.md
+      - Menus, Toolbar and Dialogs: menus.md
       - Inspector: inspector.md
       - Lists: lists.md
   - Reference:
-      - API reference: api.md
-      - Versions and coexistence: compatibility.md
-      - Common pitfalls: gotchas.md
+      - API Reference: api.md
+      - Versions and Coexistence: compatibility.md
+      - Common Pitfalls: gotchas.md

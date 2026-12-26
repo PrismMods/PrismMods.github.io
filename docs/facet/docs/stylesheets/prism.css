@@ -89,3 +89,9 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+/* Names in tables wrap between words, never inside one; a table too wide for the page scrolls. */
+.md-typeset td code {
+  word-break: normal;
+  overflow-wrap: normal;
+}

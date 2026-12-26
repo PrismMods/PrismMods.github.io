@@ -1,47 +1,32 @@
-# Hosts and languages
+# Hosts and Languages
 
-Everything that Facet builds belongs to a **host**. A host is how Facet reaches your mod: it logs through
-the host, translates your text through it, stores window positions through it, and takes its colours
-from it. This arrangement lets Facet work in any mod without naming a mod loader or a file. Each mod
-creates one host with `Host.Create`, once, and every element finds its host through the surface it sits
-on.
+A **host** is how Facet reaches your mod. Every element belongs to the host of the surface it sits on, which Facet
+uses for logging, translation, window storage and the theme. Create one host per mod with `Host.Create`, as
+[Use It from a Mod](quickstart.md#1-create-a-host) shows.
 
-The following host sets every common option. In the examples on this page, `MyLog`, `Loc`, `Settings`,
-`UiStore`, `SaveUiStore` and `Japanese` stand for your mod's own code. Each option is explained in the
-table below:
+## Host Options
 
-```csharp
-public static readonly Host Host = Host.Create("MyMod", o =>
-{
-    o.Log = message => MyLog.Info(message);       // Facet's warnings, and the exceptions it catches
-    o.Translate = english => Loc.T(english);      // an English key in, the text to show out
-    o.Language = () => Settings.Language;         // "en", "ko", "zh", "ja", or a BCP-47 tag such as "ko-KR"
-    o.Read = key => UiStore.Get(key);             // window positions, chosen tabs, folded sections
-    o.Write = (key, value) => UiStore.Set(key, value);
-    o.WheelSpeed = () => Settings.ScrollSpeed;    // panel pixels per wheel notch
-});
-```
+Set the options in the configure lambda of `Host.Create`:
 
-## Host options
-
-| Option | What it does |
+| Option | Purpose |
 |---|---|
-| `Log` | Receives Facet's messages. Every delegate that you hand to Facet runs under a guard, and an exception it throws is logged here instead of escaping into the game. |
-| `Translate` | Turns an English key into the text to show. Labels, buttons, tooltips and notes are stored as their English keys and translated through the host of the element they sit in, so page code never translates. A null or empty answer, or an exception, shows the English key unchanged. |
-| `Language` | Selects the fonts and the language of Facet's own words (see [Language selection](#language-selection)). |
-| `Read`, `Write` | Facet's storage: a window's position under `window.<id>`, the chosen tab of a tab row under `tab.<page>#<n>`, and folded sections under `fold.<page>/<title>`. Facet cannot own a file, so your mod supplies the storage. |
-| `Theme` | The host's theme. When it is not set, the host receives its own copy of `Theme.Dark`. See [Theming](theming.md). |
-| `Cursor` | Sets the operating system's cursor for a `Cursors.Kind` and returns whether it did; false makes Facet draw its own cursor. Return false for any kind your hook does not recognise, because new kinds are appended within a minor version. When it is not set, Facet uses its own OS cursors on macOS and Windows and drawn cursors elsewhere. |
-| `WheelSpeed` | The number of panel pixels that one wheel notch scrolls. Facet asks on every scroll, so a change to the setting applies at once. Unset, zero or a negative value means 60. |
-| `RefreshMs` | How often bound rows read their getters again, in milliseconds (default 100). |
-| `SansFonts`, `MonoFonts` | Your own font lists. When they are not set, Facet uses its own. |
-| `LabelIds` | A row built without an `Id` takes its label as its `Id`. See [Rows and regions](rows.md#regions). |
+| `Log` | Receives Facet's messages. Exceptions thrown by your delegates are caught and logged here. |
+| `Translate` | Turns an English key into text to show, or returns null to keep the key. See [Translate Your Text](#translate-your-text). |
+| `Language` | Returns the language code, which selects the fonts. See [Language Selection](#language-selection). |
+| `Read`, `Write` | Storage for window positions (`window.<id>`), tab choices (`tab.<page>#<n>`) and folded sections (`fold.<page>/<title>`). See [Store Window Positions](#store-window-positions). |
+| `Theme` | The host's theme. When it is not set, the host gets its own copy of `Theme.Dark`. See [Theming](theming.md). |
+| `Cursor` | Sets the OS cursor for a `Cursors.Kind` and returns true if it did. Return false for unknown kinds. When unset, Facet uses its own OS cursors on macOS and Windows, and drawn cursors elsewhere. |
+| `WheelSpeed` | Panel pixels per wheel notch. Unset, zero or a negative value means 60. Read on every scroll. |
+| `RefreshMs` | How often bound rows read their getters, in milliseconds. Default 100. |
+| `SansFonts`, `MonoFonts` | Your own font lists (`string[][]`). When unset, Facet uses its own. |
+| `SearchAlias` | A second text that a row answers to in search, such as an English name for a key that is not a word. |
+| `LabelIds` | A row built without an `Id` takes its label as its `Id`. See [Layout and Regions](layout.md#regions). |
 
-## Store window positions
+## Store Window Positions
 
-A window drag writes the window's rect on every frame. Keep these values in memory, write them to disk
-at most once a second, and keep them in a file apart from your real settings, so that a crash during a
-write cannot damage the settings. The following sketch does all three:
+Facet cannot write files, so your mod supplies the storage through `Read` and `Write`. A window drag writes the
+window's rect on every frame. Keep the values in memory, and write them to a file that is separate from your settings,
+at most once a second:
 
 ```csharp
 static readonly Dictionary<string, string> UiStore = new Dictionary<string, string>();
@@ -61,17 +46,14 @@ if (_uiDirty && Time.unscaledTime >= _nextFlush)
 }
 ```
 
-Without `Read` and `Write`, a window still reopens where it was left during the same session, but not
-after the game restarts.
+Without `Read` and `Write`, a window still reopens where it was left during the same session, but not after the game
+restarts.
 
-## Translate your text
+## Translate Your Text
 
-A string is translated only by the table of the mod that wrote it. English keys carry no context: one
-mod's "Undo" may mean "remove a patch", and must never appear in another mod's wording. Facet therefore
-asks the host of the element, never a global table, and that is why each mod brings its own host.
-
-A translator receives the English key and returns the translated text, or null when it has none. The
-following translator answers in Korean from a dictionary and leaves every other language in English:
+Facet asks the host of the element to translate its text, so each mod's translations stay with that mod. A translator
+receives the English key and returns the text, or null when it has none. The following translator answers in Korean and
+keeps English otherwise:
 
 ```csharp
 static readonly Dictionary<string, string> Korean = new Dictionary<string, string>
@@ -84,43 +66,14 @@ o.Translate = english =>
     Settings.Language == "ko" && Korean.TryGetValue(english, out var text) ? text : null;
 ```
 
-## Language selection
+A null or empty answer, the key itself, or an exception shows the English key.
 
-A host's `Language` selects the fonts. Korean (`ko`), Chinese (`zh`) and Japanese (`ja`) draw through the
-operating system's CJK font, which Facet loads on first use. A BCP-47 tag also works: Facet reads only its
-primary subtag, in lower case, so `ko-KR` and `KO_kr` both mean `ko`.
+### Built-In Text
 
-Two CJK languages in one process share the forms of Han characters, and the language loaded first
-decides them. For example, if Chinese loads first, Japanese kanji draw in Chinese shapes. A single
-language per process is always drawn correctly.
-
-### Switch language at run time
-
-After the language changes, call `RelabelSurfaces` on the host. It translates every keyed text on every
-surface made for that host (its windows, and a `SettingsWindow`'s) in place, without a rebuild:
-
-```csharp
-static void SetLanguage(string language)
-{
-    Settings.Language = language;   // the value o.Language returns
-    MyModUi.Host.RelabelSurfaces();
-}
-```
-
-`DisposeSurfaces` disposes every surface made for the host, for example when your mod unloads. The host
-itself remains, and `Host.Named` still returns it.
-
-### Facet's own words
-
-Some text belongs to Facet rather than to your mod: a multi-selection row's "Mixed", the header's "Undo"
-and "Undo {0}", a canvas's "Move", a key row's "press a key…" and search's "Nothing matches.". Facet's
-own table supplies these in English and Korean.
-
-A host can supply them in other languages. Facet first asks the host's `Translate` for the key
-`"Facet:" + english` (for example `Facet:Mixed` or `Facet:Undo {0}`). A null or empty answer, the key
-itself, or an exception falls back to Facet's table. A host therefore answers only the keys it chooses to
-define, and its own "Undo" never replaces Facet's. The following translator adds Japanese for three of
-Facet's words:
+Some text belongs to Facet, such as **Mixed**, **Undo** and the search message **Nothing matches.** Facet translates
+these with its own English and Korean table. A host can supply its own translation by answering the key
+`"Facet:" + english`. If the host returns null, empty or the key itself, Facet uses its own table. The keys are the
+English words in [`Facet/Core/Words.cs`](https://github.com/PrismMods/Facet/blob/main/Facet/Core/Words.cs).
 
 ```csharp
 o.Translate = english =>
@@ -136,18 +89,34 @@ o.Translate = english =>
 };
 ```
 
-A pattern with `{0}` is filled in after it is translated, so the translation decides where the inserted
-text goes. The keys are Facet's English words exactly as
-[`Facet/Core/Words.cs`](https://github.com/PrismMods/Facet/blob/main/Facet/Core/Words.cs) lists them (its
-Korean table holds every one): `Nothing matches.`, `Search`, `Results for “{0}”`,
-`{0}: this page failed to build — see the log.`, `Run`, `Undo`, `Redo`, `Undo {0}`, `Redo {0}`, `Sure?`,
-`Active`, `Unbound`, `press a key…`, `Click the strip to add a stop.`, `Stop color`, `Position`,
-`Add stop`, `Remove stop`, `unavailable, see the log`, `Advanced`, `Collapse sidebar`, `Expand sidebar`,
-`Move`, `Resize`, `Nudge`, `Delete`, `Bring forward`, `Send backward`, `Mixed`, `OK`, `Cancel`,
-`Press a key`, `Press a key or chord`.
+A pattern with `{0}` is filled in after translation, so the translation decides where the inserted text goes.
 
-## Host names
+## Language Selection
 
-`Host.Named(name)` returns the first host created under a name. A second `Host.Create` with the same name
-still returns a working host, but that host is not registered under the name. The name `Facet` is
-reserved for `Host.Fallback`, which logs through `UnityEngine.Debug.Log`.
+`Language` selects the fonts. Korean (`ko`), Chinese (`zh`) and Japanese (`ja`) draw through the operating system's CJK
+font, which Facet loads on first use. A BCP-47 tag works too: Facet reads only its primary subtag, in lower case, so
+`ko-KR` and `KO_kr` both mean `ko`.
+
+Two CJK languages in one process share the forms of Han characters, and the language loaded first decides them. For
+example, if Chinese loads first, Japanese kanji draw in Chinese shapes. One CJK language per process is drawn exactly.
+
+### Switch Language at Run Time
+
+Call `RelabelSurfaces` after the language changes. It translates every keyed text on every surface of the host, in place:
+
+```csharp
+static void SetLanguage(string language)
+{
+    Settings.Language = language;
+    MyModUi.Host.RelabelSurfaces();
+}
+```
+
+`DisposeSurfaces` disposes every surface of the host, for example when your mod unloads. The host remains, and
+`Host.Named` still returns it.
+
+## Host Names
+
+`Host.Named(name)` returns the first host created under a name. A later `Host.Create` with the same name returns a
+working host that is not registered under the name. The name `Facet` is reserved for `Host.Fallback`, which logs
+through `UnityEngine.Debug.Log`.

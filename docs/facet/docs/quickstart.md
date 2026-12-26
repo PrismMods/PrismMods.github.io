@@ -1,13 +1,12 @@
-# Use it from a mod
+# Use It from a Mod
 
-This page builds a minimal mod window in four steps: a host, a window, rows bound to the mod's settings,
-and the calls that the mod makes every frame. The result is a window that opens on a key, edits three
-settings, supports undo, and closes on Escape.
+This page builds a mod window that opens on a key, edits three settings, supports undo and closes on Escape. It uses
+Facet's runtime UI Toolkit, so reference the DLL as described in [Install and Reference](install.md) first.
 
-## 1. Create a host
+## 1. Create a Host
 
-A **host** represents your mod to Facet. It tells Facet where to log, how to translate your text and where
-to store window positions. Create exactly one host per mod, once, and keep it in a static field:
+A **host** is how Facet reaches your mod: it logs, translates text, stores window positions and takes colors
+from it. Create one host per mod, once, and keep it in a static field:
 
 ```csharp
 using Facet;
@@ -23,15 +22,13 @@ static class MyModUi
 }
 ```
 
-The name (`"MyMod"`) identifies your mod; two mods must not share one. The configure lambda sets
-`HostOptions`; only `Log` is set here, and [Hosts and languages](hosts.md) describes the rest.
+The name identifies your mod, and two mods must not share one. [Hosts and Languages](hosts.md) lists every option.
 
-## 2. Open a window
+## 2. Open a Window
 
-A **surface** is one UI Toolkit panel on the screen, drawn on a layer (`Layer.Window` for an ordinary
-window). A **window** is the frame inside the surface: a title bar, a close button, a resize grip and a
-body for your content. The following code creates both the first time the window opens, and only shows
-the existing surface after that:
+A **surface** is one UI Toolkit panel, drawn on a `Layer`. A **window** is the frame inside it, with a title bar, a
+close button, a resize grip and a `Body` for your content. The following code builds both on first use, and shows
+the existing surface afterwards:
 
 ```csharp
 static Surface _surface;
@@ -45,19 +42,15 @@ static void Toggle()
 }
 ```
 
-- The surface's name (`"MyModWindow"`) names its GameObject, which helps when you inspect the scene.
-- The window's id (`"main"`) is the key under which Facet remembers the window's position and size.
-- The rect is the first position and size, in panel points measured from the top-left corner. A window
-  with a stored position opens there instead.
-- The close button hides the surface. `Surface.Visible` shows it again with everything still built.
-  Never hide a surface with `GameObject.SetActive`: UI Toolkit rebuilds the panel on the next show, and
-  the window comes back empty.
+- The window id (`"main"`) is the key under which Facet stores the window's position and size. A stored position
+  overrides the rect.
+- Hide a surface with `Surface.Visible`. Do not use `GameObject.SetActive`: UI Toolkit then rebuilds the panel on
+  the next show, and it appears empty.
 
-## 3. Add rows bound to your settings
+## 3. Add Rows Bound to Your Settings
 
-A **row** is a label and a control, connected to your data through a `Bind`: a getter that Facet reads on
-every refresh and a setter that it calls on each change. The following settings class and page add a
-switch, a slider and a text field:
+A **row** is a label and a control, connected to data through a `Bind`. Facet calls the getter on every refresh and
+the setter on each change. See [Rows](rows.md).
 
 ```csharp
 class Settings
@@ -78,23 +71,20 @@ static void BuildPage(VisualElement page)
 }
 ```
 
-Each row records its changes in Facet's undo history, so Ctrl+Z (Cmd+Z on a Mac) undoes a change and the
-arrows in the window's header show what will be undone. Because the getter is read again on every
-refresh, a change made elsewhere shows in the window without a rebuild. Replacing `Cfg` with another
-object, as a profile switch does, also shows at once.
+Each change is an undo step. The labels are English keys, which the host translates.
 
-The labels are English keys. Facet passes them through your host's translator, so the page code never
-translates text itself; see [Hosts and languages](hosts.md).
+The window now looks like this:
 
-## 4. Call Facet every frame
+![A window titled My Mod with a switch, a slider and a text field](assets/window.webp){ width="480" }
 
-Facet does not read the keyboard or the mouse wheel by itself, because a runtime panel does not receive
-them reliably. Your mod's per-frame update hands them over:
+## 4. Call Facet Every Frame
+
+Facet does not read the keyboard or the mouse wheel itself. Call the input hooks from your mod's per-frame update:
 
 ```csharp
 static void Update()
 {
-    // Open and close the window, unless the player is typing in a Facet text field.
+    // F8 opens and closes the window, unless a Facet text field has focus.
     if (!Facet.Input.TextFocused && UnityEngine.Input.GetKeyDown(KeyCode.F8)) Toggle();
 
     // Escape closes the topmost Facet window.
@@ -111,55 +101,31 @@ static void Update()
 }
 ```
 
-Every mod that uses Facet makes these calls. Each one is answered once per frame across all mods and all
-loaded Facet versions, so a second mod's call in the same frame does no extra work and receives the first
-call's answer. Call them in this order:
+Call the hooks in this order. Facet answers each key once per frame across all mods, so a second mod's call in the same
+frame receives the first answer.
 
 1. `Input.HandleEscape()`.
 2. `Input.HandleUndo(ctrlOrCmd, shift, z, y)`.
-3. A canvas's `PollKeys`, if your window has a [canvas](canvas.md).
-4. `Menus.HandleKeys`, if your window has [menus](menus.md), and only when `PollKeys` returned false.
+3. A canvas's `PollKeys`, if the window has a [canvas](canvas.md).
+4. `Menus.HandleKeys`, if the window has [menus](menus.md), and only when `PollKeys` returned false.
 5. Your mod's own keys.
 
-`Input.TickWheel` follows them, as in the example.
+`HandleEscape` and `HandleUndo` return true when Facet used the key press. Keep that press away from your own
+handlers and, if your mod controls the game's input, from the game.
 
-### Input hook return values
+- **`HandleEscape`** returns true when a Facet window, popup or drag took the key. During a key capture it closes
+  nothing and returns true.
+- **`HandleUndo`** returns true when it undid or redid a step. It returns false, and spends nothing, when the chord is
+  not pressed, while a text field has focus, or while a key capture runs.
 
-- **`HandleEscape`** returns true when a Facet window, popup or drag took the key, and false when nothing
-  was open. While a key capture runs (a [Key row](rows.md#key-capture) waiting for a
-  key), it closes nothing and returns true, because the capture cancels on that same press.
-- **`HandleUndo`** returns true when it undid or redid a step for the Facet copy whose window is topmost.
-  It returns false, and spends nothing, when the chord is not pressed, while a text field has focus (the
-  field keeps its own undo) or while a key capture runs. During a drag it undoes nothing and returns true;
-  the drag's release records the drag as one step.
+### Game Key Blocking
 
-When either call returns true, the key press belonged to Facet. Keep that press from your mod's own
-handlers, and from the game if your mod controls the game's input, so that the game does not also pause
-or undo.
-
-## Separate the game's keys
-
-While a Facet window is open, the player's keys are meant for the window. `Input.BlocksGameKeys` answers
-whether the game should ignore the keyboard in this frame. It is true while a visible window blocks game
-input (`Surface.BlocksGameInput`, on by default), in the frame in which a key closed a window, and while a
-text field has focus. Check it before your mod acts on a key of its own (`ResetCamera` stands for your
-mod's own code):
+While a visible window blocks game input (`Surface.BlocksGameInput`, on by default), `Input.BlocksGameKeys` is true.
+It is also true in the frame in which a key closed a window, and while a text field has focus. Check it before a key
+of your own:
 
 ```csharp
 if (!Facet.Input.BlocksGameKeys && UnityEngine.Input.GetKeyDown(KeyCode.R)) ResetCamera();
 ```
 
-The frame rule matters for Escape: the key that closed a window is still down for the rest of that
-frame, and without the check the same press would also reach the game behind the window.
-
-## Next steps
-
-- [Hosts and languages](hosts.md): give the host your translator, language and storage.
-- [Settings window](settings-window.md): a whole window of pages, with a side rail and search, in one
-  call.
-- [Rows and regions](rows.md): every row, its options and what it records.
-- The Gallery's source has one of every control
-  ([`Gallery.cs`](https://github.com/PrismMods/Facet/blob/main/Facet.Mod/Gallery.cs)), one of every 0.2
-  part ([`GalleryParts.cs`](https://github.com/PrismMods/Facet/blob/main/Facet.Mod/GalleryParts.cs)) and
-  the editor parts
-  ([`GalleryEditor.cs`](https://github.com/PrismMods/Facet/blob/main/Facet.Mod/GalleryEditor.cs)).
+Without this check, the Escape that closes a window would also reach the game behind it.
