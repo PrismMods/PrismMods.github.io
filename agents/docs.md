@@ -146,7 +146,7 @@ personal data (Steam name, home folder, webcam picture).
 | `Bench.cs`, `Shots.<Mod>.cs` | the code that draws the windows in Unity's Play mode, and which windows |
 | `render.sh <mod> <version>` | draws the clean pictures into `clean/<mod>/`, each with a `.json` of where every text stands |
 | `client/render.sh [page]` | draws the pictures of Celestine Client from its own web interface with sample data, on macOS; `page`: those of the Celestine page |
-| `loader/render.sh <version>` | draws the loading screen, menu and crash notice of Celestine for the Celestine page, in a small Unity player that opens for a few seconds |
+| `loader/render.sh <version>` | draws the loading screen, menu and crash notice of Celestine for the Celestine page and the menu of its docs, in a small Unity player that opens for a few seconds |
 | `game/shots.sh [run]` | takes the pictures that need the game, with copies of the mods and default settings; puts the player's files back and proves it |
 | `callouts.json` | for each picture: the clean picture, the crop and the numbered callouts |
 | `callouts.py [name…]` | adds the numbers and writes the WebP files into the sets' `docs/assets/`, and `page/…` without numbers into `celestine/app/` |

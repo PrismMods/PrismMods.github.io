@@ -16,7 +16,13 @@ public sealed class LoaderShots : MonoBehaviour
     static string Out => Environment.GetEnvironmentVariable("DOCS_OUT");
     static string Home => Environment.GetEnvironmentVariable("DOCS_HOME");   // stands for the game's folder
 
-    static readonly (string Name, string Version, ModState State)[] Mods =
+    static readonly bool Docs = Environment.GetEnvironmentVariable("DOCS_SET") == "docs";   // the menu alone, for Celestine's docs
+
+    static readonly (string Name, string Version, ModState State)[] Mods = Docs ? new[]
+    {
+        ("Broken example", "1.0.0", ModState.Failed), ("Example mod", "1.0.0", ModState.Loaded),
+        ("Quartz", "3.0.8-alpha-14", ModState.Loaded), ("Sapphire", "1.0.0-a13", ModState.Loaded), ("Topaz", "1.5.0", ModState.Loaded),
+    } : new[]
     {
         ("AdofaiTweaks", "2.9.3", ModState.Off), ("EnhancedEffectRemover", "2.0.4", ModState.Loaded), ("JALib", "1.0.0.45", ModState.Loaded),
         ("JipperResourcePack", "1.4.0", ModState.Loaded), ("Overlayer", "5.10.0", ModState.Loaded), ("Quartz", "3.0.8-alpha-14", ModState.Loaded),
@@ -40,6 +46,8 @@ public sealed class LoaderShots : MonoBehaviour
         var paths = new GamePaths(Home);
         MenuStyles.LoadFonts(Path.Combine(paths.LoaderDir, "Fonts"), log);
 
+        if (!Docs)
+        {
         var screen = new GameObject("Loading").AddComponent<LoadingScreen>();
         var p = new LoadingProgress(Mods.Select(m => (m.Name, m.Version)).ToList(), "3.4.0 (r150)", LoaderInfo.Version.ToString(), null, true);
         foreach (var m in mods.Take(6)) p.Done(new ModOutcome(m, ModState.Loaded, null, 0.1));
@@ -48,28 +56,33 @@ public sealed class LoaderShots : MonoBehaviour
         Set(screen, "_p", p);
         yield return Shoot("celestine-load");
         screen.gameObject.SetActive(false);
+        }
 
         gameObject.AddComponent<Track>();
         File.WriteAllText(paths.UpdatesPath, "{\"mods\":{\"XPerfect\":{\"update\":\"3.0.0\"}}}");
         File.WriteAllText(Path.Combine(paths.SettingsDir, "client.json"), "{\"openOnStart\":false}");
         var report = new LoadReport();
-        for (var i = 0; i < mods.Count; i++) report.Add(mods[i], Mods[i].State, null);
+        for (var i = 0; i < mods.Count; i++) report.Add(mods[i], Mods[i].State, Mods[i].State == ModState.Failed ? "System.Exception: This example fails on purpose" : null);
         var store = new SettingsStore(paths.SettingsDir, log);
         var session = new ModSession(mods.Select(m => new Planned(m, null)).ToList(), new LoadResult(Array.Empty<LoadedMod>(), Array.Empty<IForeignMod>()), report, paths, "3.4.0", log, store,
-            off: new HashSet<string> { "AdofaiTweaks" });
+            off: new HashSet<string>(Mods.Where(m => m.State == ModState.Off).Select(m => m.Name)));
         var diagnosis = new Diagnosis(paths, log, _ => null, (_, _) => Array.Empty<string>(), () => null);
         var menu = new GameObject("Menu").AddComponent<MenuBehaviour>();
         menu.Init(session.Rows, store, log, paths, "3.4.0", session, diagnosis);
         Set(menu, "_pageHooks", true);   // no mod pages here, so nothing to patch
         Set(menu, "_restarts", 0);       // the mods have no code here, which reads as switched since the start
         var cfg = Get<CelestineSettings>(menu, "_cfg");
-        (cfg.uiSize, cfg.windowX, cfg.windowY, cfg.windowW, cfg.windowH) = (0.8f, 285, 52, 650, 494);
+        (cfg.uiSize, cfg.windowX, cfg.windowY, cfg.windowW, cfg.windowH) = Docs ? (1f, 112, 48, -1, -1) : (0.8f, 285, 52, 650, 494);
         yield return new WaitForSecondsRealtime(1f);   // its first drawing, off the screen
 
         menu.useGUILayout = true;   // or the track, which has a layout, is drawn over the notice
-        diagnosis.Crashed("ExampleMod");
-        yield return Shoot("celestine-crash");
-        diagnosis.Dismiss();
+        if (Docs) Set(menu, "_noticeOff", true);   // the notice about the mod that failed lies over the window's corner
+        else
+        {
+            diagnosis.Crashed("ExampleMod");
+            yield return Shoot("celestine-crash");
+            diagnosis.Dismiss();
+        }
         typeof(MenuBehaviour).GetMethod("Toggle", BindingFlags.NonPublic | BindingFlags.Instance).Invoke(menu, null);
         yield return Shoot("celestine-menu");
         Debug.Log("SHOTS DONE");
