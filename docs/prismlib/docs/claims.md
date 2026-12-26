@@ -1,34 +1,29 @@
 # Claims
 
-A claim records which mod currently owns a piece of game state. Each piece of state, identified by a
-`StateKey`, has at most one owner at a time, and ownership is granted on a first-come, first-served basis.
-A mod claims a key before it writes that state, and releases the claim when it stops.
+A claim records which mod owns a piece of game state. Each state key has at most one owner, granted first come, first
+served. A mod claims a key before it writes that state, and releases the claim when it stops.
 
-Claims are not enforced: nothing prevents a mod from writing the state without one. Their value lies in
-cooperation and in the log. PrismLib logs every claim, release and refusal, so a report such as "autoplay is
-broken" can be traced to the single mod that holds the autoplay state.
+Claims are not enforced: nothing prevents a mod from writing the state without one. PrismLib logs every claim, release
+and refusal, so a report such as "autoplay is broken" traces to the mod that holds the state.
 
-## Claim state
+## Claim State
 
-`ModHandle.ClaimState(key, reason)` returns a `Claim` when the key is free or already yours, and `null` when
-another mod holds it. The reason is a short description that appears in the log beside the owner.
+`ModHandle.ClaimState(key, reason)` returns a `Claim` when the key is free or already held by your mod, and `null` when
+another mod holds it. `reason` is a short description that appears in the log.
 
 ```csharp
 using (var c = me.ClaimState(StateKey.EditorCamera, "camera path preview"))
 {
-    if (c != null) MoveEditorCamera(target);
-    // When c is null, another mod owns the camera: leave it alone.
+    if (c != null) MoveEditorCamera(target);   // null: another mod owns the camera; leave it alone
 }
 ```
 
-In this example the claim lasts for one write: `using` releases it when the block ends. A denied claim is
-not an error. The correct response is to skip the write and continue.
+`using` releases the claim when the block ends. A denied claim is not an error: skip the write and continue.
 
-## Hold a claim for a mode
+## Hold a Claim for a Mode
 
-A feature that stays on, such as a preview mode that controls the camera for as long as it is enabled,
-holds its claim until it is switched off. Inside the [bridge class](bridge.md), the claim is stored as
-`object`:
+A feature that stays on, such as a preview that controls the camera while enabled, holds its claim until it is switched
+off. Inside the [bridge class](bridge.md), the claim is stored as `object`:
 
 ```csharp
 private static object _camera;
@@ -51,18 +46,18 @@ internal static void EndPreview()
 
 ## Claims API
 
-- **`ModHandle.ClaimState(key, reason)`** returns a `Claim`, or `null` when another mod holds the key.
-  Claiming a key you already hold succeeds.
-- **`Claim.Release()`** and **`Claim.Dispose()`** give the key back. Releasing the same `Claim` twice has
-  no further effect. A key is held once per mod, not once per `Claim` object: if your mod claims a key
-  twice, releasing either object releases the key.
-- **`ModHandle.OwnsState(key)`** returns whether your mod holds the key. **`Claims.OwnerOf(key)`** returns
-  the id of the mod that holds it, or `null` when nobody does.
-- **`Claims.Held`** lists every held key with its owner.
-- **`Claims.Denied`** is an event raised with the requesting mod, the key and the current owner whenever a
-  claim is refused.
-- **`Claims.ReleaseAll(modId)`** releases everything a mod holds. Call it when your mod shuts down or its
-  master switch turns off.
+| Member | Description |
+|---|---|
+| `ModHandle.ClaimState(key, reason)` | Returns a `Claim`, or `null` when another mod holds the key. Claiming a key you hold succeeds. |
+| `ModHandle.OwnsState(key)` | `true` when your mod holds the key. |
+| `Claim.Release()`, `Claim.Dispose()` | Give the key back. A second call has no effect. |
+| `Claims.OwnerOf(key)` | The id of the mod that holds the key, or `null`. |
+| `Claims.Held` | Every held key with its owner. |
+| `Claims.Denied` | Raised with the asking mod, the key and the current owner whenever a claim is refused. |
+| `Claims.ReleaseAll(modId)` | Releases everything the mod holds. Call it at shutdown. |
+
+A mod holds each key once. Claiming a key again from the same mod returns a new `Claim` for the same key, and releasing
+either object releases it.
 
 For example, a mod can tell the player why a feature did not start:
 
@@ -73,9 +68,9 @@ PrismLib.Claims.Denied += (asker, key, owner) =>
 };
 ```
 
-## State keys
+## State Keys
 
-| `StateKey` | The state it stands for |
+| `StateKey` | Game state |
 |---|---|
 | `Autoplay` | `RDC.auto` |
 | `NoFail` | `GCS.useNoFail` and `scrController.noFail` |
@@ -84,15 +79,14 @@ PrismLib.Claims.Denied += (asker, key, owner) =>
 | `EditorHud` | The editor's corner icons, control tip and placement rings |
 | `GamePanels` | The game's own event and settings panels, while a mod shows a replacement |
 | `GameHud` | The gameplay HUD: the no-fail badge, the progress display and the attempt counter |
-| `InputCapture` | The keyboard itself, while a mod takes keys game-wide |
-| `DebugPanel` | The shared [debug window](diagnostics.md): one mod draws it for all |
+| `InputCapture` | The keyboard, while a mod takes keys game-wide |
+| `DebugPanel` | The shared [debug window](diagnostics.md#debug-window): one mod draws it for all |
 | `LayoutEditor` | The shared [layout editor](diagnostics.md#layout-editor): one mod hosts it for all |
 
-## Input capture
+## Input Capture
 
-A mod holds `InputCapture` while it intercepts keyboard input game-wide, for example while its settings
-panel has a text field in focus. Other mods should not react to their own hotkeys during that time, because
-the player is typing into that panel. Check the owner before you handle a hotkey:
+A mod holds `InputCapture` while it takes keyboard input game-wide, for example while its settings panel has a text
+field in focus. Other mods check the owner before they handle a hotkey:
 
 ```csharp
 var owner = PrismLib.Claims.OwnerOf(PrismLib.StateKey.InputCapture);

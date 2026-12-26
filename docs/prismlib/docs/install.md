@@ -1,34 +1,32 @@
-# Install and reference
+# Install and Reference
 
-This page explains how PrismLib reaches a player's game, which files your mod must ship, and how your mod
-references and loads the library.
+Each Prism mod compiles a bootstrap that installs PrismLib on the player's machine. This page lists the files a mod
+ships, and describes how the mod references and loads the library.
 
-## Player installation
+## Player Installation
 
-Players do not install PrismLib themselves. Each Prism mod compiles in
-[`bootstrap/PrismBootstrap.cs`](https://github.com/PrismMods/PrismLib/blob/main/bootstrap/PrismBootstrap.cs),
-a single source file that installs the library on the mod's first run:
+Players install nothing themselves. [`bootstrap/PrismBootstrap.cs`](https://github.com/PrismMods/PrismLib/blob/main/bootstrap/PrismBootstrap.cs),
+compiled into each mod, runs on the first launch:
 
-1. It looks for `PrismLib.dll` in a shared `PrismLib` folder beside the mod folders.
-2. If that copy is missing or older than the one the mod ships, it installs the mod's copy. If the mod
-   ships none, it downloads the current release and checks its SHA-256 hash before loading it.
-3. It checks the release feed in the background. A newer version is downloaded then and used from the next
-   launch.
+1. It looks for `PrismLib.dll` in the shared `PrismLib` folder beside the mod folders.
+2. It installs the mod's copy when the shared copy is missing or older. Without a copy in the mod, it downloads the
+   release and verifies its SHA-256 hash.
+3. It checks the release feed in the background. A newer version is used from the next launch.
 
-When several Prism mods are installed, the first one to load installs the library, and the others use the
-copy that is already loaded.
+The first Prism mod to load installs the library; the others use the loaded copy.
 
-## Files a mod ships
+## Required Files
 
 | File | Location | Purpose |
 |---|---|---|
-| `PrismBootstrap.cs` | Compiled into the mod | Finds, installs and updates PrismLib, and resolves both assemblies. It never throws. |
-| `PrismGate.cs`, `PrismSettingRows.cs` | Compiled into the mod, if it uses them | Ready-made code for the [input gate](ui.md#input-gate) and the [settings rows](ui.md#settings-rows-and-key-capture). |
-| `PrismLib.bundle` | Beside the mod (UnityModManager), or in the mod's `UserData` folder (MelonLoader) | A copy of `PrismLib.dll`, installed into the shared folder when it is newer, so that a first launch needs no network. |
+| `PrismBootstrap.cs` | Compiled into the mod | Installs and updates PrismLib. It never throws. |
+| `PrismModHost.cs` | Compiled into the mod, if used | Paths and settings file for both loaders; see [Host Files with PrismModHost](#host-files-with-prismmodhost). |
+| `PrismGate.cs`, `PrismSettingRows.cs`, `PrismShortcut.cs` | Compiled into the mod, if used | The [input gate](ui.md#input-gate), the [settings rows](ui.md#settings-rows-and-key-capture) and [shortcuts](keys.md#customizable-shortcuts). |
+| `PrismLib.bundle` | Beside the mod (UnityModManager), or in its `UserData` folder (MelonLoader) | A copy of `PrismLib.dll`, installed when it is newer. The first launch needs no network. |
 | `PrismLib.UI.dll` | In the mod folder (UnityModManager), or in `UserLibs/` (MelonLoader) | The interface half, an ordinary dependency. |
-| `Facet.0.2.dll` | Beside `PrismLib.UI.dll` | The UI engine that PrismLib.UI is built on. |
+| `Facet.0.2.dll` | Beside `PrismLib.UI.dll` | The UI engine under PrismLib.UI. |
 
-For a UnityModManager mod named `MyMod`, the installed folders therefore look like this:
+A UnityModManager mod named `MyMod` installs these folders:
 
 ```text
 UMMMods/
@@ -43,41 +41,32 @@ UMMMods/
     └── settings.txt
 ```
 
-Three rules apply to these files:
-
-- **Ship `PrismLib.dll` as `PrismLib.bundle`, never as a `.dll`.** MelonLoader and UMMBridge load every DLL
-  they find in a mod folder or in `UserLibs`. A file named `PrismLib.dll` there would be loaded as a second
-  PrismLib beside the shared one, and the two would keep separate registries.
-- **Under MelonLoader, place `PrismLib.UI.dll` in `UserLibs`, not in `Mods`.** MelonLoader scans
-  `Mods/*.dll` for a `MelonMod` and warns about every file that contains none.
-- **Include `PrismLib.UI.dll` and `Facet.0.2.dll` in your download.** If you leave them out, the mod still
-  works on your own machine, where they are already installed, but fails on a player's machine.
+- **Ship `PrismLib.dll` as `PrismLib.bundle`, never as `.dll`.** Mod loaders load every DLL in a mod folder or in
+  `UserLibs`, which would create a second library with its own registry.
+- **Under MelonLoader, place `PrismLib.UI.dll` in `UserLibs`, not in `Mods`.** Each DLL in `Mods` without a `MelonMod` produces a warning.
+- **Include `PrismLib.UI.dll` and `Facet.0.2.dll` in the download.** Without them, the mod fails only on a player's machine.
 
 ## Get the DLLs
 
-Every [PrismLib release](https://github.com/PrismMods/PrismLib/releases) carries `PrismLib.dll`,
-`PrismLib.UI.dll` and `Facet.0.2.dll`. The release feed,
-[`prismlib.json`](https://github.com/PrismMods/PrismLib/blob/main/prismlib.json), lists each file with its
-URL and SHA-256 hash. The bootstrap reads this feed:
+Each [PrismLib release](https://github.com/PrismMods/PrismLib/releases) carries the three DLLs. The release feed,
+[`prismlib.json`](https://github.com/PrismMods/PrismLib/blob/main/prismlib.json), lists each file with its URL and SHA-256 hash:
 
 ```json
 {
-    "version": "1.1.1.0",
-    "url": ".../v1.1.1.0/PrismLib.dll", "sha256": "...",
-    "ui": { "url": ".../v1.1.1.0/PrismLib.UI.dll", "sha256": "..." },
-    "facet": { "name": "Facet.0.2.dll", "url": ".../v1.1.1.0/Facet.0.2.dll", "sha256": "..." }
+    "version": "1.1.4.0",
+    "url": ".../v1.1.4.0/PrismLib.dll", "sha256": "...",
+    "ui": { "url": ".../v1.1.4.0/PrismLib.UI.dll", "sha256": "..." },
+    "facet": { "name": "Facet.0.2.dll", "url": ".../v1.1.4.0/Facet.0.2.dll", "sha256": "..." }
 }
 ```
 
-The Prism mods fetch all three files into their `lib/` folder with a script that verifies every hash before
-it replaces anything. [Topaz's `lib/update-prismlib.sh`](https://github.com/PrismMods/Topaz/blob/main/lib/update-prismlib.sh)
-is a suitable starting point. GitHub caches the feed for a few minutes, so a release that was published
-moments ago may not be visible yet.
+Publish a PrismLib release before a mod that needs it. GitHub caches the feed for a few minutes.
+[Topaz's `lib/update-prismlib.sh`](https://github.com/PrismMods/Topaz/blob/main/lib/update-prismlib.sh) fetches the
+files and verifies each hash before it replaces a file.
 
 ## Reference the DLLs
 
-Reference the three DLLs from your project file without copying them to the build output (`Private` is
-`False`), and compile the bootstrap into the mod:
+Reference the three DLLs with `Private` set to `False`, so that they are not copied to the build output, and compile the bootstrap into the mod:
 
 ```xml
 <ItemGroup>
@@ -90,25 +79,21 @@ Reference the three DLLs from your project file without copying them to the buil
 </ItemGroup>
 ```
 
-Your release script then copies `PrismLib.UI.dll` and `Facet.0.2.dll` into the download, and copies
-`PrismLib.dll` into it under the name `PrismLib.bundle`. Target .NET Framework 4.8, as the
-game's mods do; the Prism mods build with `dotnet build`.
+Target .NET Framework 4.8. The release script copies `PrismLib.UI.dll` and `Facet.0.2.dll` into the download, and `PrismLib.dll` as `PrismLib.bundle`.
 
-## Call the bootstrap
+## Call the Bootstrap
 
-Two calls are needed when the mod loads:
+Two calls run when the mod loads:
 
-1. **`PrismBootstrap.SyncUi()`** must run before any code that names a PrismLib.UI type. Only one copy of
-   PrismLib.UI can load per session, so this call first brings every mod folder's copy, and the Facet copy
-   beside it, up to the newest version present.
-2. **`PrismBootstrap.Ensure(...)`** installs or updates `PrismLib.dll` and reports whether it can be used.
-   Call it from your [bridge class](bridge.md), which is the only class allowed to name `PrismLib.dll`
-   types.
+1. **`PrismBootstrap.SyncUi()`** runs before any code that names a PrismLib.UI type. It raises every mod folder's copy of
+   PrismLib.UI, and its Facet copy, to the newest version present, because only one copy loads per session.
+2. **`PrismBootstrap.Ensure(...)`** installs or updates `PrismLib.dll` and reports whether it can be used. Call it from the
+   [bridge class](bridge.md), the only class that names `PrismLib.dll` types.
 
-### Bootstrap under UnityModManager
+### Bootstrap Under UnityModManager
 
-UnityModManager passes each mod a `ModEntry` whose `Path` is the mod's own folder. The folder above it is
-the mods root, and the bundle sits inside the mod folder:
+UnityModManager passes a `ModEntry` whose `Path` is the mod's own folder. The bundle sits in that folder, and the
+mods root is its parent:
 
 ```csharp
 public static bool Load(UnityModManager.ModEntry entry)
@@ -124,10 +109,9 @@ public static bool Load(UnityModManager.ModEntry entry)
 }
 ```
 
-### Bootstrap under MelonLoader
+### Bootstrap Under MelonLoader
 
-A MelonLoader mod is a single DLL in `Mods/`, and its data lives in `UserData/<Mod>/`. The mods root is
-therefore `MelonEnvironment.ModsDirectory`, and the bundle sits in the mod's data folder:
+A MelonLoader mod is one DLL in `Mods/`, and its data lives in `UserData/<Mod>/`:
 
 ```csharp
 public override void OnInitializeMelon()
@@ -140,26 +124,42 @@ public override void OnInitializeMelon()
 }
 ```
 
-### `Ensure` parameters
+### Ensure Parameters
 
-`PrismBootstrap.Ensure(log, minimum, modsRoot, bundle)` returns `true` when PrismLib is present and can be
-loaded. Every parameter is optional:
+`PrismBootstrap.Ensure(log, minimum, modsRoot, bundle)` returns `true` when PrismLib is present and can be loaded.
+Every parameter is optional.
 
-- **`log`** receives the bootstrap's messages, for example `MyLog.Info`.
-- **`minimum`** is the oldest PrismLib version the mod needs. An installed copy older than this is replaced
-  from the feed.
-- **`modsRoot`** is the folder that contains the mod folders (`UMMMods`, `Mods` or `Plugins`). Always pass
-  it. Without it, the bootstrap guesses from the location of its own code, and that guess is wrong when a
-  mod does not run from its own folder, for example under UMMBridge or from a versioned runtime folder.
-- **`bundle`** is the path of your `PrismLib.bundle`. By default the bootstrap looks beside its own code.
+| Parameter | Type | Meaning |
+|---|---|---|
+| `log` | `Action<string>` | Receives the bootstrap's messages, for example `MyLog.Info`. |
+| `minimum` | `Version` | The oldest PrismLib the mod needs. An older installed copy is replaced from the feed. |
+| `modsRoot` | `string` | The folder that holds the mod folders (`UMMMods`, `Mods` or `Plugins`). Always pass it: without it, the bootstrap guesses from its own location, which is wrong under UMMBridge or a versioned runtime folder. |
+| `bundle` | `string` | The path of your `PrismLib.bundle`. By default, the bootstrap looks beside its own code. |
 
-`Ensure` never throws. Every failure returns `false`, and the mod then runs on its own. It waits for the
-network only when no usable copy exists at all, and then only briefly. Only the paths given in the first
-call of a session are used.
+`Ensure` never throws. Every failure returns `false`, and the mod then runs on its own. It waits for the network only
+when no usable copy exists, and then only briefly. Only the paths of the first call in a session are used.
 
-## File locations
+## Host Files with PrismModHost
 
-- The shared folder is `<mods root>/PrismLib/`. It holds `PrismLib.dll` and PrismLib's own
-  [`settings.txt`](settings.md#prismlibs-own-settings).
-- `PrismLib.UI.dll` is resolved first beside the mod, then in the shared folder, then in `<game>/UserLibs`.
-- Nothing in PrismLib names a mod loader. The same DLLs serve UnityModManager and MelonLoader.
+`PrismModHost` gives both loader builds one object with the mod's id, version, folders and loggers. Copy
+`bootstrap/PrismModHost.cs` into the mod unchanged, and create it in the loader's entry point:
+
+```csharp
+// UnityModManager: entry.Path is the mod folder.
+var host = PrismLib.Bootstrap.PrismModHost.Umm("MyMod", "1.2.0", entry.Path);
+
+// MelonLoader: the game folder is the parent of the Mods folder.
+var host = PrismLib.Bootstrap.PrismModHost.Melon("MyMod", "1.2.0",
+    Path.GetDirectoryName(MelonEnvironment.ModsDirectory));
+host.Log = LoggerInstance.Msg;
+host.ResolvePayload();                 // then PrismBootstrap.SyncUi(), before any code that names a PrismLib.UI type
+```
+
+- **`LoadSettings<T>()`** reads `Settings.xml` from the player's folder, or returns defaults. **`SaveSettings<T>(settings)`** writes it.
+  The file uses the format of UnityModManager's `ModSettings`, so either build reads the other's file.
+- **`Reload`** is `null` for a loader that cannot reload mods.
+
+## File Locations
+
+- The shared folder `<mods root>/PrismLib/` holds `PrismLib.dll` and [`settings.txt`](settings.md#prismlib-settings).
+- `PrismLib.UI.dll` is resolved beside the mod, then in the shared folder, then in `<game>/UserLibs`.

@@ -1,89 +1,119 @@
 # Keys
 
-The key registry records which mods want which hotkey, so that an overlap between two mods is reported in
-the log and can be shown in settings. Overlaps are detected only between bindings of different mods; the
-game's own keys are not in the registry.
+The key registry records which mods bind which hotkey, so that an overlap is reported in the log and in settings. The
+registry checks only bindings of different mods; the game's own keys are not in it.
 
-Registering a key never prevents another mod from using it. Two mods may share a key deliberately, and the
-registry does not judge whether an overlap is intended. Its purpose is to make every overlap visible.
+Registration does not block a key. Two mods may share a key on purpose, and the registry only makes the overlap visible.
 
-## Register a binding
+## Register a Binding
 
-`ModHandle.BindKey(id, keyCode, mods, label)` registers a binding, or replaces the mod's earlier binding
-with the same `id`:
+`ModHandle.BindKey(id, keyCode, mods, label)` registers a binding, or replaces the mod's earlier binding with the same `id`:
 
 ```csharp
 me.BindKey("quickchart.edit", (int)KeyCode.U, KeyMods.None, "Edit event parameters");
 ```
 
-- **`id`** identifies the binding within your mod, for example `quickchart.edit`.
-- **`keyCode`** is Unity's `KeyCode` converted to `int`. `PrismLib.dll` does not reference Unity, so it
-  cannot take the enum itself.
-- **`mods`** is a combination of `KeyMods` flags: `None`, `Shift`, `Ctrl`, `Alt` and `Cmd`. Combine them
-  with `|`, for example `KeyMods.Ctrl | KeyMods.Shift`.
-- **`label`** is the description a person reads in the log and in settings.
+| Parameter | Type | Meaning |
+|---|---|---|
+| `id` | `string` | Identifies the binding within the mod, for example `quickchart.edit`. |
+| `keyCode` | `int` | Unity's `KeyCode`, converted to `int`. `PrismLib.dll` does not reference Unity. |
+| `mods` | `KeyMods` | A combination of `None`, `Shift`, `Ctrl`, `Alt` and `Cmd`, joined with `|`. |
+| `label` | `string` | The description shown in the log and in settings. |
 
-Register the binding again whenever the player changes it, so the registry always holds the current key.
-Register the keys your mod takes over from the game as well, not only new ones: another mod that uses the
-same game key then learns of the overlap.
+The method returns the binding as a `KeyBinding`. Register the binding again when the player changes it. Register the
+game keys that your mod takes over as well, so that another mod using the same key learns of the overlap.
 
-## Find overlaps
+## Find Overlaps
 
-Before you assign a key, you can ask which other bindings already use it. `Keys.Wanting` lists them,
-skipping the owner you name (usually your own mod):
+`Keys.Wanting` lists the bindings on one chord, skipping the owner named (usually your own mod):
 
 ```csharp
-foreach (var other in Keys.Wanting((int)KeyCode.U, KeyMods.None, "MyMod"))
+foreach (var other in PrismLib.Keys.Wanting((int)KeyCode.U, KeyMods.None, "MyMod"))
     MyLog.Info($"U is also bound by {other.Owner} ({other.Label})");
 ```
 
-To react when any mod registers an overlapping binding, subscribe to `Keys.Conflict`. It is raised with the
-newly registered binding and the binding it overlaps:
+To react when any mod registers an overlapping binding, subscribe to `Keys.Conflict`. Set `Keys.KeyName` first so that
+messages show key names:
 
 ```csharp
-PrismLib.Keys.KeyName = code => ((KeyCode)code).ToString();   // readable key names in messages
+PrismLib.Keys.KeyName = code => ((KeyCode)code).ToString();
 PrismLib.Keys.Conflict += (newcomer, incumbent) =>
     MyLog.Info($"Key conflict: {newcomer} overlaps {incumbent}");
 ```
 
-With `KeyName` set, a `KeyBinding` prints as its owner, id and chord, for example
-`Sapphire:quickchart.edit [U]`.
+With `KeyName` set, a `KeyBinding` prints as its owner, id and chord, for example `Sapphire:quickchart.edit [U]`.
+
+## Let the Player Choose
+
+`Keys.Choose(slot, chord)` saves the player's choice in `PrismLib.Config` and moves every binding of that slot to it.
+A mod's binding is stored under `keys.<mod id>.<binding id>`. The shared windows use `Keys.SettingsWindow` and
+`Keys.DebugWindow`.
+
+```csharp
+bool taken = PrismLib.Keys.Choose("keys.MyMod.menu.open", "Ctrl+Shift+F5");
+```
+
+`Choose` returns `false` and changes nothing when the text is not a shortcut, when another binding has the same chord,
+or when the chord is a key alone or with Shift only, other than F1 to F15. Such a key would open the window while the
+player types.
+
+## Customizable Shortcuts
+
+[`bootstrap/PrismShortcut.cs`](https://github.com/PrismMods/PrismLib/blob/main/bootstrap/PrismShortcut.cs) reads a
+shortcut from text such as `Alt+M`. Copy it into the mod unchanged. It needs no PrismLib, so the shortcut works when
+the player has none:
+
+```csharp
+// The first text is the preset. The function returns the player's choice, or null.
+static readonly PrismShortcut MenuKey = new PrismShortcut("Alt+M", () => settings.MenuKey);
+
+void Update()
+{
+    if (MenuKey.Pressed()) ToggleMenu();   // ask every frame, before any early return
+}
+```
+
+- **`Pressed()`** is `true` in the frame in which the key goes down with exactly the stored modifiers held.
+- **`Shown`** is the text for the player: `Option + M` on a Mac.
+
+Describe the shortcut as a `SettingKind.Shortcut` entry, as [Settings](settings.md#describe-settings) shows. The player
+then gets one row that takes the key and its modifiers in a single press.
 
 ## Keys API
 
-- **`ModHandle.BindKey(id, keyCode, mods, label)`** registers or replaces a binding and returns it as a
-  `KeyBinding`, which carries `Owner`, `Id`, `KeyCode`, `Mods` and `Label`.
-- **`Keys.Wanting(keyCode, mods, ignoreOwner)`** lists the bindings on one chord, skipping one owner.
-- **`Keys.Conflicts()`** lists every overlapping pair of bindings.
-- **`Keys.Conflict`** is raised with the newcomer and the incumbent when a registration overlaps.
-- **`Keys.All`** lists every binding. **`Keys.Unregister(modId)`** removes all of a mod's bindings; call it
-  when the mod shuts down.
-- **`Keys.KeyName`** converts a key code into a name for messages. A mod that references Unity can set it
-  to `code => ((KeyCode)code).ToString()`.
-
-## Chords the Prism mods use
-
-The game's level editor uses the Ctrl chords (Ctrl+S saves the level), so the Prism mods use **Alt+key**:
-
-| Chord | Opens |
+| Member | Description |
 |---|---|
-| Alt+D | The shared [debug window](diagnostics.md) |
+| `ModHandle.BindKey(id, keyCode, mods, label)` | Registers or replaces a binding and returns a `KeyBinding`. |
+| `KeyBinding` | Carries `Owner`, `Id`, `KeyCode`, `Mods` and `Label`. |
+| `Keys.Wanting(keyCode, mods, ignoreOwner)` | Lists the bindings on one chord, skipping one owner. |
+| `Keys.Conflicts()` | Lists every overlapping pair of bindings. |
+| `Keys.Conflict` | Raised with the newcomer and the incumbent when a registration overlaps. |
+| `Keys.All` | Lists every binding. |
+| `Keys.Unregister(modId)` | Removes all of a mod's bindings. Call it at shutdown. |
+| `Keys.KeyName` | Converts a key code into a name for messages. |
+| `Keys.Choose(slot, chord)` | Stores the player's choice; see [Let the Player Choose](#let-the-player-choose). |
+
+## Prism Mod Shortcuts
+
+The game's level editor uses the Ctrl chords (Ctrl+S saves a level), so the Prism mods use **Alt+key** until the
+player chooses another shortcut:
+
+| Chord | Window |
+|---|---|
+| Alt+D | The shared [debug window](diagnostics.md#debug-window) |
 | Alt+P | Prism · Settings, the described settings of every mod |
 | Alt+T | Topaz's menu |
+| Alt+E | Sapphire's menu |
 | Alt+C | CamDisplay's menu |
+| Alt+S | Stats |
 
-Choose a free letter for your own menu, and register it, so that a clash is reported:
+Register the letter of your own menu, so that a clash is reported: `me.BindKey("menu.open", (int)KeyCode.M, KeyMods.Alt, "Open the My Mod menu");`
 
-```csharp
-me.BindKey("menu.open", (int)KeyCode.M, KeyMods.Alt, "Open the My Mod menu");
-```
+## Read Alt Chords on a Mac
 
-## Read Alt chords on a Mac
-
-On macOS, Unity's `Input` class drops some letters while Option is held, and which letters it drops
-depends on the key: Option+D can arrive while Option+K never does. Read the letter of an Alt chord through
-PrismLib.UI's `MacKeys`, which asks the macOS window server for the key state on a Mac and falls back to
-`Input` on other systems:
+On macOS, Unity's `Input` drops some letters while Option is held, and which letters depend on the key. Read the letter
+of an Alt chord through PrismLib.UI's `MacKeys`, which asks the window server for the key state on a Mac and falls back
+to `Input` elsewhere:
 
 ```csharp
 void Update()
@@ -94,10 +124,5 @@ void Update()
 }
 ```
 
-`MacKeys.Down` reports a rising edge, the frame on which the key went down. It compares the current state
-with the previous frame's, so it must be polled **every frame**, or it misses presses. It also respects the
-[input gate](ui.md#input-gate).
-
-`MacKeys` is newer than some PrismLib.UI copies that players still have installed. Call it through a
-`NoInlining` method inside a `try`/`catch`, and fall back to `Input`; the
-[bridge page](bridge.md#rules-for-prismlibui-types) shows a complete example.
+`MacKeys.Down` reports the frame in which the key went down, so poll it **every frame**. `MacKeys` is missing from older
+PrismLib.UI copies; call it through the fallback in [Rules for PrismLib.UI Types](bridge.md#rules-for-prismlibui-types).

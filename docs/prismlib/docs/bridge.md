@@ -1,30 +1,26 @@
-# Bridge class
+# Bridge Class
 
-`PrismLib.dll` is not guaranteed to be present. The first launch may have had no network and no bundle, a
-download may have failed, or the player may have deleted the file. If your mod names a PrismLib type in the
-wrong place, the .NET runtime fails to load the mod's class with a `TypeLoadException`, before
-`PrismBootstrap.Ensure` has a chance to run, and the mod loader disables the mod.
+`PrismLib.dll` may be absent: the first launch may have had no network, a download may have failed, or the player
+may have deleted the file. If a class names a PrismLib type in the wrong place, the .NET runtime fails to load that
+class with a `TypeLoadException` before `PrismBootstrap.Ensure` runs, and the mod loader disables the mod.
 
-The solution is to keep every reference to `PrismLib.dll` in one class, conventionally named
-`PrismBridge`, and to follow two rules in it. The rest of the mod calls the bridge and never names a
-PrismLib type.
+Keep every reference to `PrismLib.dll` in one class, conventionally `PrismBridge`. The rest of the mod calls the
+bridge and names no PrismLib type.
 
-## Rules for referencing PrismLib types
+## Rules for Referencing PrismLib Types
 
-1. **No PrismLib type in a field.** The runtime resolves the types of a class's fields when it loads the
-   class, before any of its methods run. If `PrismLib.dll` is missing at that moment, the class cannot load
-   at all, so `Ensure` never runs. Store PrismLib handles in fields of type `object`, and cast them where
-   you use them.
-2. **No PrismLib type outside the bridge, and every bridge method that names one runs only when
-   `PrismBridge.Available` is true.** The runtime resolves the types a method uses when it compiles that
-   method, whether or not the lines that use them ever run. Mark each such method
-   `[MethodImpl(MethodImplOptions.NoInlining)]`: if the compiler inlined it into a caller, its types would be
-   resolved together with the caller's.
+1. **No PrismLib type in a field.** The runtime resolves a class's field types when it loads the class. Store PrismLib
+   handles in fields of type `object`, and cast them inside methods.
+2. **No PrismLib type outside the bridge.** Each bridge method that names one carries
+   `[MethodImpl(MethodImplOptions.NoInlining)]`, so that its types resolve only when it is compiled, and callers run it
+   only when `PrismBridge.Available` is `true`. The runtime resolves a method's types when it compiles the method, even
+   if those lines never run. Inlining would move them into the caller.
 
-## Example: Write a complete bridge class
+[`PrismBootstrap`](install.md#call-the-bootstrap) may be named directly, because it is compiled into your mod.
 
-The following bridge registers the mod, claims the autoplay state, and releases everything when the mod
-shuts down:
+## Example: Write a Complete Bridge Class
+
+The following bridge registers the mod, claims the autoplay state and releases everything at shutdown:
 
 ```csharp
 using System;
@@ -75,65 +71,51 @@ internal static class PrismBridge
 }
 ```
 
-`Init` may name `PrismBootstrap` directly, because the bootstrap is compiled into your own mod. Only the
-types that live in `PrismLib.dll` cause the problem.
+`Prism.Register` returns a `ModHandle`, through which the mod claims state, binds keys, describes settings and
+offers logs. A second call with the same id returns the same handle. The [claims](claims.md), [keys](keys.md),
+[settings](settings.md) and [debug window](diagnostics.md) pages describe the rest of the API.
 
-`Prism.Register` returns a `ModHandle`, the object through which the mod claims state, binds keys and
-describes its settings. Calling `Register` again with the same id returns the same handle.
+## Call the Bridge from the Mod
 
-## Call the bridge from the mod
-
-Code outside the bridge asks the bridge a question and works the same way when PrismLib is absent. For
-example, the mod's autoplay feature checks the claim before it writes the game's state:
+Code outside the bridge checks `Available` first, so that it behaves as before without PrismLib:
 
 ```csharp
 internal static class AutoplayToggle
 {
     internal static void Set(bool on)
     {
-        // Without PrismLib the mod behaves as it always did. With it, the mod writes only while it holds the claim.
+        // Without PrismLib the mod writes as it always did. With it, the mod writes only while it holds the claim.
         if (PrismBridge.Available && !PrismBridge.MayWriteAutoplay()) return;
         RDC.auto = on;
     }
 }
 ```
 
-`AutoplayToggle` names no PrismLib type, so it compiles and runs whether or not `PrismLib.dll` was
-installed. The check of `Available` comes first, so `MayWriteAutoplay`, which is compiled only when it is
-called, is never reached when the library is missing.
+`AutoplayToggle` names no PrismLib type, so it compiles and runs whether or not `PrismLib.dll` is installed. When
+the mod unloads, call `Shutdown` once: `if (PrismBridge.Available) PrismBridge.Shutdown();`.
 
-Call `Shutdown` in the same way, when the mod unloads or its master switch turns off:
+## Check the Bridge Before Release
 
-```csharp
-if (PrismBridge.Available) PrismBridge.Shutdown();
-```
-
-## Check the bridge before release
-
-These failures never appear on a machine where PrismLib is installed. The script `tools/check-bridge.sh` in
-the [PrismLib repository](https://github.com/PrismMods/PrismLib/tree/main/tools) reproduces a failed
-install: it loads a built mod with `PrismLib.dll` absent and `PrismLib.UI.dll` present, checks both rules,
-and compiles each method you name that the mod calls without checking `Available`:
+These failures appear only on a machine without PrismLib. `tools/check-bridge.sh` in the
+[PrismLib repository](https://github.com/PrismMods/PrismLib/tree/main/tools) reproduces a failed install. It loads a
+built mod with `PrismLib.dll` absent, checks both rules, and compiles each named method that the mod calls without a
+check of `Available`. It also reads the IL of each named method, because on Mono a method that names a missing type can
+compile and fail only when it runs. A failure prints the method and the PrismLib member it reached:
 
 ```sh
 ./tools/check-bridge.sh path/to/MyMod.dll MyMod.PrismBridge Init Shutdown Tick
 ```
 
-The script also reads the IL of each named method and resolves every type it touches with `PrismLib.dll`
-absent, following the lambdas and helper classes the method uses. This matters because on Mono a method
-that names a missing type can compile without error and fail only when it runs. A failure prints the method
-and the PrismLib member it reached. Run the script before every release.
+Run the script before every release. `NO_UI=1` also leaves `PrismLib.UI.dll` out, for a mod that must start without it.
 
-## Rules for PrismLib.UI types
+## Rules for PrismLib.UI Types
 
-`PrismLib.UI.dll` ships beside the mod, so a mod that requires it may hold its types in fields and call it
-without a guard. Two cases still need care:
+`PrismLib.UI.dll` ships beside the mod, so its types may appear in fields of a mod that ships it. Two cases still need
+care:
 
-- **An older copy may be the one that is loaded.** Only one copy of PrismLib.UI loads per session, and
-  another mod's older copy can be loaded first, before the bootstrap's sync has updated it. Reach any
-  feature newer than the oldest copy you support (the suite menu, `MacKeys`, the suite theme and `Words`)
-  through a `NoInlining` method inside a `try`/`catch`, or through a one-time probe of the type, and hold
-  what it returns as `object`. For example:
+- **An older copy may be the one loaded.** Only one copy loads per session, and another mod's older copy can load first.
+  Reach any feature newer than the oldest copy you support, such as the [suite menu](suite-shell.md), `MacKeys`, the
+  suite theme or `Words`, through a `NoInlining` method inside a `try`/`catch`, and hold its results as `object`:
 
     ```csharp
     // True when the loaded PrismLib.UI has MacKeys; checked once.
@@ -158,7 +140,5 @@ without a guard. Two cases still need care:
     }
     ```
 
-- **A mod that must start without PrismLib.UI** follows rule 1 for PrismLib.UI's types as well. Mono lays
-  out every field of a class when it compiles a call into that class, so a class with a PrismLib.UI field
-  fails before your own availability check can run. `NO_UI=1 ./tools/check-bridge.sh …` checks a mod in
-  that situation.
+- **A mod that must start without PrismLib.UI** follows rule 1 for those types too. Mono lays out a class's fields when
+  it compiles a call into that class, so a PrismLib.UI field fails before your own availability check runs.
