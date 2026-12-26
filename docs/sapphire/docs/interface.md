@@ -1,61 +1,59 @@
-# Skin and panels
+# Skin and Panels
 
-Sapphire gives the editor a dark look with a blue accent. This page describes its windows, backups, undo, key
-hints and language. You can change the accent colour with **Accent color** in the settings (`Alt+E`). The
-power button in the top-right corner brings back the game's own look.
+Sapphire gives the editor a dark look. The power button at the top right brings back the game's own.
 
-## Move, resize and dock windows
+## Settings Menu
 
-Drag a window by its title to move it, and by its edge to resize it. Most windows can also go into a
+Press `Alt+E` (`Option+E` on a Mac). The pages are **Features**, **Keybinds**, **Appearance**, **Updates** and
+**Misc**. Hover over a `?` badge for an explanation. The menu's search also finds Prism settings. You can
+[change the shortcut](keybindings.md#change-a-key). The `?` button in the top bar opens the manual.
+
+## Appearance Settings
+
+| Setting | Purpose | Range or default |
+|---------|--------------|------------------|
+| **Language** | Menu language | Follows the game; English, 한국어 |
+| **UI scale** | Size of the settings menu; press **Apply** | 0.5 to 2 |
+| **Overlay scale** | Size of panels, toolbar and timeline | 50 to 200% |
+| **Accent color** | Highlight color | Blue |
+| **Panel animations** | Fades and slides | |
+| **Animation duration** | Their length | 0 to 0.6 s; 0.11 s |
+
+## Misc Settings
+
+| Setting | Purpose | Default |
+|---------|--------------|---------|
+| **Invert scroll direction** | Flips the wheel in Sapphire's panels | Off |
+| **Render resolution** | Draws the level at 2160p to 540p so heavy levels run lighter; also a timeline chip | **Auto** (screen size) |
+| **Idle editor frame rate** | **Off**, 60, 30 or 15 fps after a second without input | 60 fps |
+| **Parallel decoration loading** | Opens decoration-heavy levels faster | On |
+| **Exclude tile selection from undo history** | `Ctrl+Z` goes to the last edit, and selecting keeps redo | On |
+| **Keep panel layout after restart** | Restores window positions | Off |
+
+## Move and Dock Windows
+
+Drag a window by its title to move it and by its edge to resize it. Most windows also go into a
 [sidebar](level-settings.md#sidebar-tabs-and-windows).
 
-Windows keep their place until you close the game. To keep them after a restart as well, turn on
-**Keep panel layout after restart** in the settings (`Alt+E` → **Misc**).
+## File Menu and Backups
 
-Windows fade in and out. **Animation duration**, on the **Appearance** tab, sets how long the fade takes (0.11
-seconds by default, up to 0.6), and **Panel animations** turns the effect off.
+The file button holds the game's file actions and backups, which include unsaved changes:
 
-## File menu and backups
+| Action | Purpose |
+|--------|--------------|
+| **Back up .adofai only** | Copies the level file |
+| **Back up all files** | Copies the level folder; save the level once first |
+| **Backup location…** | Changes where copies go |
 
-The file button opens a menu with the game's file actions and Sapphire's backups:
+Copies are dated, and by default go to `Backups` in the [Sapphire folder](install.md#files-and-folders).
 
-- **Back up .adofai only** copies the level file.
-- **Back up all files** copies the whole level folder. Save the level at least once first.
-- **Backup location…** chooses where the copies go. By default, they go to a `Backups` folder inside
-  Sapphire's mod folder.
+## Key Hints
 
-Backups include changes you have not saved yet, and have the date and time in their name.
-
-### Example: Back up a level before a big change
-
-1. Open the file menu with the file button.
-2. Choose **Back up all files**. A copy of the level folder, including unsaved changes, is written to the
-   backup location.
-3. To find the copy, open the `Backups` folder inside Sapphire's mod folder: open your game folder (see
-   [Install](install.md#find-your-game-folder)), then `Mods` (or `UMMMods` under MelonLoader), then
-   `Sapphire`, then `Backups`. The newest copy has the current date and time in its name.
-
-## Undo steps
-
-The game adds an undo step each time you select a tile. Sapphire leaves those steps out, so `Ctrl+Z` goes
-straight back to your last edit, and selecting a tile does not clear the redo history. To get the game's
-behaviour back, turn off **Exclude tile selection from undo history** in the settings (`Alt+E` → **Misc**).
-
-## Key hints
-
-The text in the bottom-right corner lists the keys you can use at the moment. Keys that belong to a button are
-shown when you hover over the button.
-
-A key leaves the list once you have used it three times in a session. **Show learned key hints again**, in
-the settings (`Alt+E` → **Keybinds**), brings them back. The **Key hints** switch in the settings turns the
+The bottom-right corner lists the usable keys. A key leaves the list after three uses in a session;
+**Show learned key hints again** (**Keybinds** page) restores them. **Key hints** (**Features** page) turns the
 list off.
 
-## Prism windows
+## Loading Screen
 
-Sapphire shares two windows with the other Prism mods. `Alt+P` opens the settings of every installed Prism mod
-in one place, and `Alt+D` opens the debug window. `Esc` closes them.
-
-## Interface language
-
-Sapphire is available in English and Korean, and follows the game's language by default. To choose one,
-use **Language** in the settings (`Alt+E`).
+On macOS, a Prism logo and a bar show while a level loads. Turn each off in Prism settings (`Option+P`) under
+**Screen → Loading screen**.

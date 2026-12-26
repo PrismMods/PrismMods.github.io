@@ -63,30 +63,31 @@ extra:
 
 nav:
   - Overview: index.md
-  - Getting started:
+  - Getting Started:
       - Install: install.md
-      - First steps: first-steps.md
+      - First Steps: first-steps.md
       - Keybindings: keybindings.md
   - Charting:
       - Toolbar: toolbar.md
-      - Quick chart and angle pad: quick-chart.md
-      - Hz tool: hz-tool.md
-      - Shape library: shape-library.md
-      - Tile menu and picks: tiles.md
+      - Quick Chart and Angle Pad: quick-chart.md
+      - Hz Tool: hz-tool.md
+      - Shape Library: shape-library.md
+      - Tile Menu and Picks: tiles.md
       - Multitrack: multitrack.md
-  - Timeline and audio:
-      - Event timeline: timeline.md
-      - Audio window: audio.md
-  - Level editing:
-      - Level settings and sidebars: level-settings.md
+  - Timeline and Audio:
+      - Event Timeline: timeline.md
+      - Audio Window: audio.md
+  - Level Editing:
+      - Level Settings and Sidebars: level-settings.md
       - Events: events.md
-      - VFX and filters: vfx.md
+      - VFX and Filters: vfx.md
       - Decorations: decorations.md
-      - Level variables: variables.md
+      - Level Variables: variables.md
       - Script: script.md
-      - Number fields: fields.md
+      - Number Fields: fields.md
   - Interface:
-      - Skin and panels: interface.md
-      - Edit and Play mode: playback.md
-  - Experimental tools: experimental.md
+      - Skin and Panels: interface.md
+      - Edit and Play Mode: playback.md
+  - Experimental Tools: experimental.md
+  - Troubleshooting: troubleshooting.md
   - Credits: credits.md

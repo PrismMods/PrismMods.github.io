@@ -1,28 +1,23 @@
 # Script
 
-A script adds logic to a level: it can react to keys, count hits, and run events when a condition is true.
-The script compiles into ordinary events, so the level plays without the mod.
+A script reacts to keys, counts hits and runs events when a condition is true. It compiles into ordinary events,
+so the level plays without the mod. Open it with **Script** in the [level settings](level-settings.md).
 
-Open the script editor with **Script** in the [level settings](level-settings.md). It marks errors while you
-type.
-
-- **Compile** writes the events into the level, and replaces the ones it wrote last time.
-- **Remove** deletes the compiled events, and turns the templates back on.
-- **Help** shows the language reference.
+| Button | Purpose |
+|--------|--------------|
+| **Compile** | Writes the events, replacing those from the last compile |
+| **Remove** | Deletes them and turns the templates back on |
+| **Help** | The language reference |
 
 ## Templates
 
-A *template* is an ordinary event that a script runs. `run flash` plays the events that have the tag `flash`.
-**Compile** puts working copies of those events on the *host tile* and turns the originals off. The host tile
-is tile 0. Write `host N` to use tile N instead.
+A *template* is an event that a script runs: `run flash` plays the events tagged `flash`. **Compile** puts working
+copies on the *host tile* (tile 0, or `host N`) and turns the originals off.
 
-## Example: Flash the screen on the third press
+## Example: Flash the Screen on the Third Press
 
-This example counts presses of the `Up` key, and plays a flash on every third press.
-
-1. Make the flash: add the events of the flash to any tile, and give each of them the tag `flash`.
-2. Open the level settings, and choose **Script**. The script editor opens.
-3. Type this script:
+1. Add the events of a flash to a tile, and tag each of them `flash`.
+2. Open **Script** and type:
 
     ```text
     counter hits 0..3 wrap
@@ -32,51 +27,25 @@ This example counts presses of the `Up` key, and plays a flash on every third pr
             run flash
     ```
 
-    No line is marked as an error.
+3. Press **Compile**.
+   The original flash events turn off.
+4. Press `Space` to playtest from the start.
+   Every third press of `Up` flashes.
 
-4. Press **Compile**. The script's events are written to tile 0, and the original flash events are turned off.
-5. Press `Space` to playtest from the start of the level. Every third press of `Up` plays the flash.
-
-To change the script, edit it and press **Compile** again. The events from the previous compile are replaced.
-
-## Example: Combine flags, counters and conditions
-
-```text
-flag lights                    # off / on
-counter hits 0..3 wrap         # stops at the ends without wrap
-on key Up nohit:               # Up Down Left Right Action1 Action2 Confirm Any · release · nohit
-    toggle lights
-    hits += 1
-    if hits == 3:
-        run flash              # copies every event tagged "flash"
-when lights:                   # runs each time the condition becomes true
-    run grey
-on miss at 40:                 # hit judgements work per tile and can only run
-    run shake
-```
-
-## Script language
+## Script Language
 
 | Part | Syntax |
 |------|--------|
-| On/off value | `flag name` |
-| Number | `counter name lo..hi`. Add `wrap` to go back to the start after the end. |
+| On/off value | `flag name`; `toggle name` flips it |
+| Number | `counter name lo..hi`; `wrap` goes back to the start |
 | Named states | `state mode = calm, wild` |
-| Comparisons | `== != < > <= >=`, with `and`, `or` and `not` |
-| Key press | `on key Up:`. The keys are `Up`, `Down`, `Left`, `Right`, `Action1`, `Action2`, `Confirm` and `Any`. Add `release` to react when the key is let go. |
-| Condition | `when …:` runs each time the condition becomes true. |
-| Hit judgement | `on miss at 40:` works on one tile, and can only use `run`. |
+| Comparisons | `== != < > <= >=`, `and`, `or`, `not` |
+| Key press | `on key Up:` with `Up`, `Down`, `Left`, `Right`, `Action1`, `Action2`, `Confirm` or `Any`; `release` reacts to letting go; `nohit` stops it counting as a hit |
+| Condition | `when lights:` runs each time it becomes true |
+| Hit judgement | `on miss at 40:` works on one tile and can only `run` |
 
-A key press also counts as a hit. Add `nohit` to stop that.
+## Script Limits
 
-## Script state and compilation
-
-While the level plays, the game can change which events a key runs. The compiler uses this as memory: it
-makes one group of events for each combination of state and key.
-
-## Script limits
-
-- Events that change the path or the timing, such as SetSpeed, Twirl and Pause, cannot be used with `run`.
-  They are skipped.
-- All variables together can have at most **256** combinations.
+- `run` skips events that change path or timing (SetSpeed, Twirl, Pause and others).
+- All variables together can have at most 256 combinations.
 - Test from the start of the level.

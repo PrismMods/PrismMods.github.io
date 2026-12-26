@@ -1,96 +1,100 @@
 # Install
 
-This page explains how to install Sapphire and how to keep it up to date. Sapphire works on game version
-**3.3** and later. It is a UnityModManager mod, and it also runs under MelonLoader with the UMMBridge plugin.
-Choose the section for your mod loader and your operating system, and follow only that section.
+Sapphire works on ADOFAI **3.3** and later. For ADOFAI 2.9.8, use
+[Sapphire 1.0.0-a11](https://github.com/PrismMods/Sapphire/releases/tag/v1.0.0-a11), whose settings open with
+`Ctrl+E`.
+
+Sapphire needs a **mod loader**, a program that starts mods together with the game. On macOS and Linux,
+[Celestine Client](/celestine/docs/) installs one for you. The mod loader decides which file you download:
+
+| Mod loader | File | Steps |
+|------------|------|-------|
+| Celestine or UnityModManager | `Sapphire-<version>.zip` | [Install with Celestine or UnityModManager](#install-with-celestine-or-unitymodmanager) |
+| MelonLoader | `ML-Sapphire-<version>.zip` | [Install with MelonLoader](#install-with-melonloader) |
+
+Install only one of the two files.
 
 [Download Sapphire](https://github.com/PrismMods/Sapphire/releases){ .md-button .md-button--primary }
 
-Every build is a pre-release while Sapphire is in alpha. On the releases page, download the file named
-`Sapphire-<version>.zip` from the newest release at the top.
+On the releases page, take the file from the newest release at the top.
 
-## Find your game folder
+## Find Your Game Folder
 
-Every installation method below asks you to open the game folder. To open it:
+The **game folder** holds *A Dance of Fire and Ice*. Every mod goes inside it.
 
 1. Open Steam and go to your **Library**.
-2. Right-click **A Dance of Fire and Ice** in the list of games.
+2. Right-click **A Dance of Fire and Ice**.
 3. Choose **Manage**, then **Browse local files**.
+   The game folder opens: in File Explorer on Windows, in Finder on macOS, or in your file manager on Linux.
 
-A file window opens. This window shows the game folder, and mods go inside it.
+Keep this window open. The next steps move files into it.
 
-## Install with UnityModManager on Windows
+## Install with Celestine or UnityModManager
 
-1. Install UnityModManager for A Dance of Fire and Ice, if it is not installed yet. Open the UnityModManager
-   installer, choose **A Dance of Fire and Ice** in its list of games, and press **Install**.
-2. Download the newest `Sapphire-<version>.zip`.
-3. In the UnityModManager installer, open the **Mods** tab, press **Install mod**, and choose the zip file.
-   Sapphire now appears in the list of mods.
-4. Start the game. In the UnityModManager menu (`Ctrl+F10` opens it if it is closed), check that **Sapphire**
-   is turned on.
-5. Open the level editor. A power button appears in the top-right corner. It turns Sapphire on and off.
-
-If you prefer to copy the files yourself, open the zip, and drag the `Sapphire` folder into the `Mods` folder
-inside your [game folder](#find-your-game-folder).
+1. Install the mod loader, if you do not have it yet.
+   The game folder contains a folder named `Mods`.
+2. Close the game.
+3. Download `Sapphire-<version>.zip` from the [releases page](https://github.com/PrismMods/Sapphire/releases).
+4. Open the zip file.
+   It contains one folder, named `Sapphire`.
+5. Drag the `Sapphire` folder into the `Mods` folder in the game folder.
+6. Start the game and open the level editor.
+   A power button appears in the top-right corner. It turns Sapphire on and off.
 
 ## Install with MelonLoader
 
-Under MelonLoader, Sapphire needs the [UMMBridge](https://github.com/modlist-org/UMMBridge/releases/latest)
-plugin, which lets MelonLoader load UnityModManager mods.
+1. Install MelonLoader, if you do not have it yet.
+2. Start the game once, then close it.
+   MelonLoader creates a folder named `Mods` in the game folder.
+3. Download `ML-Sapphire-<version>.zip` from the [releases page](https://github.com/PrismMods/Sapphire/releases).
+4. Open the zip file, then open the `Mods` folder inside it.
+   It contains a file named `Sapphire.dll` and a folder named `SapphireFiles`.
+5. Drag `Sapphire.dll` and `SapphireFiles` into the `Mods` folder in the game folder.
+6. Start the game and open the level editor.
+   A power button appears in the top-right corner. It turns Sapphire on and off.
 
-### Install on macOS and Linux
+!!! warning "Move the two items, not the `Mods` folder"
+    On macOS, moving the `Mods` folder from the zip would replace your own `Mods` folder and delete every mod
+    in it.
 
-1. Install MelonLoader and UMMBridge with [Celestine Client](https://prismmods.github.io/celestine/), which
-   sets up both for you.
-2. Open your [game folder](#find-your-game-folder). It now contains a `UMMMods` folder. If it does not, create
-   a folder with that name.
-3. Open the Sapphire zip, and copy the `Sapphire` folder into `UMMMods`.
-4. Start the game and open the level editor. The power button appears in the top-right corner.
-
-!!! warning "macOS"
-    When you copy a folder onto a folder of the same name, macOS **replaces** the whole folder instead of
-    merging the two. When you update a folder that already exists, copy the files inside it instead of the
-    folder itself.
-
-### Install on Windows
-
-1. Install MelonLoader for A Dance of Fire and Ice.
-2. Install UMMBridge, as described in [Install UMMBridge on Windows](#install-ummbridge-on-windows) below.
-3. Open your [game folder](#find-your-game-folder). If it has no `UMMMods` folder, create a folder with that
-   name.
-4. Open the Sapphire zip, and drag the `Sapphire` folder into `UMMMods`.
-5. Start the game and open the level editor. The power button appears in the top-right corner.
-
-### Install UMMBridge on Windows
-
-1. Close the game, and open your [game folder](#find-your-game-folder).
-2. Open the `Plugins` folder. If it contains a file named `UMMCompat.dll`, delete that file. UMMBridge replaces
-   it, and the two together crash the game.
-3. Download [`UMMBridge.zip`](https://github.com/modlist-org/UMMBridge/releases/latest/download/UMMBridge.zip).
-4. Open your Downloads folder, right-click `UMMBridge.zip`, and choose **Extract All**. A new folder opens
-   with two folders inside it: `Plugins` and `__gamename___Data`.
-5. Rename `__gamename___Data` to `A Dance of Fire and Ice_Data`.
-6. Drag both folders into the game folder. Windows merges them with the folders of the same name that are
-   already there.
+If Sapphire was installed for UnityModManager before, the first start copies its settings and turns off the copy
+in `UMMMods`.
 
 ## Update Sapphire
 
-Sapphire checks its GitHub releases once per session. When a newer build exists, a notification appears in
-the corner of the screen.
+When a new version is available, a message titled **Update available** appears in the corner of the screen.
 
-1. Click the notification. Sapphire downloads and installs the new build.
-2. A prompt offers **Restart now** or **Later**. Choose **Restart now** to restart the game at once.
+1. Click the message.
+   Sapphire downloads and installs the new version.
+2. Click **Restart now**, or **Later** to restart yourself.
 
-The new version loads after the restart. Each download is checked against the SHA-256 digest that GitHub
-publishes for it, so a damaged or altered file is not installed.
+The **Updates** page of the [settings](interface.md#settings-menu) has **Check now**, **Install**, and two
+switches, both on by default: **Check for updates automatically** and **Include pre-release builds**. Every
+version is a pre-release while Sapphire is in alpha.
 
-The **Updates** tab of the settings (`Alt+E`) shows the installed and the latest version, and the release
-notes. It has switches for **Check for updates automatically** and **Include pre-release builds**, and a
-**Check now** button.
+## Files and Folders
 
-!!! warning "Good to know"
-    Mods and mod loaders can crash the game or make it unstable. If you run into problems, try playing without
-    mods, reinstall your mod loader, or contact the mod's developers.
+Your settings, backups and the log, `SapphireLog.txt`, are in one folder, called the **Sapphire folder** in these
+docs. It is inside the game folder:
 
-    Sapphire is not made by, or affiliated with, 7th Beat Games. **Major AI use:** AI tools wrote much of its
-    code and documentation. People direct, review and test the work.
+| Mod loader | Sapphire folder |
+|------------|-----------------|
+| Celestine or UnityModManager | `Mods/Sapphire` |
+| MelonLoader | `UserData/Sapphire` |
+
+## Uninstall Sapphire
+
+1. Close the game.
+2. [Open the game folder](#find-your-game-folder), then open its `Mods` folder.
+3. Delete the `Sapphire` folder. With MelonLoader, delete `Sapphire.dll` and `SapphireFiles` instead.
+
+With Celestine or UnityModManager, this also deletes your settings and backups. To keep them, copy the `Sapphire`
+folder to another place first.
+
+## Additional Notes
+
+- Sapphire is unofficial. It is not made by or affiliated with 7th Beat Games.
+- Mods and mod loaders can crash the game or make it unstable. If a problem occurs, play without mods or
+  reinstall the mod loader.
+- **AI use:** AI tools wrote much of the code and documentation of Sapphire. People direct, review and test the
+  work.

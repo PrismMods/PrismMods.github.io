@@ -1,54 +1,31 @@
-# VFX and filters
+# VFX and Filters
 
-This page describes the VFX window, which places ready-made effects on tiles, and the filter manager, which
-shows and edits the level's filter events.
+## VFX Window
 
-## VFX window
+The **VFX** tab on the right has ready-made effects in four groups: **Camera**, **Screen**, **Tiles** and
+**Tile loops**. Hover over an effect to preview it at the selected tile. Click it, then right-click tiles to add
+it. Values are relative to what the chart already has there.
 
-The **VFX** tab in the right sidebar has ready-made effects in four groups: **Camera**, **Screen**, **Tiles**
-and **Tile loops**. Examples are **Zoom kick**, **Impact**, **Rainbow pseudo** and **Exit trail**.
-
-The values of an effect are relative to what the chart already has at that tile. For example, a zoom effect
-zooms in from the camera's current zoom, not from a fixed value.
-
-### Example: Add a zoom kick on the beat
-
-1. Select a tile, and open the **VFX** tab in the right sidebar.
-2. Hover over **Zoom kick** in the **Camera** group. The selected tile previews the effect.
-3. Click **Zoom kick**. It becomes the current effect, and its events are listed.
-4. Right-click each tile that should have the kick. The effect's events are added to each tile.
-5. Press `Space` to playtest. The camera kicks on each of those tiles.
-
-### Change an effect
-
-A clicked effect lists its events. Click an event to change its settings. Your changes are used every time
-you place that effect. **Reset to stock** brings back the original effect.
-
-### Brighten the track
-
-**Whole chart at 200% opacity**, a single switch at the top of the window, draws every tile brighter than its
-colour alone would.
+A clicked effect lists its events. Changes to them are kept for later use; **Reset to stock** restores it.
+**Whole chart at 200% opacity** draws every tile brighter.
 
 ## Filters
 
-Click the **FILTER** tab at the bottom left, beside the pitch bar. The **Filter manager** opens on the left,
-and **Filter settings** on the right. The other panels stay hidden until you choose another tab.
+![The Filter manager with two filter events, the search field, the categories and a picture of each filter](assets/filter-manager.webp)
 
-- The manager lists the filter events on the selected tile, then all of the game's filters. Use
-  **Search filters** or **Category** to find one.
-- If the tile has no filter event, choosing a filter adds one. **+ New filter event** adds another, and `×`
-  deletes one.
-- **◉ Preview** shows the filters that would be on at the selected tile during play. While it is on, hover
-  over a filter in the list to see that filter alone.
+1. **Preview**: shows the filters that are on during play.
+2. **Pictures**: draws each filter on the current view.
+3. **+ New filter event**: adds an event to the tile.
+4. **Search filters by name, look or setting**: finds a filter.
+5. **Favorites**: the filters that you marked with a star.
+6. **Recent**: the filters that you used last.
 
-The timeline shows one lane for each active filter.
+The **FILTER** timeline tab opens the **Filter manager** on the left and **Filter settings** on the right, until
+you choose another tab. **Filter manager ›** in the event palette does the same.
 
-**Filter manager ›**, in the event palette, opens the same view.
-
-### Example: Add a filter to a tile
-
-1. Select a tile, and click the **FILTER** tab. The **Filter manager** and **Filter settings** open.
-2. Type part of a filter's name in **Search filters**. The list shows the matching filters.
-3. Click a filter. Because the tile has no filter event yet, one is added, and its settings open in
-   **Filter settings**.
-4. Turn on **◉ Preview**. The level shows the filter as it looks at the selected tile.
+- The top lists the selected tile's filter events; below are all the game's filters, by search or category
+  (**Blur**, **Glitch & TV**, **Color** and others), **Favorites** or **Recent**.
+- Click a filter to apply it to the highlighted event, or to every filter event picked in
+  [Select Events](events.md#select-events). On a tile without one, an event is added.
+- **+ New filter event** adds another; `×` deletes one.
+- **◉ Preview** shows the filters play would have on at the selected tile. Hover over a filter to see it alone.
