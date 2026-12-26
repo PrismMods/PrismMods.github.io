@@ -68,6 +68,14 @@ Controls.Number(page, "Offset", Bind.To(() => Cfg.OffsetMs, v => Cfg.OffsetMs = 
 - **`Scrub`** (`Number` only): dragging the label changes the value by one unit per 4 pixels. The unit is
   `Step`, else `(Max - Min) / 200`, else 1. Shift multiplies the change by 10, and Alt by 0.1.
 
+Text that is not a number restores the previous value, and the field flashes. A number outside the range becomes the
+nearest end of the range. Both raise the event `Controls.Refused` with the `TextField`. Its tooltip states the range when both
+ends are finite.
+
+`Controls.ScaleSlider(parent, label, multiplier)` edits a scale as a percentage from 50 to 200, with a **Reset** button.
+The bind holds the multiplier, so 100% is `1`. `OverlayScale.PixelsPerUnit` turns that multiplier into the scale of an
+overlay for the size of the screen.
+
 ### Ranges
 
 `Controls.Range` edits a pair of values in one row. The bind is a `Vector2`: `x` is the low end and `y` is the high end.
@@ -92,8 +100,8 @@ Controls.Range(page, "From", "To", Bind.To(() => Cfg.Difficulty, v => Cfg.Diffic
 
 ### Default Values
 
-A row that holds a value accepts `Default`. A row whose value differs from its default shows a marker, and a
-middle-click on the row resets the value.
+A row that holds a value accepts `Default`. A row whose value differs from its default shows a dot before its label.
+A click on the dot, a middle-click on the row, or **Reset to default** in the row's right-click menu resets the value.
 
 ```csharp
 Controls.Slider(page, "Opacity", Bind.To(() => Cfg.Opacity, v => Cfg.Opacity = v),

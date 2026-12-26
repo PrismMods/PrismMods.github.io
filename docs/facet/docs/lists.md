@@ -133,7 +133,7 @@ Thumbs.Ready += () => cards.ImagesChanged();
 | `MinWidth`, `MaxColumns`, `Gap` | 268, 6, 8 | Grid column width, the column limit and the gap, in pixels. |
 | `Scrim` | 0.5 | The opacity of the layer over the image. |
 | `ImageMargin` | 0 | Extends the visible area, above and below, within which images load. 0 uses the visible height. |
-| `Inset` | null | `Func<T, float>`. Reserves space for the card's content. |
+| `Inset` | null | `Func<T, float>`. Indents a card from the left by this many pixels while the cards stand in one column, such as the depth in a tree. |
 
 - `Image` is asked only for cards near the visible area. A card that leaves it drops its image.
 - `ImagesChanged()` asks again for the visible cards. `Redraw(item)` builds one card's `Body` and `Below` again.

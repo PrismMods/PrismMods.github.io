@@ -135,12 +135,21 @@ _settings.Nav.AddSearchSource(() => new[]
 
 `Label` and `Where` are English keys, translated by the host. `NavItem.OnHit` runs when a search result lands on a page.
 
+### Keyboard Navigation
+
+Tab and the arrow keys move through the rail entries and the search results, and Enter opens the focused one. To move from
+the search box to the results with the Down key, and to open the first result with Enter, connect the box once:
+
+```csharp
+_settings.Nav.SearchKeys(_settings.Window.Search);
+```
+
 ## Parts
 
 For anything the options do not cover, `SettingsWindow` exposes:
 
 - `Surface`: `Visible`, `EscapeHandler`, the `Hidden` event and `Refresh()`.
 - `Window`: the frame, with `Rect`, `Raised` and `CloseRequested`.
-- `Nav`: `Go`, `Push`, `Pop`, `Rebuild`, `Filter`, `AddSearchSource`, `Compact` and `Inset`.
+- `Nav`: `Go`, `Push`, `Pop`, `Rebuild`, `Filter`, `AddSearchSource`, `SearchKeys`, `Compact` and `Inset`.
 
 `Window` and `Nav` are null when the surface could not be created. The host's log reports this.

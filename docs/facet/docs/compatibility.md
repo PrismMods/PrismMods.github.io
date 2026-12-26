@@ -34,7 +34,7 @@ the mouse wheel and the undo chord.
 
 A mod built against 0.2.0 therefore runs on any 0.2.x copy.
 
-A patch release can add a public member; 0.2.2 added `Nav.Back()` and `HostOptions.SearchAlias`. The copy that the game
+A patch release can add a public member, for example `Nav.Back()` in 0.2.2. The copy that the game
 loads may be older than the one you ship and lack the member. Call such a member from a method of its own, marked
 `NoInlining`, and catch the exception that a missing member throws.
 
