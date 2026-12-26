@@ -43,6 +43,9 @@ PrismLib.Keys.Conflict += (newcomer, incumbent) =>
 
 With `KeyName` set, a `KeyBinding` prints as its owner, id and chord, for example `Sapphire:quickchart.edit [U]`.
 
+Several mods bind the shared windows, under the ids `SettingsPanelPrism` and `DebugPanel`. Bindings that share one of these
+ids do not overlap.
+
 ## Let the Player Choose
 
 `Keys.Choose(slot, chord)` saves the player's choice in `PrismLib.Config` and moves every binding of that slot to it.
@@ -55,7 +58,7 @@ bool taken = PrismLib.Keys.Choose("keys.MyMod.menu.open", "Ctrl+Shift+F5");
 
 `Choose` returns `false` and changes nothing when the text is not a shortcut, when another binding has the same chord,
 or when the chord is a key alone or with Shift only, other than F1 to F15. Such a key would open the window while the
-player types.
+player types. PrismLib reads the key of the text through [`Keys.KeyName`](#find-overlaps), so set that function first.
 
 ## Customizable Shortcuts
 

@@ -130,8 +130,8 @@ The mod copies the two switches every frame; see [Apply Settings Every Frame](se
 
 [`bootstrap/PrismSettingRows.cs`](https://github.com/PrismMods/PrismLib/blob/main/bootstrap/PrismSettingRows.cs) converts
 the [settings schema](settings.md) into `SettingsPanel` rows and runs the key capture that those rows start. Copy it into the mod
-unchanged. Call its `Tick()` every frame in which the mod polls Prism input, `Cancel()` when the mod switches off, and read
-`Rows()` only once PrismLib is `Available`:
+unchanged, together with `PrismShortcut.cs`. Call its `Tick()` every frame in which the mod polls Prism input, `Cancel()` when
+the mod switches off, and read `Rows()` only once PrismLib is `Available`:
 
 ```csharp
 [MethodImpl(MethodImplOptions.NoInlining)]
@@ -164,5 +164,5 @@ _stage.Tick();
 ```
 
 - **`Replay()`** starts again from the first page. **`Jump(page, time)`** goes to a page at a time in its animation.
-- **`Still`** shows every page at its end state. **`Hold`** is the seconds before the player may leave a page.
+- **`Still`** shows every page at its end state. **`ReelSection.Hold`** is the seconds before the player may leave a page.
 - **`ReelKit`** holds the drawing helpers.

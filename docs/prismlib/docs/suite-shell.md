@@ -98,6 +98,7 @@ _menu.Tick();
   changes the rail. Without tabs, a category opens its first visible page. A search result for the category leads to that page.
 - **`Visible`** hides a page from its tab row, or a category from the rail. A category with no visible page is removed. A
   `Visible` condition that throws is logged and treated as `false`.
+- **The search box** also finds PrismLib's own settings once a mod has built Prism · Settings.
 - **`BuildPage`** can run on a detached panel when the search index reads the page, so it must not assume that the panel is on screen.
 - **Words.** Every label of the shell is a stable id with an English fallback, passed through `SuiteAdapter.Key(id, english)`.
   The mod translates these words through its own host.
@@ -135,7 +136,7 @@ when the older panel closes.
 
 | Member | Effect |
 |---|---|
-| `Master`, `MasterLabel` | Places the mod's on/off switch under the rail. With `MasterIcon`, it is a power button, red while the mod is off. Toggling it is not an undo step. |
+| `Master`, `MasterLabel` | Places the mod's on/off switch under the rail. With `MasterIcon`, it is a power button, red while the mod is off, and turning the mod off takes a second click within three seconds. Toggling it is not an undo step. |
 | `Scale`, `Opacity`, `BlockInput` | Look and input. Call `ApplyLook()` on the shell when one of them changes. |
 | `HeaderLogo`, `Logo`, `Title`, `Version`, `Size` | The title bar. `Size` is the initial size, before the suite scale. `Version` shows nothing when `null`. |
 | `SidebarButton` | `false` removes the button that folds the rail; the rail then stays open. |

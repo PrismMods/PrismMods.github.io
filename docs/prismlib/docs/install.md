@@ -23,7 +23,7 @@ The first Prism mod to load installs the library; the others use the loaded copy
 | `PrismModHost.cs` | Compiled into the mod, if used | Paths and settings file for both loaders; see [Host Files with PrismModHost](#host-files-with-prismmodhost). |
 | `PrismGate.cs`, `PrismSettingRows.cs`, `PrismShortcut.cs` | Compiled into the mod, if used | The [input gate](ui.md#input-gate), the [settings rows](ui.md#settings-rows-and-key-capture) and [shortcuts](keys.md#customizable-shortcuts). |
 | `PrismLib.bundle` | Beside the mod (UnityModManager), or in its `UserData` folder (MelonLoader) | A copy of `PrismLib.dll`, installed when it is newer. The first launch needs no network. |
-| `PrismLib.UI.dll` | In the mod folder (UnityModManager), or in `UserLibs/` (MelonLoader) | The interface half, an ordinary dependency. |
+| `PrismLib.UI.dll` | In the mod folder (UnityModManager), or in `UserLibs/` (MelonLoader); with `PrismModHost`, see [Host Files with PrismModHost](#host-files-with-prismmodhost) | The interface half, an ordinary dependency. |
 | `Facet.0.2.dll` | Beside `PrismLib.UI.dll` | The UI engine under PrismLib.UI. |
 
 A UnityModManager mod named `MyMod` installs these folders:
@@ -153,10 +153,24 @@ var host = PrismLib.Bootstrap.PrismModHost.Melon("MyMod", "1.2.0",
     Path.GetDirectoryName(MelonEnvironment.ModsDirectory));
 host.Log = LoggerInstance.Msg;
 host.ResolvePayload();                 // then PrismBootstrap.SyncUi(), before any code that names a PrismLib.UI type
+host.ImportUserFiles();
+host.RetireUmmCopy();
 ```
+
+The two builds keep their files in these folders:
+
+| Folder | UnityModManager | MelonLoader |
+|---|---|---|
+| `Data`: settings and other files of the player | `<mods root>/MyMod/` | `UserData/MyMod/` |
+| `Payload`: files of the release, with `PrismLib.bundle` | `<mods root>/MyMod/` | `Mods/MyModFiles/` |
+| `PrismLib.UI.dll` and `Facet.0.2.dll` | `<mods root>/MyMod/` | `Mods/MyModFiles/Runtime/versions/UserLibs/`, with a `manifest.json` in `Mods/MyModFiles/` |
+| Start of the archive name (`AssetPrefix`) | `MyMod` | `ML-MyMod` |
 
 - **`LoadSettings<T>()`** reads `Settings.xml` from the player's folder, or returns defaults. **`SaveSettings<T>(settings)`** writes it.
   The file uses the format of UnityModManager's `ModSettings`, so either build reads the other's file.
+- **`ImportUserFiles()`** copies the player's files from the other build while this one has no settings file, and never
+  overwrites a file. Call it before the settings load.
+- **`RetireUmmCopy()`** renames the `Info.json` of the mod's UnityModManager copy, so that only the MelonLoader build runs.
 - **`Reload`** is `null` for a loader that cannot reload mods.
 
 ## File Locations
