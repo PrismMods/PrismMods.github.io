@@ -216,13 +216,13 @@
       {"text": "Place", "side": "right", "gap": 4},
       {"text": "Add to Shape Library", "side": "right"}
     ] },
-  "celestine/celestine-menu": { "crop": [499, 204, 1562, 1031], "marks": [
-      {"text": "Overview", "side": "right"},
-      {"text": "Prism", "side": "right"},
-      {"text": "Needs attention", "side": "right"},
-      {"text": "Open Mods folder", "side": "above", "gap": 2},
-      {"text": "Open log", "side": "right"},
-      {"text": "Menu key", "side": "right"}
+  "celestine/celestine-menu": { "crop": [175, 75, 1562, 1031], "marks": [
+      {"xy": [696, 194]},
+      {"xy": [636, 336]},
+      {"xy": [725, 624]},
+      {"xy": [652, 717]},
+      {"xy": [903, 762]},
+      {"xy": [670, 889]}
     ] },
   "quartz/main-menu": { "crop": [427, 240, 1707, 960], "marks": [
       {"text": "Search", "side": "left"},
