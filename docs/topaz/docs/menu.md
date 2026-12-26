@@ -17,7 +17,7 @@ Press the shortcut again to close the window.
 ![The settings menu, open on the Overlay page, with eight numbered parts](assets/menu.webp)
 
 1. The pages of the menu.
-2. **Search** finds a setting on any page.
+2. **Search** finds a setting on any page, and in the shared Prism settings.
 3. **Suggest** sends an idea to the developer. **Report** sends a problem; see
    [Report a Problem](troubleshooting.md#report-a-problem).
 4. The tabs of the page. These docs write a page and its tab as **Overlay → Display**.

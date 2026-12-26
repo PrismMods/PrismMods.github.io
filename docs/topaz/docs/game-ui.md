@@ -36,7 +36,8 @@ dimmed frame, so that you can place them without playing.
 
 The **Edit Positions** card shows the selected element as numbers. **Horizontal** and
 **Vertical** are the position of its middle, in percent of the screen from the bottom-left corner: `50` and `50` is the
-center. **Size** is 0.25 to 4. **Reset this element** returns it to its default place, and **Done** closes the editor.
+center. **Size** is 0.25 to 4, and **Rotation**, for elements that can turn, is 0° to 360°. **Reset this element**
+returns it to its default place, and **Done** closes the editor.
 
 **Game UI → Layout** can also reset every element of the game's interface at once: **Reset layout to Topaz defaults** or
 **Reset layout to game defaults**.
