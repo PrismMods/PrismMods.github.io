@@ -2934,10 +2934,6 @@ h3.reveal {
   animation: tour-rise 380ms var(--d) var(--out) backwards;
 }
 
-.tour-start.on .line {
-  animation: tour-line 700ms var(--out) backwards;
-}
-
 @keyframes tour-fade {
   from {
     opacity: 0;
@@ -2948,13 +2944,6 @@ h3.reveal {
   from {
     opacity: 0;
     transform: translateY(2.3%);
-  }
-}
-
-@keyframes tour-line {
-  from {
-    opacity: 0;
-    clip-path: inset(var(--t) 50% var(--b));
   }
 }
 
