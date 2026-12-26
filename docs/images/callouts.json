@@ -1,0 +1,264 @@
+{
+  "topaz/hub": {"width": 860},
+  "topaz/menu": { "marks": [
+      {"box": ["Overlay", "Misc"], "pad": [70, 26, 130, 26], "side": "right"},
+      {"text": "Search", "side": "right"},
+      {"box": ["Suggest", "Report"], "pad": [10, 8, 10, 8], "side": "below"},
+      {"box": ["Stats", "Display"], "pad": [28, 20, 28, 20], "side": "right"},
+      {"text": "The switch on the right turns the whole overlay on or off.", "side": "right", "dx": 900, "dy": -26},
+      {"text": "X-Accuracy", "side": "right"},
+      {"text": "›", "nth": 2, "side": "left", "gap": 4},
+      {"text": "Mod enabled", "side": "right"}
+    ] },
+  "topaz/preset": { "crop": {"from": "Edit hand preset", "to": "Add", "pad": [40, 20, 50, 30]}, "marks": [
+      {"text": "Rebind mode", "side": "right"},
+      {"text": "›", "nth": 0, "side": "left", "gap": 4},
+      {"text": "2", "side": "above", "gap": 8},
+      {"text": "＋ Add key", "nth": 0, "side": "right"},
+      {"text": "KPS", "side": "above", "gap": 8},
+      {"text": "Add row", "side": "right"}
+    ] },
+  "topaz/offset": {"width": 732},
+  "topaz/offset-target": {"width": 732},
+  "prismlib/settings-window": { "from": "prismlib/settings", "marks": [
+      {"box": ["General", "Shortcuts"], "pad": [24, 20, 60, 20], "side": "right"},
+      {"text": "Search settings…", "side": "right"},
+      {"text": "Show FPS", "side": "right"},
+      {"text": "Animation", "nth": 0, "side": "right"},
+      {"text": "PrismLib 1.1.4.0", "side": "right"}
+    ] },
+  "prismlib/debug-window": { "from": "prismlib/debug", "marks": [
+      {"box": ["MyMod · log", "Prism · patches"], "pad": [4, 4, 34, 4], "side": "right"},
+      {"xy": [1240, 304]},
+      {"text": "    6  12:05:48 Death at 63.2%", "side": "right"},
+      {"text": "#", "side": "above"},
+      {"text": "dbg", "side": "above"},
+      {"text": "Clear", "side": "above"},
+      {"text": "Open folder", "side": "above"}
+    ] },
+  "prismlib/update-toast": {"from": "prismlib/toast", "width": 760},
+  "prismlib/suite-shell": { "from": "topaz/menu", "marks": [
+      {"text": "v1.5.0", "side": "right"},
+      {"text": "Search", "side": "right"},
+      {"box": ["Suggest", "Report"], "pad": [10, 8, 10, 8], "side": "below"},
+      {"box": ["Overlay", "Misc"], "pad": [70, 26, 130, 26], "side": "right"},
+      {"box": ["Stats", "Display"], "pad": [28, 20, 28, 20], "side": "right"},
+      {"text": "Mod enabled", "side": "right"}
+    ] },
+  "facet/window": { "width": 960 },
+  "facet/rows-kinds": { "from": "facet/rows", "width": 1120, "marks": [
+      {"text": "Enabled", "side": "right"},
+      {"text": "Opacity", "side": "right"},
+      {"text": "Size", "side": "right"},
+      {"text": "Frame cap", "side": "right"},
+      {"text": "Display name", "side": "right"},
+      {"text": "Outline", "side": "right"},
+      {"text": "Toggle overlay", "side": "right"},
+      {"text": "Save folder", "side": "right"},
+      {"text": "Reset every setting", "side": "right"}
+    ] },
+  "facet/settings-window-main": { "from": "facet/settings-window", "width": 1520, "marks": [
+      {"text": "Search", "side": "right"},
+      {"text": "GENERAL", "side": "right"},
+      {"text": "Overlay", "side": "right"},
+      {"text": "Enabled", "side": "right"}
+    ] },
+  "facet/canvas-window": { "from": "facet/canvas", "marks": [
+      {"text": "LAYOUT", "side": "right"},
+      {"xy": [1220, 435]},
+      {"xy": [1500, 435], "dx": 50},
+      {"text": "100%", "side": "right"}
+    ] },
+  "celestine/client-home": { "from": "celestine/home", "marks": [
+      {"box": ["Home", "Settings"], "pad": [50, 14, 16, 14], "side": "left"},
+      {"text": "Report", "side": "below", "gap": 16},
+      {"text": "4 installed", "side": "right"},
+      {"text": "Play", "side": "right", "gap": 180},
+      {"text": "Update all", "side": "right", "gap": 60},
+      {"text": "Mod list updated just now", "side": "right"}
+    ] },
+  "celestine/client-browse": { "from": "celestine/browse", "marks": [
+      {"xy": [1160, 160]},
+      {"text": "Most downloaded", "side": "below", "gap": 2},
+      {"text": "Any compatibility", "side": "below", "gap": 2},
+      {"box": ["All", "Utility"], "pad": [30, 16, 40, 16], "side": "right"},
+      {"text": "Made for another game version. It may not work in yours.", "side": "right"},
+      {"text": "✓", "nth": 0, "side": "right"},
+      {"text": "Install…", "side": "left", "gap": 40}
+    ] },
+  "celestine/client-instances": { "from": "celestine/instances", "marks": [
+      {"text": "Active", "side": "left"},
+      {"text": "9 h 40 m · last played 3 hours ago", "side": "right"},
+      {"text": "Change branch", "side": "right", "gap": 36},
+      {"text": "Edit", "side": "left", "gap": 54},
+      {"text": "Add instance", "side": "right"}
+    ] },
+  "celestine/client-loader": { "from": "celestine/loader", "marks": [
+      {"text": "Current loader", "side": "right"},
+      {"text": "Switch", "side": "below", "gap": 24},
+      {"text": "Reinstall", "side": "below", "gap": 24},
+      {"text": "Uninstall", "side": "below", "gap": 24},
+      {"text": "Installation check", "side": "right"},
+      {"text": "Celestine settings", "side": "right"},
+      {"text": "Game", "side": "right"}
+    ] },
+  "facet/reorder-profiles": { "from": "facet/profiles", "width": 1040, "marks": [
+      {"text": "Main", "side": "below", "gap": 6},
+      {"text": "Night", "side": "below", "gap": 6},
+      {"text": "＋", "side": "below", "gap": 0}
+    ] },
+  "facet/menu-bar-edit": { "from": "facet/menus", "width": 1040 },
+  "facet/inspector-window": { "from": "facet/inspector", "marks": [
+      {"text": "CANVAS", "side": "right"},
+      {"text": "Selected", "side": "right"},
+      {"text": "Hue", "side": "right"}
+    ] },
+  "facet/theme-two-windows": { "from": "facet/themes", "width": 1368 },
+  "topaz/overlay": { "from": "topaz/overlay-play", "marks": [
+      {"box": ["Progress |", "Best |"], "pad": [14, 8, 215, 8], "side": "right"},
+      {"box": [["Perfect Combo", 0], ["26", 0]], "pad": [16, 6, 16, 6], "side": "right"},
+      {"box": ["BPM |", "TBPM |", "KPS |"], "pad": [50, 8, 90, 8], "side": "left"},
+      {"box": ["Back", "KPS"], "pad": [34, 14, 100, 34], "side": "right"},
+      {"box": ["TimingScale -", ["100%", 1]], "pad": [110, 8, 110, 82], "side": "right"},
+      {"xy": [1500, 1416]}
+    ] },
+  "topaz/edit-positions": { "marks": [
+      {"text": "Left Panel", "nth": 0, "side": "right", "dx": 10},
+      {"text": "Done", "side": "right"},
+      {"box": ["Game UI", "Results"], "pad": [8, 0, 50, 0], "side": "right"},
+      {"box": ["Horizontal", "Vertical"], "pad": [16, 8, 345, 8], "side": "right"},
+      {"text": "Reset this element", "side": "right", "gap": 10}
+    ] },
+  "sapphire/editor-overview": { "marks": [
+      {"text": "?", "side": "right"},
+      {"text": "Events", "side": "right", "gap": 8},
+      {"text": "Event settings", "side": "right", "gap": 8},
+      {"text": "EVENTS", "side": "left"},
+      {"text": "NO FAIL", "side": "above", "gap": 2}
+    ] },
+  "sapphire/timeline": { "crop": [960, 1140, 1600, 300], "marks": [
+      {"text": "EVENTS", "side": "below", "gap": 8},
+      {"text": "Select", "side": "below", "gap": 8},
+      {"text": "NORMAL", "side": "below", "gap": 8},
+      {"text": "NO FAIL", "side": "below", "gap": 8},
+      {"text": "AUTO", "side": "below", "gap": 8}
+    ] },
+  "sapphire/timeline-lanes": { "from": "sapphire/timeline", "crop": [0, 1140, 1000, 300], "dot": 13, "marks": [
+      {"text": "VFX", "nth": 1, "side": "right"},
+      {"text": "Move Camera", "nth": 3, "side": "right", "dx": 30}
+    ] },
+  "sapphire/event-panel": { "crop": [2080, 53, 480, 390], "dot": 13, "marks": [
+      {"text": "Edit", "side": "left", "gap": 6},
+      {"text": "Copy", "side": "left", "gap": 6},
+      {"text": "Delete", "side": "left", "gap": 6},
+      {"text": "+ Folder", "side": "left", "gap": 6},
+      {"text": "View: List", "side": "left", "gap": 14}
+    ] },
+  "sapphire/select-events": { "crop": [560, 560, 1500, 698], "marks": [
+      {"text": "All types  ▾", "side": "above", "gap": 16},
+      {"text": "Group", "side": "above", "gap": 16},
+      {"text": "Edit", "side": "above", "gap": 16},
+      {"text": "Copy", "side": "above", "gap": 16},
+      {"text": "Delete", "side": "above", "gap": 16},
+      {"text": "Done", "side": "above", "gap": 16}
+    ] },
+  "sapphire/multitrack": { "crop": [470, 80, 1390, 1190], "marks": [
+      {"text": "Advanced", "side": "right"},
+      {"text": "Back to main", "side": "right", "gap": 4},
+      {"text": "Press its hits on the main track", "side": "right"},
+      {"text": "Fingers per tapped hold", "side": "right", "dx": 60}
+    ] },
+  "sapphire/hz-tool": { "crop": [500, 204, 1140, 786], "marks": [
+      {"text": "Frequency (Hz)", "side": "left"},
+      {"text": "Actual Hz", "side": "left"},
+      {"text": "Tile angle", "side": "left"},
+      {"text": "Shape BPM", "side": "left"},
+      {"text": "Base BPM", "side": "left"},
+      {"text": "Duration (beats)", "side": "left"},
+      {"text": "Place", "side": "left"}
+    ] },
+  "sapphire/shape-library": { "crop": [913, 233, 867, 450], "dot": 15, "marks": [
+      {"text": "Curves", "side": "right"},
+      {"text": "Insert", "side": "below"},
+      {"text": "Rotate", "side": "below"},
+      {"text": "+ Shape", "side": "below"}
+    ] },
+  "sapphire/audio-window": { "crop": [530, 218, 833, 550], "dot": 13, "marks": [
+      {"text": "Re-analyse", "side": "left"},
+      {"text": "Click", "nth": 0, "side": "above", "gap": 5},
+      {"text": "Suggest offset", "side": "left"},
+      {"text": "Use", "side": "above", "gap": 0},
+      {"text": "Seed", "side": "above", "gap": 0},
+      {"text": "Chart", "side": "above", "gap": 0},
+      {"text": "Helper", "side": "above", "gap": 0},
+      {"text": "Tempo", "side": "above", "gap": 0}
+    ] },
+  "sapphire/filter-manager": { "crop": [0, 53, 480, 640], "dot": 13, "marks": [
+      {"text": "◉ Preview", "side": "right"},
+      {"text": "Pictures", "side": "right"},
+      {"text": "+ New filter event", "side": "right"},
+      {"text": "Search filters by name, look or setting", "side": "right"},
+      {"text": "★ Favorites", "side": "right", "gap": 0},
+      {"text": "Recent", "side": "right", "gap": 0}
+    ] },
+  "sapphire/decoration-browser": { "crop": [0, 53, 613, 420], "dot": 13, "marks": [
+      {"text": "Search decorations", "side": "right"},
+      {"text": "+ Decoration  ▾", "side": "left", "gap": 6},
+      {"text": "View: Icons", "side": "left", "gap": 10},
+      {"text": "Group by tags: on", "side": "left", "gap": 4},
+      {"text": "Names: file", "side": "left", "gap": 6},
+      {"text": "New folder", "side": "left", "gap": 10},
+      {"text": "Move to  ▾", "side": "left", "gap": 6}
+    ] },
+  "sapphire/angle-pad": { "crop": [1000, 1226, 560, 180], "dot": 13, "marks": [
+      {"text": "?", "nth": 1, "side": "above", "gap": 0},
+      {"text": "(90t 90)*4", "side": "right"},
+      {"text": "Place", "side": "right", "gap": 4},
+      {"text": "Add to Shape Library", "side": "right"}
+    ] },
+  "celestine/celestine-menu": { "crop": [499, 204, 1562, 1031], "marks": [
+      {"text": "Overview", "side": "right"},
+      {"text": "Prism", "side": "right"},
+      {"text": "Needs attention", "side": "right"},
+      {"text": "Open Mods folder", "side": "above", "gap": 2},
+      {"text": "Open log", "side": "right"},
+      {"text": "Menu key", "side": "right"}
+    ] },
+  "quartz/main-menu": { "crop": [427, 240, 1707, 960], "marks": [
+      {"text": "Search", "side": "left"},
+      {"text": "Home", "nth": 0, "side": "right"},
+      {"text": "Features", "side": "right"},
+      {"text": "Settings", "side": "right"}
+    ] },
+  "quartz/panels-page": { "crop": [427, 23, 1707, 1160], "marks": [
+      {"text": "Create Panel", "side": "right"},
+      {"text": "Panel Name", "side": "right"},
+      {"text": "+ Add Stat", "side": "right"},
+      {"text": "Setting", "nth": 0, "side": "left", "gap": 96},
+      {"text": "Anchor: Closest", "side": "right"}
+    ] },
+  "quartz/key-viewer-quick": { "crop": [427, 23, 1707, 1394], "marks": [
+      {"text": "1. Layout", "side": "right"},
+      {"text": "2. Keys", "side": "right"},
+      {"text": "3. Look", "side": "right"},
+      {"text": "Your Layout: press your keys to try it", "side": "right"},
+      {"text": "Customize Layout…", "side": "left"}
+    ] },
+  "quartz/key-viewer-editor": { "crop": [203, 51, 2153, 1337], "marks": [
+      {"text": "Back to Quick Setup", "side": "left"},
+      {"text": "Element", "side": "left"},
+      {"xy": [380, 1358]},
+      {"xy": [715, 1358]},
+      {"xy": [954, 1358]},
+      {"xy": [1299, 1358]},
+      {"xy": [2228, 1358]}
+    ] },
+  "quartz/reorganize-hub": { "marks": [
+      {"xy": [1850, 190]},
+      {"xy": [1456, 756]},
+      {"xy": [1456, 829]},
+      {"xy": [1456, 901]},
+      {"xy": [1456, 974]},
+      {"xy": [905, 1135]}
+    ] }
+}
