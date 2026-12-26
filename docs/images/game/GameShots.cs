@@ -59,7 +59,7 @@ public sealed partial class Bench
             try { Patch(); } catch (Exception e) { Say("patch: " + e); }
             yield return Guard("start", Until(() => ADOBase.sceneName == "scnLevelSelect" && scrController.instance != null, 90f), 95f);
             yield return new WaitForSecondsRealtime(4f);
-            yield return _run == "loader" ? Loader() : _run == "quartz" ? Quartz() : _run == "quartz-next" ? QuartzNext() : Mods();
+            yield return _run == "quartz" ? Quartz() : _run == "quartz-next" ? QuartzNext() : Mods();
             Say("done");
             Leave();
         }
@@ -110,11 +110,6 @@ public sealed partial class Bench
         static object Wait(float s) => new WaitForSecondsRealtime(s);
 
         // ── the runs ─────────────────────────────────────────────────────
-
-        IEnumerator Loader()
-        {
-            yield return One("celestine/celestine-menu", CelestineMenu(T("Celestine.Core", "Celestine.MenuBehaviour")));
-        }
 
         // The released menu.
         IEnumerator Quartz()
@@ -184,16 +179,7 @@ public sealed partial class Bench
 
         static void Try(string what, Action a) { try { a(); } catch (Exception e) { Say(what + ": " + ((e as TargetInvocationException)?.InnerException ?? e)); } }
 
-        // ── Celestine and Quartz ─────────────────────────────────────────
-
-        IEnumerator CelestineMenu(Type menu)
-        {
-            object m = Get(menu, "Current");
-            if (!(bool)Get(m, "_visible")) Call(m, "Toggle");
-            Set(m, "_noticeOff", true);   // the notice about the broken mod lies over the window's corner
-            yield return Wait(2f);
-            yield return Shoot("celestine/celestine-menu", () => (Rect)Get(m, "_rect"));
-        }
+        // ── Quartz ────────────────────────────────────────────────────────
 
         static Type Q(string type) => T("QuartzUmm", "Quartz." + type);
 
@@ -585,7 +571,6 @@ public sealed partial class Bench
         {
             string home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
             foreach (var t in FindObjectsByType<TMP_Text>(FindObjectsSortMode.None)) if (t.text != null && t.text.Contains(home)) t.text = t.text.Replace(home, "/Users/player");
-            _imgui.Clear();
             yield return new WaitForEndOfFrame();
             var shot = ScreenCapture.CaptureScreenshotAsTexture();
             int w = shot.width, h = shot.height;
@@ -598,7 +583,7 @@ public sealed partial class Bench
             Rect? win = null;
             try { if (window != null) win = window(); } catch (Exception e) { Say("window of " + file + ": " + e.Message); }
             var screen = new Rect(0, 0, w, h);
-            var texts = Toolkit().Concat(Canvases()).Concat(_imgui).Where(t => t.at.width > 1f && t.at.height > 1f && screen.Contains(t.at.center)).ToList();
+            var texts = Toolkit().Concat(Canvases()).Where(t => t.at.width > 1f && t.at.height > 1f && screen.Contains(t.at.center)).ToList();
             if (win is Rect r) texts = texts.OrderBy(t => r.Contains(t.at.center) ? 0 : 1).ToList();
             Func<Rect, string> list = b => string.Join(",", new[] { b.x, b.y, b.width, b.height }.Select(v => Mathf.RoundToInt(v).ToString()));
             // Buttons without a word on them, by their name in the mod.
@@ -674,8 +659,6 @@ public sealed partial class Bench
         // ── what the pictures need from the game ─────────────────────────
 
         static int _press; static KeyCode _key;
-        static readonly List<(string text, Rect at)> _imgui = new List<(string, Rect)>();
-        static bool _measuring;
 
         static void Patch()
         {
@@ -687,9 +670,6 @@ public sealed partial class Bench
             // The player's mouse, so that nothing lies under it.
             h.Patch(AccessTools.PropertyGetter(typeof(Input), "mousePosition"), postfix: mine(nameof(Away3)));
             h.Patch(AccessTools.PropertyGetter(typeof(UnityEngine.EventSystems.BaseInput), "mousePosition"), postfix: mine(nameof(Away2)));
-            if (_run != "loader") return;
-            foreach (var m in typeof(GUIStyle).GetMethods(Any).Where(m => (m.Name == "Internal_Draw" || m.Name == "Internal_Draw2") && m.GetParameters()[1].ParameterType == typeof(GUIContent)))
-                h.Patch(m, mine(nameof(Drawn)));
         }
 
         static void AddCount(ButtonState state, ref int __result) { if ((int)state == 0 && Time.frameCount == _press) __result++; }
@@ -700,26 +680,5 @@ public sealed partial class Bench
         {
             if ((int)__1 == 0 && Time.frameCount == _press) __0.Add(new AnyKeyCode(_key, typeof(KeyCode), (a, b) => Equals(a, b)));
         }
-
-        // The loader's menu is drawn afresh each frame; its texts are noted as they are drawn.
-        static void Drawn(GUIStyle __instance, Rect __0, GUIContent __1)
-        {
-            if (_measuring || __1 == null || string.IsNullOrEmpty(__1.text) || Event.current == null || Event.current.type != EventType.Repaint) return;
-            _measuring = true;
-            try
-            {
-                var size = __instance.CalcSize(__1); var pad = __instance.padding;
-                size.x -= pad.horizontal; size.y -= pad.vertical;
-                float wide = Mathf.Min(size.x, __0.width), x = __0.x + pad.left, y = __0.y + pad.top + Mathf.Max(0f, (__0.height - pad.vertical - size.y) / 2f);
-                string a = __instance.alignment.ToString();
-                if (a.EndsWith("Center")) x = __0.center.x - wide / 2f; else if (a.EndsWith("Right")) x = __0.xMax - pad.right - wide;
-                Vector2 lo = Unclip(new Vector2(x, y)), hi = Unclip(new Vector2(x + wide, y + size.y));
-                _imgui.Add((__1.text, Rect.MinMaxRect(lo.x, lo.y, hi.x, hi.y)));
-            }
-            finally { _measuring = false; }
-        }
-
-        static readonly MethodInfo _unclip = AccessTools.Method(typeof(GUI).Assembly.GetType("UnityEngine.GUIClip"), "Unclip", new[] { typeof(Vector2) });
-        static Vector2 Unclip(Vector2 v) => GUI.matrix.MultiplyPoint((Vector2)_unclip.Invoke(null, new object[] { v }));
     }
 }

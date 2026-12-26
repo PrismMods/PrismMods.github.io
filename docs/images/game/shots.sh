@@ -1,6 +1,6 @@
 #!/bin/bash
-# Takes the in-game pictures: ./shots.sh [mods|quartz|quartz-next|loader] [picture ...]
-#   no argument: mods (Topaz and Sapphire), quartz and loader (Celestine's menu), every picture.
+# Takes the in-game pictures: ./shots.sh [mods|quartz|quartz-next] [picture ...]
+#   no argument: mods (Topaz and Sapphire) and quartz, every picture.
 #   QUARTZ=<folder of a built Quartz mod> takes the place of the installed Quartz, in the quartz runs only.
 #   quartz is the released menu, quartz-next the one on Quartz's facet-preview branch.
 #   ./shots.sh restore   puts the player's files back after a run that was cut off (each run does it by itself)
@@ -66,12 +66,10 @@ build() {
     for d in "$m"/*.dll; do refs+=("-r:$d"); done
     csc -nologo -nostdlib -noconfig -langversion:latest -target:library -nowarn:0618,0436,1701,1702 -out:"$WORK/DocsShots.dll" \
         "${refs[@]}" "-r:$G/celestine/UnityModManager.dll" "-r:$G/celestine/0Harmony.dll" "$HERE/GameShots.cs" "$HERE/../Bench.cs" || exit 1
-    echo 'public static class Broken { public static bool Load(object entry) { throw new System.Exception("This example fails on purpose"); } }' > "$WORK/Broken.cs"
-    csc -nologo -nostdlib -noconfig -target:library -out:"$WORK/BrokenExample.dll" "-r:$m/mscorlib.dll" "$WORK/Broken.cs" || exit 1
     python3 "$HERE/level.py" "$WORK/level" || exit 1
 }
 
-run() {   # run <mods|quartz|quartz-next|loader> [picture ...]
+run() {   # run <mods|quartz|quartz-next> [picture ...]
     local name="$1" d; shift
     if pgrep -fl 'target/(debug|release)/cp-'; then echo "another game is open: try again later"; return 1; fi
     "$LAUNCH" check || return $?
@@ -95,10 +93,7 @@ run() {   # run <mods|quartz|quartz-next|loader> [picture ...]
     case "$name" in quartz*) [ -z "${QUARTZ:-}" ] || rsync -a "$QUARTZ/" "$m/Quartz/" ;; esac
     [ ! -d "$m/Sapphire" ] || echo '<?xml version="1.0"?><Settings><AutoCheckUpdates>false</AutoCheckUpdates></Settings>' > "$m/Sapphire/Settings.xml"
     [ ! -d "$m/Quartz" ] || echo '{"IsFirstRun":false,"TourDone":true,"PageTips":false,"Language":"en-US","LanguageAutoDetected":true}' > "$m/Quartz/UserData/Settings.json"
-    if [ "$name" = loader ]; then   # and a mod that fails, for the list of those
-        mkdir "$m/BrokenExample"; cp "$WORK/BrokenExample.dll" "$m/BrokenExample/"
-        echo '{"Id":"BrokenExample","DisplayName":"Broken example","Author":"Example","Version":"1.0.0","ManagerVersion":"0.27.0","AssemblyName":"BrokenExample.dll","EntryMethod":"Broken.Load"}' > "$m/BrokenExample/Info.json"
-    else echo '{"openOnStart":false}' > "$G/celestine/Settings/client.json"; fi
+    echo '{"openOnStart":false}' > "$G/celestine/Settings/client.json"
     mkdir "$m/DocsShots"; cp "$WORK/DocsShots.dll" "$m/DocsShots/"
     echo '{"Id":"DocsShots","DisplayName":"Example mod","Author":"Example","Version":"1.0.0","ManagerVersion":"0.27.0","AssemblyName":"DocsShots.dll","EntryMethod":"DocsShots.Main.Load"}' > "$m/DocsShots/Info.json"
     { echo "${OUT:-$HERE/../clean}"; echo "$back/shots.log"; echo "$WORK/level/example.adofai"; echo "$name"; [ $# = 0 ] || printf '%s\n' "$@"; } > "$m/DocsShots/run.txt"
@@ -117,7 +112,7 @@ run() {   # run <mods|quartz|quartz-next|loader> [picture ...]
 
 case "${1:-all}" in
 restore) restore ;;
-all) build; run mods && run quartz && run loader ;;
-mods|quartz|quartz-next|loader) build; run "$@" ;;
+all) build; run mods && run quartz ;;
+mods|quartz|quartz-next) build; run "$@" ;;
 *) sed -n '2,9p' "$0"; exit 1 ;;
 esac
