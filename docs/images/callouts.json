@@ -260,5 +260,12 @@
       {"xy": [1456, 901]},
       {"xy": [1456, 974]},
       {"xy": [905, 1135]}
-    ] }
+    ] },
+  "page/home": { "width": 1920 },
+  "page/browse": { "width": 1920 },
+  "page/installed": { "width": 1920 },
+  "page/loader": { "width": 1920 },
+  "page/celestine-load": { "width": 1920 },
+  "page/celestine-menu": { "width": 1920 },
+  "page/celestine-crash": { "width": 1920 }
 }

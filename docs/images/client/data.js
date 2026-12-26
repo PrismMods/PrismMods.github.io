@@ -31,6 +31,7 @@
       profiles: { [g.steamId]: { active: 'Default', names: ['Default', 'Practice'] } }, branches: g.branches.filter((b) => !b.private), keep: false,
       playtime: { overall: 151200, untracked: 116400, instances: { steam: { seconds: 34800, last: ago(3 * 3600e3) } } } }),
   };
+  window.answersFor?.(answers, { entry, mod, prism, ago, day });   // page.js
   const ops = {}, amm = webkit.messageHandlers.amm, post = amm.postMessage, receive = window.amm.receive;
   amm.postMessage = (json) => { const m = JSON.parse(json); ops[m.id] = m.op; post(json); };
   window.amm.receive = (m) => receive(m.event === 'hello' ? { ...m, version: '3.0.1.0' } : m.ok && answers[ops[m.id]] ? { ...m, data: answers[ops[m.id]](m.data) } : m);

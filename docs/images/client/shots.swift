@@ -1,10 +1,17 @@
 // Opens Celestine Client's own page in a web view of the app's size and saves each picture with the place of its texts.
+// With "page" as the third argument: the pictures of the Celestine page, 960 by 600.
 import AppKit
 import WebKit
 
 let web = URL(fileURLWithPath: CommandLine.arguments[1]), out = URL(fileURLWithPath: CommandLine.arguments[2])
+let page = CommandLine.arguments.dropFirst(3).first == "page", wide: CGFloat = page ? 960 : 1000
 // name, window height, what to do first
-let shots: [(String, CGFloat, String)] = [
+let shots: [(String, CGFloat, String)] = page ? [
+    ("home", 600, "openTab('home')"),
+    ("browse", 600, "openTab('browse')"),
+    ("installed", 600, "openTab('installed')"),
+    ("loader", 600, "openTab('loader')"),
+] : [
     ("home", 620, "openTab('home')"),
     ("browse", 620, "openTab('browse')"),
     ("instances", 620, "openTab('adofai')"),
@@ -36,7 +43,7 @@ addEventListener('DOMContentLoaded', () => { const s = document.createElement('s
 @MainActor func run() async throws {
     let setup = WKWebViewConfiguration()
     setup.userContentController.addUserScript(WKUserScript(source: still, injectionTime: .atDocumentStart, forMainFrameOnly: true))
-    let view = WKWebView(frame: NSRect(x: 0, y: 0, width: 1000, height: 620), configuration: setup)
+    let view = WKWebView(frame: NSRect(x: 0, y: 0, width: wide, height: shots[0].1), configuration: setup)
     view.appearance = NSAppearance(named: .darkAqua)
     let window = NSWindow(contentRect: view.frame, styleMask: [.borderless], backing: .buffered, defer: false)
     window.appearance = view.appearance
@@ -44,11 +51,11 @@ addEventListener('DOMContentLoaded', () => { const s = document.createElement('s
     view.loadFileURL(URL(string: "?mock=celestine", relativeTo: web.appendingPathComponent("index.html"))!, allowingReadAccessTo: web)
     try await Task.sleep(for: .seconds(4))
     for (name, height, script) in shots {
-        window.setContentSize(NSSize(width: 1000, height: height))
+        window.setContentSize(NSSize(width: wide, height: height))
         _ = try await view.evaluateJavaScript(script + "; document.activeElement?.blur(); 0")
         try await Task.sleep(for: .seconds(2))
         let c = WKSnapshotConfiguration()
-        c.snapshotWidth = NSNumber(value: 2000 / (NSScreen.main?.backingScaleFactor ?? 1))
+        c.snapshotWidth = NSNumber(value: 2 * wide / (NSScreen.main?.backingScaleFactor ?? 1))
         let image = try await view.takeSnapshot(configuration: c)
         let png = NSBitmapImageRep(data: image.tiffRepresentation!)!.representation(using: .png, properties: [:])!
         try png.write(to: out.appendingPathComponent(name + ".png"))

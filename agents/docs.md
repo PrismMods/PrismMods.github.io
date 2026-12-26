@@ -145,14 +145,18 @@ personal data (Steam name, home folder, webcam picture).
 |---|---|
 | `Bench.cs`, `Shots.<Mod>.cs` | the code that draws the windows in Unity's Play mode, and which windows |
 | `render.sh <mod> <version>` | draws the clean pictures into `clean/<mod>/`, each with a `.json` of where every text stands |
-| `client/render.sh` | draws the pictures of Celestine Client from its own web interface with sample data, on macOS |
+| `client/render.sh [page]` | draws the pictures of Celestine Client from its own web interface with sample data, on macOS; `page`: those of the Celestine page |
+| `loader/render.sh <version>` | draws the loading screen, menu and crash notice of Celestine for the Celestine page, in a small Unity player that opens for a few seconds |
 | `game/shots.sh [run]` | takes the pictures that need the game, with copies of the mods and default settings; puts the player's files back and proves it |
 | `callouts.json` | for each picture: the clean picture, the crop and the numbered callouts |
-| `callouts.py [name…]` | adds the numbers and writes the WebP files into the sets' `docs/assets/` |
+| `callouts.py [name…]` | adds the numbers and writes the WebP files into the sets' `docs/assets/`, and `page/…` without numbers into `celestine/app/` |
 | `clean/` | the clean pictures, committed so that a callout can change without Unity |
 
 After an interface change, run `render.sh` for the mod, then `callouts.py`. A callout names the text it stands beside, so
 it moves with the interface; `callouts.py` fails when that text is gone.
+
+The tour on the Celestine page marks fixed places in its pictures. After those pictures change, compare the frames, lines and
+notes in `celestine/index.html` with them, in both languages.
 
 **On the page.** The picture stands directly under the heading it belongs to, or under the page's introduction, with alt
 text that says what it shows.

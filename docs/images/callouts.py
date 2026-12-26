@@ -86,8 +86,8 @@ def make(name, spec):
     im.alpha_composite(top.resize(im.size, Image.LANCZOS))
 
     docs, file = name.split("/")
-    # QuartzWebsite is a repo of its own beside this one.
-    out = os.path.join(HERE, "../../../Quartz/QuartzWebsite/docs/assets") if docs == "quartz" else os.path.join(HERE, "..", docs, "docs", "assets")
+    # QuartzWebsite is a repo of its own beside this one; "page" is the Celestine page.
+    out = os.path.join(HERE, {"quartz": "../../../Quartz/QuartzWebsite/docs/assets", "page": "../../celestine/app"}.get(docs, f"../{docs}/docs/assets"))
     path = os.path.normpath(os.path.join(out, file + ".webp"))
     im.convert("RGB").save(path, "WEBP", quality=88, method=6)
     print(f"{os.path.relpath(path, os.path.join(HERE, '../..'))}  {im.width}x{im.height}  {os.path.getsize(path) // 1024} KB")
