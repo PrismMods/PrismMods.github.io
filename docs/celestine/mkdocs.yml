@@ -43,6 +43,13 @@ theme:
 extra_css:
   - stylesheets/prism.css
 
+# The address of a removed page. Naming a plugin drops the default one, so search is named too.
+plugins:
+  - search
+  - redirects:
+      redirect_maps:
+        whats-new.md: https://github.com/PrismMods/CelestineClient/releases
+
 markdown_extensions:
   - admonition
   - attr_list
@@ -63,17 +70,16 @@ extra:
 
 nav:
   - Overview: index.md
-  - Getting started:
+  - Getting Started:
       - Install: install.md
-      - Play the game: playing.md
+      - Play the Game: playing.md
       - Troubleshooting: troubleshooting.md
   - Mods:
-      - Find and install mods: browse.md
-      - Manage installed mods: installed.md
-      - Mod loaders: loaders.md
-      - Instances and profiles: instances.md
+      - Find and Install Mods: browse.md
+      - Manage Installed Mods: installed.md
+      - Mod Loaders: loaders.md
+      - Instances and Profiles: instances.md
   - Reference:
       - Settings: settings.md
-      - Command line: cli.md
-      - Celestine loader: celestine.md
-      - Release notes: whats-new.md
+      - Command Line: cli.md
+      - Celestine Loader: celestine.md

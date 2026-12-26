@@ -23,7 +23,8 @@ docs() {
   mv "docs/$1/site" "$2"
   find "$2" -name '*.html' -exec perl -0pi -e \
     's|(?=<form class="md-header__option" data-md-component="palette">)|<a class="prism-home" href="/" title="PrismMods homepage"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5M4 6.5V13h8V6.5"/></svg>Home</a><a class="prism-home" href="/docs/" title="All PrismMods docs"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 4.5C6.5 3.4 4.5 3 2.5 3v9c2 0 4 .4 5.5 1.5 1.5-1.1 3.5-1.5 5.5-1.5V3c-2 0-4 .4-5.5 1.5Zm0 0v9"/></svg>Docs</a>|' {} +
-  [ -z "$(find "$2" -name '*.html' -exec grep -L prism-home {} +)" ] || { echo "a $1 docs page has no Home button: the theme's header changed" >&2; exit 1; }
+  # A redirect from an old address has no header, and forwards at once.
+  [ -z "$(find "$2" -name '*.html' ! -exec grep -q 'http-equiv="refresh"' {} \; -exec grep -L prism-home {} +)" ] || { echo "a $1 docs page has no Home button: the theme's header changed" >&2; exit 1; }
 }
 
 # A mod's docs live under its page; the libraries' under the docs home, which picks between them.

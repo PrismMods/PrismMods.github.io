@@ -1,29 +1,23 @@
-# Command line
+# Command Line
 
-`cmm` is the command-line tool of Celestine Client, for macOS and Linux. It installs mod loaders and mods,
-and manages them like the app does: the app, the terminal menu and `cmm` all work on the same game folder,
-mod loader and mods. Use it when you prefer a terminal, or to run a task in a script. To install it, see
-[Install the command line](install.md#install-the-command-line).
+`cmm` is the command-line tool of Celestine Client, for macOS and Linux. It works on the same game folder,
+mod loader and mods as the app. To install it, see
+[Install the Command Line](install.md#install-the-command-line).
 
-## Run a command
+## Run a Command
 
-Open a terminal (on macOS, **Applications → Utilities → Terminal**), type `cmm`, a space and the command,
-and press `Return`. For example, `cmm status` shows the game folder, the mod loader and the number of mods.
+Open a terminal (on macOS, **Applications → Utilities → Terminal**), type `cmm` and the command, and press
+`Return`. A command that changes something asks first, with `[y/N]`: type `y` and press `Return` to go
+ahead. `-y` answers yes in advance, and `-h` or `cmm help` shows the commands.
 
-A command that changes something asks first, with a question that ends in `[y/N]`. Type `y` and press
-`Return` to go ahead; anything else cancels. Add `-y` to a command to answer yes without a question. `cmm
-help`, or `-h` after a command, shows the list of commands.
+## Command Reference
 
-## Command reference
+### Mod Loader Commands
 
-These are the commands as `cmm help` lists them.
-
-### Mod loader commands
-
-| Command | What it does |
+| Command | Purpose |
 |---|---|
 | `cmm install` | Installs the default mod loader, or shows what is installed. |
-| `cmm install --<loader>` | Installs that mod loader. See [Mod loader names](#mod-loader-names). |
+| `cmm install --<loader>` | Installs that mod loader. See [Mod Loader Names](#mod-loader-names). |
 | `cmm reinstall` | Reinstalls the current mod loader. |
 | `cmm reinstall --<loader>` | Switches to another mod loader. Your mods stay, and `cmm` offers to move them. |
 | `cmm reinstall --dry-run` | Shows the steps of the reinstall without making them. |
@@ -33,9 +27,9 @@ These are the commands as `cmm help` lists them.
 | `cmm doctor` | Checks the installation, like the **Installation check** in the app. |
 | `cmm doctor --fix` | Checks the installation and repairs what it can. |
 
-### Mod commands
+### Mod Commands
 
-| Command | What it does |
+| Command | Purpose |
 |---|---|
 | `cmm list`, or `cmm -l` | Lists the installed mods. |
 | `cmm search [<text>]`, or `cmm -s [<text>]` | Searches the mod list. Without text, lists every mod with its versions and game versions. |
@@ -52,9 +46,9 @@ These are the commands as `cmm help` lists them.
 A **slug** is the short name by which the mod list identifies a mod, such as `topaz`. `cmm search` shows
 it in its first column.
 
-### History and queue commands
+### History and Queue Commands
 
-| Command | What it does |
+| Command | Purpose |
 |---|---|
 | `cmm history` | Lists the changes that can be undone, numbered, newest first. |
 | `cmm revert <number>` | Undoes the change with that number from `cmm history`, and every change after it. |
@@ -62,25 +56,26 @@ it in its first column.
 | `cmm pending apply` | Applies them. |
 | `cmm pending apply --wait` | Waits for the game to close, then applies them. |
 | `cmm pending apply --restart` | Closes the game, applies them, and starts the game again. |
-| `cmm pending clear` | Discards them. |
+| `cmm pending cancel <number>` | Discards one of them. |
+| `cmm pending clear` | Discards them all. |
 | `cmm quit` | Quits the game. |
 
-While the game runs, a command that changes mods does not run at once. It says **ADOFAI is running, so
-this waits**, adds the change to the queue, and tells you how to apply it.
+While the game runs, a command that changes mods says **ADOFAI is running, so this waits**, and queues the
+change.
 
-### Other commands
+### Other Commands
 
-| Command | What it does |
+| Command | Purpose |
 |---|---|
-| `cmm report` | Sends a problem report. See [Send a problem report](troubleshooting.md#send-a-problem-report). |
+| `cmm report` | Sends a problem report. See [Send a Problem Report](troubleshooting.md#send-a-problem-report). |
 | `cmm report --note <text> --discord <name>` | Adds your description of the problem, and your Discord name for a reply. |
 | `cmm update` | Updates `cmm`, the terminal menu and the app to the newest release. |
-| `cmm auto-update [on\|off]` | Shows or sets automatic updates. When on, `cmm` checks once a day, before a command. On by default. |
+| `cmm auto-update`, with `on` or `off` | Shows or sets automatic updates. When on, `cmm` checks once a day, before a command. On by default. |
 | `cmm tui`, or `cmmtui` | Opens the terminal menu. |
 | `cmmgui` | Opens the Celestine Client app. |
 | `cmm help` | Shows the list of commands. |
 
-### Mod loader names
+### Mod Loader Names
 
 | Name | Mod loader |
 |---|---|
@@ -88,42 +83,29 @@ this waits**, adds the change to the queue, and tells you how to apply it.
 | `ml` | MelonLoader |
 | `neoumm` | NeoUMM |
 | `native` | Unity Mod Manager, native |
-| `umm`, or `rosetta` | Unity Mod Manager with the classic patch. Only an Apple Silicon Mac runs it under Rosetta. |
+| `umm`, or `rosetta` | Unity Mod Manager with the classic patch. |
 
-On Linux, `cmm` supports Celestine, MelonLoader, NeoUMM and `umm`. The `umm` method on Linux requires `mono`
-and `expect`, for example `sudo apt install mono-complete expect` on Debian and Ubuntu. On macOS, `cmm`
-installs the programs it needs, such as `mono`, `expect` and `wget`, with Homebrew.
+On Linux, `cmm` supports `celestine`, `ml`, `neoumm` and `umm`; `umm` needs
+[`mono` and `expect`](loaders.md#additional-requirements). On macOS, `cmm` installs the programs that it
+needs with Homebrew.
 
 ## Example: Install Celestine and Topaz with cmm
 
-1. Run `cmm status`.
-   `cmm` shows the game folder after `Game:`, the game version after `Version:`, and `Loader: none`.
-2. Run `cmm install --celestine`.
-   `cmm` installs Celestine. If Steam is open, `cmm` asks **Steam has to close to save the launch options.
-   Close and reopen it now? [y/N]**.
-3. Type `y` and press `Return`.
-   Steam closes and opens again. `cmm` says **Celestine installed.** `cmm status` now shows
-   `Loader: Celestine` with its version.
-4. Run `cmm search topaz`.
-   `cmm` prints a table with the columns `SLUG`, `VERSION`, `GAME`, `LOADERS`, `SOURCE` and `NAME`. The
-   first column of the Topaz row says `topaz`.
-5. Run `cmm install --mod topaz`.
-   `cmm` says **Installing: topaz**, downloads Topaz and installs it.
-6. Run `cmm list`.
-   The list shows Topaz with its version, the folder it is in, and the list it came from.
+1. Run `cmm install --celestine`.
+   If Steam is open, `cmm` asks **Steam has to close to save the launch options. Close and reopen it now?
+   [y/N]**.
+2. Type `y` and press `Return`.
+   `cmm` says **Celestine installed.**
+3. Run `cmm install --mod topaz`.
+   `cmm` downloads and installs Topaz.
+4. Run `cmm list`.
+   The list shows Topaz.
 
-To undo the installation of Topaz, run `cmm history`, find the number of that change, and run
-`cmm revert` with the number.
+## Terminal Menu
 
-## Terminal menu
+`cmmtui` opens a menu in the terminal. Each item shows its key; press that key to choose the item.
 
-`cmmtui` opens a menu in the terminal. Each item has a key: **Show status** (`S`), **Install loader**
-(`i`), **Reinstall loader** (`R`), **Uninstall loader** (`U`), **Set default method** (`d`), **List
-installed mods** (`l`), **Search & install mods** (`s`), **Remove mods** (`r`), **Upgrade mods** (`u`),
-**Check for updates** (`c`) and **Quit** (`q`). Press the key of an item to choose it.
+## Command-Line Settings
 
-## Command-line settings
-
-`cmm` keeps its settings, such as the default mod loader and automatic updates, in the `.config/amm`
-folder in your home folder. To turn automatic updates off for one command only, set the environment
-variable `CMM_NO_AUTO_UPDATE=1`.
+`cmm` keeps its settings in the `.config/amm` folder in your home folder. To turn automatic updates off for
+one command, set the environment variable `CMM_NO_AUTO_UPDATE=1`.
