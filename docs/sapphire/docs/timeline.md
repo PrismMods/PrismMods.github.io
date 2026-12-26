@@ -11,8 +11,9 @@ rewind buttons; `Space` still starts a playtest.
 4. **NO FAIL**: a playtest continues after a miss.
 5. **AUTO**: autoplay.
 
-Click a marker to select its tile. Click or drag an empty part to move the playhead. Zoom with `−` and `+`, or the
-`-` and `=` keys. Drag the top edge to make the strip taller.
+Click a marker to select its tile. Click or drag an empty part to move the playhead. Zoom with `−` and `+`, the
+`-` and `=` keys, or the wheel while you hold `Ctrl` (`Cmd` on a Mac). Drag the top edge to make the strip taller, or click
+it to fold the strip. A click on a tab opens the strip again.
 
 ## Timeline Tabs
 

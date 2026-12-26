@@ -3,8 +3,8 @@
 ## VFX Window
 
 The **VFX** tab on the right has ready-made effects in four groups: **Camera**, **Screen**, **Tiles** and
-**Tile loops**. Hover over an effect to preview it at the selected tile. Click it, then right-click tiles to add
-it. Values are relative to what the chart already has there.
+**Tile loops**. **Search effects** finds one by name. Hover over an effect to preview it at the selected tile. Click it,
+then right-click tiles to add it. Values are relative to what the chart already has there.
 
 A clicked effect lists its events. Changes to them are kept for later use; **Reset to stock** restores it.
 **Whole chart at 200% opacity** draws every tile brighter.
@@ -23,7 +23,9 @@ A clicked effect lists its events. Changes to them are kept for later use; **Res
 The **FILTER** timeline tab opens the **Filter manager** on the left and **Filter settings** on the right, until
 you choose another tab. **Filter manager ›** in the event palette does the same.
 
-- The top lists the selected tile's filter events; below are all the game's filters, by search or category
+- The top lists the selected tile's filter events. **On** or **Off** beside an event says whether it turns its filter on or
+  off; click it to change that.
+- Below are all the game's filters, by search or category
   (**Blur**, **Glitch & TV**, **Color** and others), **Favorites** or **Recent**.
 - Click a filter to apply it to the highlighted event, or to every filter event picked in
   [Select Events](events.md#select-events). On a tile without one, an event is added.

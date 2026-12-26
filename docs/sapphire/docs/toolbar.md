@@ -46,12 +46,13 @@ Turn the tool on and click the selected tile. A row under the toolbar sets what 
 | **Keep direction** | A near-instant stack. The path after it does not move. |
 | **Insert** | Extra hits after the tile. |
 | **Midspin** | Extra hits with midspins between them. |
-| **Along path** | A pseudo on every tile of a curve, which keeps the curve. |
+| **Along path** | A pseudo after every tile. The timing stays the same, but the path can turn another way. |
 
 **▲ Upwards** and **▼ Downwards** choose the side, and Sapphire adds the Twirls. **Keys** is the number of hits.
 **Angle** is the gap between hits; a list such as `30 60 90` gives each hit its own.
 
-To change several tiles, select them, then press `Enter` or right-click and choose **Pseudos…**.
+To change several tiles, select them, then press `Enter` or right-click and choose **Pseudos…**. For **Along path**, the
+window that opens also sets which tiles get a Twirl, and faint tiles show the result.
 
 ## Zip
 

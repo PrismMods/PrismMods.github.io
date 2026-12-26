@@ -35,6 +35,7 @@ press a key together with `Ctrl`, `Alt` or `Cmd`, or one of `F1` to `F15`.
 | `Alt+H` | editor | Hitsounds on or off |
 | `-` / `=` | editor | Zoom the timeline |
 | `Alt+L` | timeline open | Reset lane heights |
+| `Ctrl+=` / `Ctrl+-` / `Ctrl+0` (`Cmd` on a Mac) | editor | Make Sapphire's panels larger / smaller / 100% |
 | `Shift+K` | editor | [Quick chart mode](quick-chart.md) |
 | `Shift+F` | editor | [Hz Tool](hz-tool.md) |
 | `Shift+U` | editor | [Chart Helper](audio.md#chart-helper) |

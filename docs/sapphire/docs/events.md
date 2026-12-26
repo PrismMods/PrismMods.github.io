@@ -55,7 +55,8 @@ Press `G`, or **Select** on the timeline. Clicks add or remove events on any til
 - A timeline mark or event panel row stands for one event.
 - Dragging over empty timeline space selects the marks in the box.
 
-Pasting a copy keeps the distances between events. In this mode you cannot place or drag tiles.
+`Ctrl+C` and `Ctrl+X` (`Cmd` on a Mac) and `Delete` also act on the selected events, and `Esc` leaves the mode. Pasting a copy
+keeps the distances between events. In this mode you cannot place or drag tiles.
 
 ## Event Groups
 

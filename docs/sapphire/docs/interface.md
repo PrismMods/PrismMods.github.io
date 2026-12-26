@@ -13,7 +13,7 @@ Press `Alt+E` (`Option+E` on a Mac). The pages are **Features**, **Keybinds**, *
 | Setting | Purpose | Range or default |
 |---------|--------------|------------------|
 | **Language** | Menu language | Follows the game; English, 한국어 |
-| **UI scale** | Size of the settings menu; press **Apply** | 0.5 to 2 |
+| **UI scale** | Size of the settings menu; press **Apply** | 50 to 200% |
 | **Overlay scale** | Size of panels, toolbar and timeline | 50 to 200% |
 | **Accent color** | Highlight color | Blue |
 | **Panel animations** | Fades and slides | |
