@@ -17,7 +17,8 @@ callouts.json maps "<set>/<name>" to:
           {"text": "Stats", "nth": 0, "side": "left"}   beside that text (left, right, above, below; dx, dy to nudge)
           {"box": ["Overlay", "Misc"], "side": "left"}  a frame around both texts, the number on its side
           {"xy": [x, y]}                                a place in the clean picture, for a game capture
-The places of the texts come from the .json beside each clean picture. A text that is gone stops the script.
+The places of the texts come from the .json beside each clean picture. A text that is gone stops the script,
+and so does a picture that another page already shows.
 """
 import json, os, sys
 from PIL import Image, ImageDraw, ImageFont
@@ -94,5 +95,10 @@ def make(name, spec):
 
 if __name__ == "__main__":
     specs = json.load(open(os.path.join(HERE, "callouts.json"), encoding="utf-8"))
+    shown = {}   # every page has a picture of its own: the same shot twice only as two different crops
+    for n, s in specs.items():
+        first = shown.setdefault((s.get("from", n), json.dumps(s.get("crop"))), n)
+        if first != n:
+            fail(n, f"the same picture as {first}")
     for n in sys.argv[1:] or specs:
         make(n, specs[n])
