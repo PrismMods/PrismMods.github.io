@@ -16,7 +16,8 @@ settings for one instance. Your game saves are shared by every instance and prof
 
 **Play** starts the **Active** instance, and **Use** makes another instance active. Each instance shows how
 long you played it and when you last did. Time from before this was recorded, or on another computer, is
-shown separately at the top. To change an instance's icon, click the icon. While you edit an instance, the
+shown separately at the top. Games started with [**Play without Steam**](celestine.md#play-without-steam) are not
+counted. To change an instance's icon, click the icon. While you edit an instance, the
 menu next to the back button switches to another one.
 
 ## Older Game Versions
