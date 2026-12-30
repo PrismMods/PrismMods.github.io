@@ -5,3 +5,6 @@ docs/*/site/
 .claude/launch.json
 AGENTS.md
 .claude
+
+# Agent rules, kept locally
+/agents/
